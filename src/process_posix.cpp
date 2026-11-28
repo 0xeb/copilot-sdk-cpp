@@ -442,7 +442,6 @@ void Process::spawn(
         for (const auto& [key, value] : options.environment)
             setenv(key.c_str(), value.c_str(), 1); // Overwrite if exists
 
-        // Build argv array
         std::vector<char*> argv;
         argv.push_back(const_cast<char*>(executable.c_str()));
         for (const auto& arg : args)

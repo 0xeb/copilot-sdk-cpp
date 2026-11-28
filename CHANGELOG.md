@@ -1,5 +1,19 @@
 # Changelog
 
+## Compatibility
+
+Each release accepts only the protocol range below; `Client::start()` throws
+`ProtocolVersionMismatch` for any other runtime. Copilot CLI 1.0.113 and later speak
+protocol 4.
+
+| copilot-sdk-cpp | Protocol accepted | Schemas generated from | Tested with Copilot CLI |
+|-----------------|-------------------|------------------------|-------------------------|
+| 0.4.9 – 0.4.10  | 4                 | 1.0.117-2              | 1.0.117-2               |
+| 0.4.6 – 0.4.8   | 4                 | 1.0.116-3              | 1.0.116-3               |
+| 0.4.4 – 0.4.5   | 4                 | 1.0.115-1              | 1.0.115-1               |
+| 0.4.2 – 0.4.3   | 2–3               | 1.0.102-1              | 1.0.102-1               |
+| 0.4.1           | 2–3               | 1.0.84-6               | 1.0.84-6                |
+
 ## 0.4.10
 
 One shared start, as in the official SDKs. No API changes.
@@ -57,7 +71,7 @@ Unicode on Windows. No API changes.
 
 ## 0.4.7
 
-Per-call cancellation (parity with the C# SDK's `CancellationToken` parameters). Additive;
+Per-call cancellation, like the C# SDK's `CancellationToken` parameters. Additive;
 existing overloads are unchanged.
 
 - `std::stop_token` overloads on `Client::create_session`, `resume_session`, `ping`,
@@ -165,9 +179,8 @@ Targets Copilot CLI 1.0.116-3 (SDK protocol 4, unchanged). Additive; no breaking
 
 ## 0.4.4
 
-Breaking: targets Copilot CLI 1.0.115-1 and SDK protocol version 4 only, mirroring
-the upstream SDK v2 API. There are no deprecated aliases; see "Migrating from
-0.4.3" in the README.
+Breaking: targets Copilot CLI 1.0.115-1 and SDK protocol version 4 only, following
+the official SDK v2 API. There are no deprecated aliases.
 
 - Group client options (`runtime`, `observability`, `github`, `models`, `plugins`,
   `extensions`, `installations`) and session options (`tools`, `permissions`,
@@ -194,8 +207,6 @@ the upstream SDK v2 API. There are no deprecated aliases; see "Migrating from
   `readFileRange` adapter with capability validation.
 - `Client::delete_session` and `Client::set_foreground_session_id` throw when the
   runtime reports failure.
-- Re-pin to upstream `github/copilot-sdk` `c67416c8e` (SDK 2.0.2-preview.1). The
-  parity target is the union of the TypeScript and .NET SDKs.
 - Add `Session::log`, `Session::ui()` (`elicit`, `confirm`, `select`, `input`),
   `MessageOptions::client_turn_id`, and `SetModelOptions::model_capabilities` /
   `reset_auto_tier` with the official validation rules.
@@ -251,7 +262,7 @@ the upstream SDK v2 API. There are no deprecated aliases; see "Migrating from
 - `Client::force_stop()` now ends a runtime that a concurrent `stop()` is waiting on,
   so `stop()` returns promptly (the TypeScript SDK's stop-then-forceStop pattern).
   Add `Client::cli_process_id()`: the pid of the runtime this client spawned.
-- Compatibility (see the README table): accepts protocol 4 only; schemas generated
+- Compatibility: accepts protocol 4 only; schemas generated
   from and tested with Copilot CLI 1.0.115-1.
 - The public headers and library build cleanly under MSVC `/std:c++20 /permissive- /W4
   /WX` (static CRT). Environment lookups use `_dupenv_s` on MSVC instead of
@@ -260,9 +271,25 @@ the upstream SDK v2 API. There are no deprecated aliases; see "Migrating from
 
 ## 0.4.3
 
+Targets Copilot CLI 1.0.102-1 and SDK protocol version 3.
+
 - Fix MSVC compilation of JSON-RPC responses when using nlohmann/json 3.12.0
   with the optional-conversion backport distributed by vcpkg. Preserve explicit
   JSON null results when constructing and parsing responses.
+- Correlate message waiters with the originating request, including sub-agent,
+  abort, and autopilot events; receive structured JSON with `response_schema`
+  and `send_and_wait_structured`.
+- Replace session tools at runtime with `Session::set_tools`; use tool namespaces
+  and per-invocation agent/request identifiers.
+- Supply session skill providers, installation confirmation handlers, and extension
+  launch providers. Handle MCP authentication token updates or runtime refresh.
+- Configure diagnostics, agent/hook directories, sandboxing, image generation,
+  transcript recovery, and the expanded provider/agent options.
+- Cancel incoming JSON-RPC requests and run request callbacks independently of the
+  reader. Retire session callbacks on teardown and shut down owned runtimes gracefully.
+- Use generated binary SessionFs request/result types and report partial writes
+  with `SessionFsError::write_changed`.
+- Known limitation: the in-process macOS UI-thread dispatcher is not provided.
 - Clarify the 0.4.2 session lifecycle behavior: `Session::on` throws
   `std::runtime_error` when event dispatch has stopped, including after client
   shutdown. Create or resume a session before subscribing again.

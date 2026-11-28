@@ -6,8 +6,6 @@
 /// @file host.hpp
 /// @brief Agent Host Protocol (AHP) hosting: expose this client's sessions to remote
 ///        AHP clients through a runtime-managed host.
-// NODEJS REFERENCE: nodejs/src/host.ts
-// C# REFERENCE: dotnet/src/Host.cs
 
 #include <copilot/cancellation.hpp>
 #include <copilot/types.hpp>
@@ -49,7 +47,6 @@ NLOHMANN_JSON_SERIALIZE_ENUM(
 )
 
 /// Trusted identity the runtime attached to a session handoff.
-// NODEJS REFERENCE: host.ts AhpSessionAuthentication
 struct AhpSessionAuthentication
 {
     AhpAuthenticationMode mode = AhpAuthenticationMode::None;
@@ -58,7 +55,6 @@ struct AhpSessionAuthentication
 };
 
 /// Accepted custom credential. `expires_at` is a future RFC 3339 timestamp with a zone.
-// C# REFERENCE: Host.cs AhpAuthenticationResult
 struct AhpAuthenticationResult
 {
     std::string identity;
@@ -77,7 +73,6 @@ struct AhpAuthenticationRequest
 using AhpAuthenticator =
     std::function<std::optional<AhpAuthenticationResult>(const AhpAuthenticationRequest&)>;
 
-// NODEJS REFERENCE: host.ts AhpHostAuthentication
 struct AhpHostAuthentication
 {
     AhpAuthenticationMode mode = AhpAuthenticationMode::GitHub;
@@ -106,7 +101,6 @@ struct AhpHostAuthentication
 
 /// Report of a host that stopped. `reason` is the wire HostExitReason
 /// (e.g. "disposed", "processExited", "ownerDisconnected").
-// NODEJS REFERENCE: host.ts AhpHostExit (= HostExitedNotification)
 struct AhpHostExit
 {
     std::string host_id;
@@ -117,7 +111,6 @@ struct AhpHostExit
 
 /// A remote AHP client asked the host to create a session. The factory must create it
 /// on this client with exactly `config` (adding only handlers) and return it.
-// NODEJS REFERENCE: host.ts AhpSessionCreateRequest
 struct AhpSessionCreateRequest
 {
     AhpSessionAuthentication authentication;
@@ -127,7 +120,6 @@ struct AhpSessionCreateRequest
 };
 
 /// A remote AHP client asked the host to resume `session_id`.
-// NODEJS REFERENCE: host.ts AhpSessionResumeRequest
 struct AhpSessionResumeRequest
 {
     AhpSessionAuthentication authentication;
@@ -136,7 +128,6 @@ struct AhpSessionResumeRequest
     CancellationToken cancellation;
 };
 
-// NODEJS REFERENCE: host.ts AhpHostOptions
 struct AhpHostOptions
 {
     /// Required: there is no implicit authentication mode.
@@ -156,7 +147,6 @@ struct AhpHostOptions
 };
 
 /// A running AHP host started by Client::start_ahp_host.
-// NODEJS REFERENCE: host.ts AhpHost
 class AhpHost
 {
   public:
@@ -201,7 +191,6 @@ class AhpHost
 namespace detail
 {
 /// Map the host's flat private settings onto SDK session-option groups.
-// NODEJS REFERENCE: client.ts groupHostSessionSettings
 json group_ahp_host_settings(const json& settings);
 
 /// Inverse of the session request builders for the host-selected subset.
@@ -209,7 +198,6 @@ CreateSessionOptions create_session_options_from_json(const json& config);
 ResumeSessionOptions resume_session_options_from_json(const json& config);
 
 /// True when every key of `expected` is present in `actual` with an equal value.
-// C# REFERENCE: Host.cs ContainsAhpConfig
 bool ahp_config_contains(const json& actual, const json& expected);
 
 /// RFC 3339 timestamp with an explicit zone that lies in the future.

@@ -299,7 +299,6 @@ char* allocateBuffer(size_t size);
         fs::remove(sample_header, ec);
         fs::remove(temp_dir, ec);
 
-        // Cleanup session
         std::cout << "\nCleaning up...\n";
         session->destroy().get();
         client.stop().get();

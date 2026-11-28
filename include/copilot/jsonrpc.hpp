@@ -62,7 +62,6 @@ class JsonRpcError : public std::runtime_error
 
     /// Error whose `data` member is preserved exactly: nullopt = absent,
     /// json(nullptr) = present and null.
-    /// C# REFERENCE: dotnet/src/JsonRpc.cs (4001c1da7, structured error data)
     static JsonRpcError
     with_data(JsonRpcErrorCode code, const std::string& message, std::optional<json> data)
     {
@@ -436,7 +435,6 @@ class JsonRpcClient
     /// with JsonRpcErrorCode::RequestCancelled and sends `$/cancelRequest` to the peer (best
     /// effort). A result that arrives after the cancel is passed to `on_late_result`, if
     /// set, on the read thread; otherwise it is dropped.
-    // C# REFERENCE: dotnet/src/JsonRpc.cs InvokeAsync (cancellationToken.Register)
     std::future<json> invoke(
         const std::string& method,
         const json& params,
@@ -592,7 +590,6 @@ class JsonRpcClient
         }
     };
 
-    // C# REFERENCE: dotnet/src/JsonRpc.cs IncomingRequestCancellation
     struct IncomingCancel
     {
         int64_t id = 0;
@@ -671,7 +668,6 @@ class JsonRpcClient
             std::lock_guard<std::mutex> lock(pending_mutex_);
             // Sticky terminal error: once the connection has failed, fail fast
             // instead of writing and waiting out the timeout.
-            // C# REFERENCE: dotnet/src/JsonRpc.cs InvokeAsync (_terminalError, 9515b5e85)
             if (!terminal_)
                 pending_requests_[id] = pending;
             else
@@ -1106,7 +1102,6 @@ class JsonRpcClient
         }
     }
 
-    // C# REFERENCE: dotnet/src/JsonRpc.cs HandleCancelRequest
     void handle_cancel_request(const json& params)
     {
         if (!params.is_object() || !params.contains("id"))
@@ -1125,7 +1120,7 @@ class JsonRpcClient
         }
 
         request->request_cancelled = true;
-        // Signal the handler before replying (d12079020).
+        // Signal the handler before replying.
         request->source.cancel();
         if (request->claim())
         {
@@ -1136,7 +1131,6 @@ class JsonRpcClient
         }
     }
 
-    // C# REFERENCE: dotnet/src/JsonRpc.cs HandleIncomingMethodAsync
     void handle_request(const JsonRpcRequest& request, const json& raw_id)
     {
         CancellableRequestHandler handler;

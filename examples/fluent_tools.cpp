@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 /// @file fluent_tools.cpp
-/// @brief Demonstrates the fluent tool builder API with headless E2E test
+/// @brief Fluent tool builder API, driven by a fixed set of prompts
 ///
 /// This example shows the modern C++ way to define tools using the fluent builder.
 /// Compare with tools.cpp which shows the traditional verbose approach.
@@ -121,12 +121,12 @@ auto make_random()
 }
 
 // =============================================================================
-// Main - Headless E2E Test
+// Main
 // =============================================================================
 
 int main()
 {
-    std::cout << "=== Fluent Tool Builder E2E Example ===\n\n";
+    std::cout << "=== Fluent Tool Builder Example ===\n\n";
 
     try
     {
@@ -217,34 +217,34 @@ int main()
         };
 
         // =================================================================
-        // Headless E2E Test: Send hardcoded messages
+        // Send a fixed set of prompts, one per tool
         // =================================================================
 
-        std::cout << "=== Running Headless E2E Tests ===\n";
+        std::cout << "=== Running prompts ===\n";
 
-        // Test 1: Calculator - multiplication
+        // Calculator - multiplication
         send_and_wait("What is 123 times 456? Use the calculate tool.");
 
-        // Test 2: Calculator - division
+        // Calculator - division
         send_and_wait("Divide 1000 by 8 using the calculate tool.");
 
-        // Test 3: Get time
+        // Get time
         send_and_wait("What time is it right now? Use the get_time tool.");
 
-        // Test 4: Echo
+        // Echo
         send_and_wait("Echo the message 'Hello from fluent tools!'");
 
-        // Test 5: Random number
+        // Random number
         send_and_wait("Generate a random number between 1 and 10.");
 
-        // Test 6: Calculator - power
+        // Calculator - power
         send_and_wait("Calculate 2 to the power of 10 using the calculate tool.");
 
         // =================================================================
         // Cleanup
         // =================================================================
 
-        std::cout << "\n=== Fluent Tools E2E Complete ===\n";
+        std::cout << "\n=== Done ===\n";
 
         session->destroy().get();
         client.stop().get();

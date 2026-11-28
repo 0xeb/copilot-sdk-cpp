@@ -1,8 +1,6 @@
 // Copyright (c) 2025 Elias Bachaalany
 // SPDX-License-Identifier: MIT
 
-// NODEJS REFERENCE: nodejs/src/host.ts, nodejs/src/client.ts startAhpHost
-// C# REFERENCE: dotnet/src/Host.cs
 
 #include <chrono>
 #include <copilot/host.hpp>
@@ -44,7 +42,6 @@ AhpHost::AhpHost(const HostStartResult& info, std::shared_ptr<JsonRpcClient> con
     pid_ = optional_field<int64_t>(raw, "pid");
 }
 
-// NODEJS REFERENCE: host.ts AhpHost.dispose
 std::future<void> AhpHost::dispose()
 {
     auto connection = connection_;
@@ -55,7 +52,6 @@ std::future<void> AhpHost::dispose()
     );
 }
 
-// NODEJS REFERENCE: host.ts AhpHost.setAllowCreatingNewSessions
 std::future<void> AhpHost::set_allow_creating_new_sessions(bool allowed)
 {
     auto connection = connection_;
@@ -74,7 +70,6 @@ std::future<void> AhpHost::set_allow_creating_new_sessions(bool allowed)
     );
 }
 
-// NODEJS REFERENCE: host.ts AhpHost.publishSession
 std::future<HostPublishSessionResult> AhpHost::publish_session(const std::string& session_id)
 {
     auto connection = connection_;
@@ -92,7 +87,6 @@ std::future<HostPublishSessionResult> AhpHost::publish_session(const std::string
     );
 }
 
-// NODEJS REFERENCE: host.ts AhpHost.unpublishSession
 std::future<HostUnpublishSessionResult> AhpHost::unpublish_session(const std::string& session_id)
 {
     auto connection = connection_;
@@ -112,7 +106,6 @@ std::future<HostUnpublishSessionResult> AhpHost::unpublish_session(const std::st
     );
 }
 
-// NODEJS REFERENCE: host.ts AhpHost.listSessions
 std::future<HostListSessionsResult> AhpHost::list_sessions()
 {
     auto connection = connection_;
@@ -134,8 +127,6 @@ namespace detail
 namespace
 {
 
-// NODEJS REFERENCE: client.ts groupHostSessionSettings paths
-// C# REFERENCE: Host.cs SetAhpSetting
 const std::unordered_map<std::string, std::pair<const char*, const char*>>& ahp_setting_paths()
 {
     static const std::unordered_map<std::string, std::pair<const char*, const char*>> paths = {
@@ -343,7 +334,6 @@ int64_t days_from_civil(int64_t y, unsigned m, unsigned d)
 
 } // namespace
 
-// NODEJS REFERENCE: client.ts groupHostSessionSettings
 json group_ahp_host_settings(const json& settings)
 {
     json root = json::object();
@@ -390,8 +380,6 @@ ResumeSessionOptions resume_session_options_from_json(const json& config)
     return options;
 }
 
-// C# REFERENCE: Host.cs ContainsAhpConfig
-// NODEJS REFERENCE: client.ts createHostSession contains
 bool ahp_config_contains(const json& actual, const json& expected)
 {
     if (!expected.is_object())
@@ -415,7 +403,6 @@ bool ahp_config_contains(const json& actual, const json& expected)
     return true;
 }
 
-// NODEJS REFERENCE: client.ts validateHostAuthentication expiresAt check
 bool is_future_rfc3339(const std::string& value)
 {
     static const std::regex pattern(

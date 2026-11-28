@@ -60,7 +60,6 @@ int main()
         // Track if user has given blanket approval
         std::atomic<bool> user_approved_dangerous{false};
 
-        // Create client
         copilot::ClientOptions options;
         options.observability.log_level = copilot::LogLevel::Info;
 
@@ -235,7 +234,6 @@ int main()
         }
         std::cout << "============================\n";
 
-        // Cleanup
         std::cout << "\nCleaning up...\n";
         session->destroy().get();
         client.stop().get();

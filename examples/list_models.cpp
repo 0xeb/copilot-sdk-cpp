@@ -109,7 +109,6 @@ int main()
         std::cout << "Summary: " << vision_count << " of " << models.size()
                   << " model(s) support vision.\n";
 
-        // Cleanup
         client.stop().get();
 
         return 0;

@@ -3,8 +3,6 @@
 
 // Wire builders for session.create / session.resume / session.options.update and the
 // runtime launch arguments/environment.
-// NODEJS REFERENCE: nodejs/src/client.ts createSession / resumeSessionWithInitialization /
-// applyModeDefaults / updateSessionOptionsForMode / startCLIServer / buildEnvironment.
 
 #include <copilot/canvas.hpp>
 #include <copilot/client.hpp>
@@ -39,7 +37,6 @@ template <typename T> void put(json& target, const char* key, const std::optiona
         target[key] = *value;
 }
 
-// NODEJS REFERENCE: client.ts extractBearerTokenProviders
 json to_wire_providers(const std::vector<NamedProviderConfig>& providers)
 {
     json out = json::array();
@@ -53,7 +50,6 @@ json to_wire_providers(const std::vector<NamedProviderConfig>& providers)
     return out;
 }
 
-// NODEJS REFERENCE: client.ts validateToolFilterList
 void validate_tool_filter_list(const char* field, const std::optional<std::vector<std::string>>& list)
 {
     if (!list)
@@ -68,7 +64,6 @@ void validate_tool_filter_list(const char* field, const std::optional<std::vecto
             );
 }
 
-// NODEJS REFERENCE: client.ts getSystemMessageConfigForMode
 std::optional<SystemMessageConfig>
 system_message_for_mode(const std::optional<SystemMessageConfig>& supplied, ClientMode mode)
 {
@@ -99,7 +94,7 @@ system_message_for_mode(const std::optional<SystemMessageConfig>& supplied, Clie
     };
 }
 
-// NODEJS REFERENCE: client.ts configDefaultsForMode / applyModeDefaults (caller values win)
+// Mode defaults apply only where the caller set nothing.
 template <typename Options> Options apply_mode_defaults(Options options, ClientMode mode)
 {
     if (mode == ClientMode::Empty)
@@ -135,8 +130,6 @@ std::optional<std::vector<std::string>> resolve_filter(
     return list;
 }
 
-// NODEJS REFERENCE: client.ts validateSessionCredentials / requestedMemoryStore /
-// createSession autoModeRecovery guard
 template <typename Options> void validate_session_options(const Options& options)
 {
     if (options.interaction.auto_mode_recovery.value_or(false) &&
@@ -282,7 +275,7 @@ json build_session_request_common(
     json agents = json::object();
     put(agents, "excludedBuiltinAgents", options.agents.excluded_builtin_agents);
     put(agents, "includedBuiltinAgents", options.agents.included_builtin_agents);
-    // NODEJS REFERENCE: client.ts toWireCustomAgents (workingDirectory -> cwd is in to_json)
+    // workingDirectory -> cwd is mapped in to_json.
     put(agents, "definitions", options.agents.definitions);
     put(agents, "localDiscoveryOnly", options.agents.local_discovery_only);
     put(agents, "default", options.agents.default_agent);
@@ -325,7 +318,7 @@ json build_session_request_common(
     json mcp = json::object();
     if (options.mcp.enable_apps.value_or(false))
         mcp["enableApps"] = true;
-    // NODEJS REFERENCE: client.ts toWireMcpServers (workingDirectory -> cwd is in to_json)
+    // workingDirectory -> cwd is mapped in to_json.
     put(mcp, "servers", options.mcp.servers);
     put(mcp, "oauthTokenStorage", options.mcp.oauth_token_storage);
     put(mcp, "authClientIdMetadataUrl", options.mcp.auth_client_id_metadata_url);
@@ -384,7 +377,6 @@ json build_session_request_common(
     return request;
 }
 
-// NODEJS REFERENCE: client.ts updateSessionOptionsForMode
 template <typename Options>
 std::optional<json> build_options_update(const Options& options, ClientMode mode)
 {
@@ -441,7 +433,6 @@ bool uses_logged_in_user(const ClientOptions& options)
 
 } // namespace
 
-// NODEJS REFERENCE: client.ts createSession tools.definitions mapping
 json build_tool_definition(const Tool& tool)
 {
     json result{{"name", tool.name}, {"description", tool.description}};
@@ -501,7 +492,7 @@ json build_session_resume_request(
         options, mode, telemetry_forwarding, token_provider_registration_id
     );
     request["sessionId"] = session_id;
-    // Upstream resume always requests permission routing unless the extension join path
+    // Resume always requests permission routing unless the extension join path
     // supplied no handler.
     request["permissions"]["request"] = permission_request.value_or(true);
     put(request, "allowTranscriptRecovery", options.allow_transcript_recovery);
@@ -533,7 +524,6 @@ std::optional<json> build_session_options_update(const ResumeSessionOptions& opt
     return build_options_update(options, mode);
 }
 
-// NODEJS REFERENCE: client.ts startCLIServer argument assembly
 std::vector<std::string> build_cli_command_args(const ClientOptions& options)
 {
     RuntimeConnection storage;
@@ -572,7 +562,6 @@ std::vector<std::string> build_cli_command_args(const ClientOptions& options)
     return args;
 }
 
-// NODEJS REFERENCE: client.ts startInProcessRuntime argument assembly
 std::vector<std::string> build_in_process_args(const ClientOptions& options)
 {
     RuntimeConnection storage;
@@ -648,8 +637,6 @@ std::map<std::string, std::string> current_process_environment()
 }
 } // namespace
 
-// NODEJS REFERENCE: client.ts buildRuntimeEnv
-// C# REFERENCE: Client.cs BuildInProcessRuntimeEnvironment
 std::map<std::string, std::string> build_cli_environment(
     const ClientOptions& options, const std::optional<std::string>& effective_connection_token
 )

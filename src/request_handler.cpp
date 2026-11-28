@@ -184,7 +184,6 @@ void CopilotRequestHandlerBridge::complete_http(const std::shared_ptr<Exchange>&
         {
             for (std::size_t i = 0; i < response.chunks.size(); ++i)
             {
-                // C# REFERENCE: CopilotHttpMessageHandler cancellation before each chunk RPC.
                 if (exchange->context.is_cancelled())
                     break;
                 send_rpc_(

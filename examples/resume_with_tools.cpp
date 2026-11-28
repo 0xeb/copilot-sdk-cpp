@@ -62,7 +62,6 @@ int main()
 {
     try
     {
-        // Create client
         copilot::ClientOptions options;
         options.observability.log_level = copilot::LogLevel::Info;
         copilot::Client client(options);

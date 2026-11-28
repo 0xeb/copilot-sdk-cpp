@@ -6,14 +6,12 @@
 /// @file rpc_types.hpp
 /// @brief Typed parameter/result structs for the v3 generated RPC namespace.
 ///
-/// Companion to `rpc_methods.hpp`. Provides nlohmann::json-friendly structs
-/// for the most commonly used new method families in the upstream nodejs
-/// reference (`nodejs/src/generated/rpc.ts`): plan, name, mode, model,
-/// session filesystem, fork, history (compact/truncate), shell, commands,
-/// permissions, elicitation, user-input.
+/// Companion to `rpc_methods.hpp`. Provides nlohmann::json-friendly structs for the
+/// most commonly used method families: plan, name, mode, model, session filesystem,
+/// fork, history (compact/truncate), shell, commands, permissions, elicitation,
+/// user-input.
 ///
-/// Field names follow snake_case in C++; JSON wire names remain camelCase
-/// to match upstream exactly. All `sessionId` fields are spelled
+/// Field names follow snake_case in C++; JSON wire names stay camelCase. All `sessionId` fields are spelled
 /// `session_id` in C++.
 
 #include <copilot/generated/api_types.hpp>

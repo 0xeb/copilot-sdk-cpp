@@ -17,7 +17,6 @@ namespace copilot
 namespace
 {
 
-// NODEJS REFERENCE: nodejs/src/sessionFsProvider.ts MAX_BINARY_BYTES / MAX_BINARY_CONTENT_LENGTH
 constexpr std::uint64_t kMaxBinaryBytes = ((64ULL * 1024 * 1024 - 1024) / 4) * 3;
 constexpr std::uint64_t kMaxBinaryContentLength = ((kMaxBinaryBytes + 2) / 3) * 4;
 constexpr std::uint64_t kMaxSafeInteger = 9007199254740991ULL;
@@ -131,7 +130,6 @@ std::string now_iso8601()
     return buffer;
 }
 
-// NODEJS REFERENCE: nodejs/src/sessionFsProvider.ts toSessionFsError
 json to_session_fs_error(const std::exception& error)
 {
     bool enoent = false;
@@ -171,7 +169,6 @@ SessionFsSqliteQueryType parse_query_type(const json& value)
     throw std::invalid_argument("Unknown SQLite queryType: " + text);
 }
 
-// NODEJS REFERENCE: nodejs/src/sessionFsProvider.ts normalizeSqliteParams
 std::optional<SessionFsSqliteParams> normalize_sqlite_params(const json& params, const char* key)
 {
     const auto it = params.find(key);
@@ -338,7 +335,7 @@ std::shared_ptr<SessionFsSqliteProvider> require_sqlite(SessionFsProvider& provi
 
 json dispatch(SessionFsProvider& provider, const std::string& method, const json& params)
 {
-    // Methods returning `undefined` upstream reply with a JSON null result.
+    // Methods with no return value reply with a JSON null result.
     const auto void_call = [](auto&& fn) -> json
     {
         try

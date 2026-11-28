@@ -221,7 +221,6 @@ inline void TcpTransport::connect(
     const std::string& host, int port, int timeout_ms, const CancellationToken& cancellation
 )
 {
-    // Close any existing connection
     close();
 
     // Resolve hostname

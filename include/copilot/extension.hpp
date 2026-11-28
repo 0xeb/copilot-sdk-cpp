@@ -11,7 +11,6 @@ namespace copilot
 
 /// Options for join_session(). The extension SDK path, skill provider and image-generation
 /// consent belong to the session owner and are stripped before the resume.
-// NODEJS REFERENCE: nodejs/src/extension.ts JoinSessionOptions
 struct JoinSessionOptions
 {
     ResumeSessionOptions session;

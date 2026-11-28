@@ -74,7 +74,6 @@ bool is_ipv6_literal(const std::string& host)
     );
 }
 
-// NODEJS REFERENCE: client.ts constructor (tcp host validation)
 bool is_valid_tcp_host(const std::string& host)
 {
     if (host.empty())
@@ -114,7 +113,6 @@ bool is_uuid_session_id(const std::string& session_id)
     return is_abbreviated_uuid_prefix(session_id) || std::regex_match(session_id, pattern);
 }
 
-// NODEJS REFERENCE: client.ts sessionIdsOverlap
 bool session_ids_overlap(const std::string& left, const std::string& right)
 {
     if (left == right)
@@ -138,8 +136,7 @@ SessionCapabilities capabilities_of(const json& response)
     return SessionCapabilities{};
 }
 
-// Handler registration shared by create and resume, in the upstream order.
-// NODEJS REFERENCE: client.ts createSession / resumeSession handler registration
+// Handler registration shared by create and resume, in the order the runtime expects.
 template <typename Options>
 void register_initial_handlers(Session& session, const Options& options)
 {
@@ -182,7 +179,6 @@ void register_initial_handlers(Session& session, const Options& options)
         session.register_mcp_auth_handler(options.mcp.on_auth_request);
     if (options.state.memory && options.state.memory->store_memory)
         session.register_memory_store(options.state.memory->store_memory);
-    // NODEJS REFERENCE: client.ts extractTransformCallbacks
     if (options.system_message && options.system_message->sections)
     {
         std::map<std::string, SectionTransformFn> transforms;
@@ -196,7 +192,6 @@ void register_initial_handlers(Session& session, const Options& options)
         session.register_persistent_event_handler(options.events.on_event);
 }
 
-// NODEJS REFERENCE: client.ts configureHostPolicyPreCheck
 void configure_host_policy_pre_check(
     Session& session,
     const std::optional<HostPolicyPreCheckOptions>& options,
@@ -257,7 +252,6 @@ void register_mcp_oauth_interest(
 }
 
 // Best-effort session.options.update after create/resume; disconnects the session on failure.
-// NODEJS REFERENCE: client.ts updateSessionOptionsForMode
 template <typename Options>
 void apply_options_update(
     Session& session,
@@ -329,10 +323,8 @@ void apply_granted_environment(
 // Client Implementation
 // =============================================================================
 
-// NODEJS REFERENCE: client.ts constructor
 Client::Client(ClientOptions options) : options_(std::move(options))
 {
-    // NODEJS REFERENCE: client.ts constructor (github.clientId / clientSecret pairing)
     const auto blank = [](const std::optional<std::string>& value)
     {
         return !value || std::all_of(
@@ -396,7 +388,6 @@ Client::Client(ClientOptions options) : options_(std::move(options))
         runtime_.connection_token->empty())
         throw std::invalid_argument("connectionToken must be a non-empty string");
 
-    // NODEJS REFERENCE: client.ts validateSessionFsConfig
     if (options_.session_fs)
     {
         const auto& fs = *options_.session_fs;
@@ -502,13 +493,13 @@ std::shared_ptr<JsonRpcClient> Client::ensure_connected(const CancellationToken&
 {
     if (cancellation.is_cancelled())
         throw RequestCancelledError();
-    // NODEJS REFERENCE: client.ts getStartedConnection (assertNotStopping)
+    // Calls made while stop() runs fail at once.
     if (stops_in_progress_.load() > 0)
         throw JsonRpcError(JsonRpcErrorCode::ConnectionClosed, "Client is stopping");
     if (state_ != ConnectionState::Connected)
     {
-        // C# REFERENCE: Client.cs EnsureConnectedAsync / StartConnectionAsync (callers join the
-        // shared start; a cancelled caller stops waiting while the start continues)
+        // Callers join the shared start; a cancelled caller stops waiting while the start
+        // continues.
         acquire_start({}, nullptr, cancellation, std::make_exception_ptr(RequestCancelledError()))
             .get();
     }
@@ -588,7 +579,6 @@ void Client::cancel_session_cleanups()
 
 namespace
 {
-// NODEJS REFERENCE: client.ts createSessionInternal (signal.throwIfAborted around session.create)
 json await_session_initialization(std::future<json> response, const CancellationToken& lifetime)
 {
     while (response.wait_for(std::chrono::milliseconds(10)) == std::future_status::timeout)
@@ -598,7 +588,6 @@ json await_session_initialization(std::future<json> response, const Cancellation
 }
 } // namespace
 
-// NODEJS REFERENCE: client.ts registerGitHubTokenProvider
 std::string Client::register_github_token_provider(GitHubTokenProvider provider)
 {
     auto id = generate_uuid_v4();
@@ -641,7 +630,6 @@ void Client::remove_github_token_registration(const std::string& id)
     github_token_registrations_.erase(id);
 }
 
-// NODEJS REFERENCE: client.ts markDisconnected
 void Client::handle_disconnect(const JsonRpcClient* source)
 {
     std::map<std::string, std::shared_ptr<Session>> sessions;
@@ -662,7 +650,6 @@ void Client::handle_disconnect(const JsonRpcClient* source)
             session->retire();
 
     {
-        // NODEJS REFERENCE: client.ts clearSessionRoutes
         std::lock_guard<std::mutex> lock(held_mutex_);
         held_session_events_.clear();
         held_session_event_count_ = 0;
@@ -792,8 +779,6 @@ CancellationToken Client::session_initialization_token() const
     return session_initialization_.token();
 }
 
-// C# REFERENCE: Client.cs StopAsync/ForceStopAsync (_startupCancellation.Cancel)
-// NODEJS REFERENCE: client.ts invalidateSessionInitializations
 void Client::cancel_startup(bool end_session_initializations)
 {
     std::vector<std::shared_ptr<StartAttempt>> attempts;
@@ -820,7 +805,6 @@ std::future<void> Client::start()
     return start(std::stop_token{});
 }
 
-// C# REFERENCE: Client.cs StartAsync(CancellationToken)
 std::future<void> Client::start(std::stop_token token)
 {
     auto stop_wait = token.stop_possible()
@@ -850,9 +834,7 @@ void Client::StartWaiter::settle(std::exception_ptr error)
         promise.set_value();
 }
 
-// C# REFERENCE: Client.cs StartConnectionAsync (one _connectionTask; a joining caller's
-// token ends only its WaitAsync)
-// NODEJS REFERENCE: client.ts start (startPromise shared by concurrent callers)
+// One start runs at a time; a joining caller's token ends only its own wait.
 std::future<void> Client::acquire_start(
     std::stop_token token,
     std::unique_ptr<detail::StopTokenCancellation> stop_wait,
@@ -882,7 +864,7 @@ std::future<void> Client::acquire_start(
             begun->attempt = std::make_shared<StartAttempt>();
             begun->waiters.push_back(waiter);
             start_attempts_.push_back(begun->attempt);
-            // NODEJS REFERENCE: client.ts start (a start requested during stop() fails)
+            // A start requested during stop() fails.
             if (stops_in_progress_.load() > 0)
                 begun->attempt->cancel();
             shared_start_ = begun;
@@ -957,9 +939,8 @@ void Client::run_start(const std::shared_ptr<StartAttempt>& attempt, std::stop_t
     attempt->throw_if_cancelled();
 
     {
-        // NODEJS REFERENCE: client.ts doStart (killCliProcess before spawning): reap what a
-        // timed-out stop(), an abort() or a lost connection left, outside mutex_ because
-        // closing a connection runs callbacks that take it.
+        // Before spawning, reap what a timed-out stop(), an abort() or a lost connection left,
+        // outside mutex_ because closing a connection runs callbacks that take it.
         std::vector<UnexitedRuntime> stale;
         {
             std::lock_guard<std::mutex> lock(mutex_);
@@ -999,7 +980,7 @@ void Client::run_start(const std::shared_ptr<StartAttempt>& attempt, std::stop_t
         start_impl(*attempt);
         set_live_rpc(rpc_);
         {
-            // NODEJS REFERENCE: client.ts doStart (a new sessionInitializationLifetime)
+            // A new lifetime for the create/resume calls on this connection.
             std::lock_guard<std::mutex> lifetime(lifetime_mutex_);
             session_initialization_ = CancellationSource{};
         }
@@ -1008,7 +989,7 @@ void Client::run_start(const std::shared_ptr<StartAttempt>& attempt, std::stop_t
     }
     catch (...)
     {
-        // NODEJS REFERENCE: client.ts doStart catch (doForceStop): a failed start keeps nothing.
+        // A failed start keeps nothing.
         const bool cancelled = attempt->cancelled.load();
         attempt->release();
         std::unique_ptr<Process> process = std::move(process_);
@@ -1049,7 +1030,7 @@ void Client::start_impl(StartAttempt& attempt)
         connect_to_server(&attempt);
         break;
     case RuntimeConnectionKind::Tcp:
-        // C# REFERENCE: Client.cs StartAsync (an external runtime keeps its port)
+        // An external runtime keeps its port.
         runtime_port_.store(tcp_port_);
         connect_to_server(&attempt);
         break;
@@ -1069,7 +1050,6 @@ void Client::start_impl(StartAttempt& attempt)
     verify_protocol_version();
     attempt.throw_if_cancelled();
     session_admission_closed_ = false;
-    // NODEJS REFERENCE: client.ts start (network.setProvider)
     if (options_.network &&
         (options_.network->resolve_proxy || options_.network->authenticate_negotiate ||
          options_.network->authenticate_basic))
@@ -1128,7 +1108,7 @@ std::optional<int> Client::runtime_port() const
 
 void Client::clear_owned_runtime_port()
 {
-    // C# REFERENCE: Client.cs ClearRuntimePort (only a port this client started is cleared)
+    // Only a port this client started is cleared.
     if (runtime_.kind == RuntimeConnectionKind::SpawnedTcp)
         runtime_port_.store(0);
 }
@@ -1140,7 +1120,7 @@ std::future<std::vector<StopError>> Client::stop()
 
 std::future<std::vector<StopError>> Client::stop(std::chrono::steady_clock::time_point deadline)
 {
-    // NODEJS REFERENCE: client.ts stop (invalidateSessionInitializations before doStop)
+    // End pending create/resume calls before stopping.
     stops_in_progress_.fetch_add(1);
     try
     {
@@ -1162,8 +1142,6 @@ std::future<std::vector<StopError>> Client::stop(std::chrono::steady_clock::time
     }
 }
 
-// NODEJS REFERENCE: client.ts doStop
-// C# REFERENCE: Client.cs StopAsync / CleanupConnectionAsync / CleanupCliProcessAsync
 std::vector<StopError> Client::stop_impl(std::chrono::steady_clock::time_point deadline)
 {
     using clock = std::chrono::steady_clock;
@@ -1211,7 +1189,6 @@ std::vector<StopError> Client::stop_impl(std::chrono::steady_clock::time_point d
                       std::chrono::duration_cast<std::chrono::milliseconds>(kCleanupTimeout).count()
                   ) +
                   "ms shutdown timeout";
-    // NODEJS REFERENCE: client.ts doStop (Promise.all over the active sessions)
     // Sessions detach concurrently; each keeps its own retry loop under the shared deadline.
     std::vector<std::optional<std::string>> detach_errors(sessions.size());
     const auto detach_one = [&](std::size_t index)
@@ -1231,7 +1208,6 @@ std::vector<StopError> Client::stop_impl(std::chrono::steady_clock::time_point d
             const auto remaining = remaining_until(detach_deadline);
             if (remaining.count() <= 0)
             {
-                // NODEJS REFERENCE: client.ts doStop (the race against an elapsed deadline)
                 last_error = detach_timeout_message;
                 break;
             }
@@ -1471,8 +1447,8 @@ void Client::force_stop()
         transport = std::move(transport_);
         bridge = std::move(request_handler_bridge_);
         state_ = ConnectionState::Disconnected;
-        // TS REFERENCE: nodejs/src/client.ts doForceStop kills this.cliProcess, which a
-        // concurrent stop() still holds while it waits for the runtime to exit.
+        // A forced stop kills the runtime process, which a concurrent stop() still holds while
+        // it waits for the runtime to exit.
         if (stopping_process_)
             stopping_process_->kill();
         stopping_rpc = stopping_rpc_;
@@ -1582,7 +1558,6 @@ Client::reap_runtimes(std::vector<UnexitedRuntime> runtimes, std::chrono::millis
     return survivors;
 }
 
-// NODEJS REFERENCE: client.ts killCliProcess (cliProcess ?? unexitedCliProcess)
 void Client::kill_unexited_process()
 {
     std::vector<UnexitedRuntime> runtimes;
@@ -1677,8 +1652,7 @@ std::string cmd_quote(const std::string& value)
 #endif
 } // namespace
 
-// NODEJS REFERENCE: client.ts startCLIServer (spawn(cliPath, args) without a shell)
-// C# REFERENCE: Client.cs StartCliServerAsync (UseShellExecute = false; no cmd /c since 42539466f)
+// The runtime is spawned directly, without a shell.
 Client::CliCommand Client::resolve_cli_command(
     const std::string& cli_path,
     const std::vector<std::string>& args,
@@ -1816,7 +1790,6 @@ Client::CliCommand Client::resolve_cli_command(
     );
 }
 
-// NODEJS REFERENCE: client.ts startInProcessRuntime
 void Client::start_in_process_runtime()
 {
     std::optional<std::string> entrypoint = runtime_.path;
@@ -1873,7 +1846,6 @@ void Client::start_in_process_runtime()
     );
 }
 
-// NODEJS REFERENCE: client.ts startCLIServer
 void Client::start_cli_server(StartAttempt& attempt)
 {
     const bool use_stdio = runtime_.kind == RuntimeConnectionKind::SpawnedStdio;
@@ -2056,7 +2028,6 @@ void Client::connect_to_server(StartAttempt* attempt)
         }
     );
 
-    // NODEJS REFERENCE: client.ts attachConnectionHandlers
     rpc_->set_request_handler(
         [this,
          ffi_host,
@@ -2066,7 +2037,6 @@ void Client::connect_to_server(StartAttempt* attempt)
         {
             if (cancellation.is_cancelled())
                 throw JsonRpcError(JsonRpcErrorCode::RequestCancelled, "Request cancelled");
-            // C# REFERENCE: InstallationConfirmation.cs / Client.cs ClientRpcHandler.
             if (method == "installations.confirm" && options_.installations.confirmation_handler)
             {
                 const auto confirmation_id = params.at("confirmationId");
@@ -2098,8 +2068,8 @@ void Client::connect_to_server(StartAttempt* attempt)
             }
             if (method == "extensionLaunchProvider.resolve" && options_.extensions.launch_provider)
                 return (*options_.extensions.launch_provider)(params, cancellation);
-            // NODEJS REFERENCE: entra.ts registerEntraTokenProvider. Provider failures are
-            // reported generically so host error details never reach the runtime.
+            // Provider failures are reported generically so host error details never reach the
+            // runtime.
             if (method == copilot::rpc::methods::kEntraTokenGetToken && options_.entra &&
                 options_.entra->token_provider)
             {
@@ -2128,7 +2098,6 @@ void Client::connect_to_server(StartAttempt* attempt)
                     throw JsonRpcError(JsonRpcErrorCode::InternalError, "Entra token provider failed");
                 return result;
             }
-            // NODEJS REFERENCE: client.ts resolveClientProxy / authenticateClient*
             if (options_.network && method.rfind("network.", 0) == 0)
             {
                 const auto& network = *options_.network;
@@ -2183,7 +2152,6 @@ void Client::connect_to_server(StartAttempt* attempt)
                     throw std::invalid_argument("Unknown skill-provider session");
                 return session->handle_skill_provider_request(method, params, cancellation);
             }
-            // NODEJS REFERENCE: client.ts onRequest("hostPolicy.preCheck")
             if (method == copilot::rpc::methods::kHostPolicyPreCheck)
             {
                 const auto session = resolve_host_policy_pre_check_session(params);
@@ -2214,7 +2182,6 @@ void Client::connect_to_server(StartAttempt* attempt)
             }
             else if (method == "memoryStore.store")
                 return handle_memory_store_request(params, cancellation);
-            // NODEJS REFERENCE: client.ts onRequest("sessionManagement.create")
             else if (method == "sessionManagement.create")
             {
                 const auto session = resolve_session_callback(params.value("sessionId", std::string{}));
@@ -2222,7 +2189,6 @@ void Client::connect_to_server(StartAttempt* attempt)
                     throw std::runtime_error("Session creation owner is unavailable");
                 return session->handle_session_management_create(params, cancellation);
             }
-            // NODEJS REFERENCE: client.ts handleSystemMessageTransform
             else if (method == "systemMessage.transform")
             {
                 if (!params.is_object() || !params.contains("sessionId") ||
@@ -2261,7 +2227,6 @@ void Client::connect_to_server(StartAttempt* attempt)
                     return value->handle(method, params);
                 throw JsonRpcError(JsonRpcErrorCode::ConnectionClosed, "Request bridge closed");
             }
-            // NODEJS REFERENCE: client.ts setupClientGlobalHandlers uiThread.run
             else if (method == copilot::rpc::methods::kUiThreadRun)
             {
                 if (runtime_.kind != RuntimeConnectionKind::InProcess ||
@@ -2275,8 +2240,8 @@ void Client::connect_to_server(StartAttempt* attempt)
                 runtime_.run_on_ui_thread([ffi_host, action_id] { ffi_host->run_ui_action(action_id); });
                 return nullptr;
             }
-            // NODEJS REFERENCE: generated/rpc.ts registerClientSessionApiHandlers (tasks.cancel).
-            // Upstream SDKs never install a tasks handler, so this always reports it missing.
+            // The official SDKs never install a tasks handler, so tasks.cancel always reports it
+            // missing.
             else if (method == copilot::rpc::methods::kTasksCancel)
             {
                 const auto session_id = params.value("sessionId", std::string{});
@@ -2284,7 +2249,6 @@ void Client::connect_to_server(StartAttempt* attempt)
                     throw std::runtime_error("No session found for sessionId: " + session_id);
                 throw std::runtime_error("No tasks handler registered for session: " + session_id);
             }
-            // NODEJS REFERENCE: client.ts attachConnectionHandlers host.* handlers
             else if (method == "host.materializeSession")
             {
                 return materialize_host_session(params);
@@ -2301,7 +2265,6 @@ void Client::connect_to_server(StartAttempt* attempt)
             }
             else if (detail::is_session_fs_request_method(method))
             {
-                // NODEJS REFERENCE: generated/rpc.ts registerClientSessionApiHandlers (sessionFs)
                 const auto session_id = params.value("sessionId", std::string{});
                 auto session = resolve_session_callback(session_id);
                 if (!session)
@@ -2326,14 +2289,12 @@ void Client::connect_to_server(StartAttempt* attempt)
                               if (auto value = rpc.lock())
                                   value->signal_connection_closed();
                           });
-    // NODEJS REFERENCE: client.ts connectViaFfi configureUiThread
     if (ffi_host)
         ffi_host->configure_ui_thread(
             kind == RuntimeConnectionKind::InProcess && static_cast<bool>(runtime_.run_on_ui_thread)
         );
 }
 
-// NODEJS REFERENCE: client.ts verifyProtocolVersion
 void Client::verify_protocol_version()
 {
     json response;
@@ -2524,8 +2485,6 @@ void Client::discard_cancelled_session(const std::shared_ptr<Session>& session, 
         cleanup_cancelled_session(connection, method, session->session_id());
 }
 
-// NODEJS REFERENCE: client.ts setupSessionFs
-// C# REFERENCE: Client.cs ConfigureSessionFsHandlers
 void Client::setup_session_fs(Session& session, const SessionStateOptions& state) const
 {
     if (!options_.session_fs)
@@ -2573,7 +2532,6 @@ void Client::setup_session_fs_or_retire(Session& session, const SessionStateOpti
     }
 }
 
-// NODEJS REFERENCE: client.ts createSession
 std::shared_ptr<Session> Client::create_session_impl(
     CreateSessionOptions options, const CancellationToken& cancellation, AnsweredSession* answered
 )
@@ -2612,7 +2570,7 @@ std::shared_ptr<Session> Client::create_session_impl(
         cloud && !options.session_id ? std::string() : options.session_id.value_or(generate_uuid_v4());
     if (!session_id.empty())
         request["sessionId"] = session_id;
-    // C# REFERENCE: Host.cs CaptureAhpSession (snapshot excludes trace context)
+    // The snapshot excludes trace context.
     std::optional<json> ahp_snapshot;
     {
         std::lock_guard<std::mutex> lock(ahp_mutex_);
@@ -2733,17 +2691,15 @@ std::shared_ptr<Session> Client::create_session_impl(
         session->set_session_id(session_id);
         sessions_[session_id] = session;
     }
-    // NODEJS REFERENCE: client.ts routeSession (cloud sessions learn their ID here)
+    // Cloud sessions learn their ID here.
     deliver_held_session_events();
     if (registration_id)
         assign_github_token_registration(*registration_id, session_id);
 
     auto capabilities = capabilities_of(response);
-    // NODEJS REFERENCE: client.ts requireAutoModeRecovery
     const bool auto_mode_unsupported = options.interaction.auto_mode_recovery.value_or(false) &&
                                        !capabilities.has("ui.autoModeRecovery");
     session->set_initial_state(string_field(response, "workspacePath"), std::move(capabilities));
-    // NODEJS REFERENCE: client.ts createSession (setPermissionModeResult)
     if (response.contains("permissionModeResult") && response["permissionModeResult"].is_object())
         session->set_permission_mode_result(
             generated::api::PermissionsSetModeResult(response["permissionModeResult"])
@@ -2777,7 +2733,6 @@ std::shared_ptr<Session> Client::create_session_impl(
     return session;
 }
 
-// NODEJS REFERENCE: client.ts resolveSessionIdPrefix
 std::string Client::resolve_session_id_prefix(
     const std::string& session_id,
     const ResumeSessionOptions& options,
@@ -2801,7 +2756,6 @@ std::string Client::resolve_session_id_prefix(
     return *resolved;
 }
 
-// NODEJS REFERENCE: client.ts resumeSession
 std::shared_ptr<Session> Client::resume_session_impl(
     std::string session_id,
     ResumeSessionOptions options,
@@ -2868,7 +2822,7 @@ std::shared_ptr<Session> Client::resume_session_impl(
                     : std::nullopt,
         };
     }
-    // NODEJS REFERENCE: client.ts resumeSession deliverHeldSessionEvents (before the RPC)
+    // Held events are delivered before the resume request.
     deliver_held_session_events();
     const std::string requested_id = session_id;
     ScopeExit drop_pending{[&]
@@ -2961,7 +2915,6 @@ std::shared_ptr<Session> Client::resume_session_impl(
             options.interaction.auto_mode_recovery.value_or(false) &&
             !capabilities.has("ui.autoModeRecovery");
         session->set_initial_state(string_field(response, "workspacePath"), std::move(capabilities));
-        // NODEJS REFERENCE: client.ts resumeSession (setOpenCanvases / setPermissionModeResult)
         {
             std::vector<generated::api::OpenCanvasInstance> open_canvases;
             if (response.contains("openCanvases") && response["openCanvases"].is_array())
@@ -2980,7 +2933,7 @@ std::shared_ptr<Session> Client::resume_session_impl(
         );
         if (auto_mode_unsupported)
         {
-            // NODEJS REFERENCE: client.ts requireAutoModeRecovery(detachOnFailure = !replaced)
+            // Detach on failure only when the session was not replaced.
             keep_session = static_cast<bool>(replaced);
             if (!replaced)
                 detach_quietly(connection, active_id);
@@ -3005,7 +2958,6 @@ std::shared_ptr<Session> Client::resume_session_impl(
             commit_github_token_registration(*registration_id);
         if (ahp_snapshot)
         {
-            // NODEJS REFERENCE: client.ts resumeSession ({ ...config, sessionId })
             (*ahp_snapshot)["sessionId"] = active_id;
             capture_host_session(
                 session,
@@ -3233,8 +3185,7 @@ std::future<GetStatusResponse> Client::get_status(std::stop_token token)
         {
             const auto rpc = ensure_connected(cancellation);
 
-            // NODEJS REFERENCE: nodejs/src/client.ts getStatus (status.get). Runtimes that
-            // do not implement status.get get the values negotiated at connect time.
+            // Runtimes that do not implement status.get get the values negotiated at connect time.
             try
             {
                 const auto response =
@@ -3370,7 +3321,6 @@ std::shared_ptr<Session> Client::get_session(const std::string& session_id)
     return (it != sessions_.end()) ? it->second : nullptr;
 }
 
-// NODEJS REFERENCE: client.ts resolveSessionCallback
 std::shared_ptr<Session> Client::resolve_session_callback(const std::string& session_id)
 {
     std::shared_ptr<Session> selected;
@@ -3414,7 +3364,6 @@ std::shared_ptr<Session> Client::resolve_session_callback(const std::string& ses
 // RPC Handlers
 // =============================================================================
 
-// NODEJS REFERENCE: client.ts resolveSkillProviderSession
 std::shared_ptr<Session> Client::resolve_skill_provider_session(const std::string& session_id)
 {
     const auto session = resolve_session_callback(session_id);
@@ -3436,7 +3385,7 @@ std::shared_ptr<Session> Client::resolve_skill_provider_session(const std::strin
     return session;
 }
 
-// NODEJS REFERENCE: client.ts onRequest("hostPolicy.preCheck") pending-resume routing
+// Routes hostPolicy.preCheck, including to a session whose resume is pending.
 std::shared_ptr<Session> Client::resolve_host_policy_pre_check_session(const json& params)
 {
     auto session = resolve_session_callback(params.value("sessionId", std::string{}));
@@ -3462,10 +3411,9 @@ std::shared_ptr<Session> Client::resolve_host_policy_pre_check_session(const jso
 
 namespace
 {
-// NODEJS REFERENCE: client.ts MAX_HELD_SESSION_EVENTS
 constexpr std::size_t kMaxHeldSessionEvents = 8192;
 
-// NODEJS REFERENCE: client.ts SETTLED_BY (request event -> the event that settles it)
+// Maps a request event to the event that settles it.
 const char* settled_by(const std::string& type)
 {
     if (type == "permission.requested")
@@ -3482,7 +3430,6 @@ const char* settled_by(const std::string& type)
 }
 } // namespace
 
-// NODEJS REFERENCE: client.ts handleSessionEventNotification
 void Client::handle_session_event(const std::string& /*method*/, const json& params)
 {
     if (!params.contains("sessionId") || !params["sessionId"].is_string() ||
@@ -3523,7 +3470,6 @@ void Client::handle_session_event(const std::string& /*method*/, const json& par
         deliver_held_session_events();
 }
 
-// NODEJS REFERENCE: client.ts holdSessionEvent. Caller holds held_mutex_.
 void Client::hold_session_event(const std::string& session_id, HeldSessionEvent held)
 {
     while (held_session_event_count_ >= kMaxHeldSessionEvents)
@@ -3554,9 +3500,8 @@ void Client::hold_session_event(const std::string& session_id, HeldSessionEvent 
     ++held_session_event_count_;
 }
 
-// NODEJS REFERENCE: client.ts deliverHeldSessionEvents. A held request whose settling
-// event was also held was answered while this client was not listening: observers see
-// it, but no handler is asked to answer it again.
+// A held request whose settling event was also held was answered while this client was
+// not listening: observers see it, but no handler is asked to answer it again.
 void Client::deliver_held_session_events()
 {
     for (;;)
@@ -3648,7 +3593,6 @@ void Client::discard_held_session_events(const std::string& session_id)
     }
 }
 
-// NODEJS REFERENCE: client.ts handleGitHubTokenRequest
 json Client::handle_github_token_request(const json& params)
 {
     const auto registration_id = params.value("registrationId", "");
@@ -3704,7 +3648,6 @@ json Client::handle_github_token_request(const json& params)
     return json{{"kind", "cancelled"}};
 }
 
-// NODEJS REFERENCE: generated/rpc.ts providerToken.getToken
 json Client::handle_provider_token_request(const json& params)
 {
     const auto session_id = params.value("sessionId", "");
@@ -3717,7 +3660,6 @@ json Client::handle_provider_token_request(const json& params)
     return session->handle_provider_token_request(params.value("providerName", ""));
 }
 
-// NODEJS REFERENCE: client.ts handleShellAuthenticationRequest
 json Client::handle_shell_authentication_request(const json& params)
 {
     const json cancel{{"action", "cancel"}};
@@ -3786,7 +3728,6 @@ void Client::cancel_shell_authentication_request(const json& params)
     source->cancel();
 }
 
-// NODEJS REFERENCE: client.ts handleMemoryStoreRequest
 json Client::handle_memory_store_request(const json& params, const CancellationToken& cancellation)
 {
     const auto session = get_session(params.value("sessionId", ""));
@@ -4011,8 +3952,6 @@ void run_detached(std::function<void()> action)
 
 } // namespace
 
-// NODEJS REFERENCE: client.ts startAhpHost
-// C# REFERENCE: Host.cs StartAhpHostAsync
 std::future<AhpHost> Client::start_ahp_host(AhpHostOptions options)
 {
     return std::async(
@@ -4095,7 +4034,6 @@ std::future<AhpHost> Client::start_ahp_host(AhpHostOptions options)
     );
 }
 
-// NODEJS REFERENCE: client.ts handleHostExit
 void Client::handle_host_exit(const AhpHostExit& exit)
 {
     release_host_sessions(exit.host_id);
@@ -4111,8 +4049,6 @@ void Client::handle_host_exit(const AhpHostExit& exit)
     run_detached([on_exit = std::move(on_exit), exit]() { on_exit(exit); });
 }
 
-// NODEJS REFERENCE: client.ts attachConnectionHandlers host.exited /
-// host.authenticationCancelled / host.sessionReleased
 void Client::handle_host_notification(const std::string& method, const json& params)
 {
     if (!params.is_object())
@@ -4153,7 +4089,6 @@ void Client::handle_host_notification(const std::string& method, const json& par
     }
 }
 
-// NODEJS REFERENCE: client.ts disconnectHosts
 void Client::disconnect_hosts()
 {
     std::set<std::string> host_ids;
@@ -4177,7 +4112,6 @@ void Client::disconnect_hosts()
     }
 }
 
-// NODEJS REFERENCE: client.ts releaseHostSessions
 void Client::release_host_sessions(const std::string& host_id)
 {
     std::vector<std::shared_ptr<AhpAuthenticationAttempt>> attempts;
@@ -4206,7 +4140,6 @@ void Client::release_host_sessions(const std::string& host_id)
         release_host_session(id);
 }
 
-// NODEJS REFERENCE: client.ts releaseHostSession
 void Client::release_host_session(const std::string& handoff_id)
 {
     std::shared_ptr<AhpHandoff> entry;
@@ -4230,7 +4163,6 @@ void Client::release_host_session(const std::string& handoff_id)
     notify_host_session_released(std::move(session), std::move(on_released));
 }
 
-// NODEJS REFERENCE: client.ts notifyHostSessionReleased
 void Client::notify_host_session_released(
     std::shared_ptr<Session> session, std::function<void(std::shared_ptr<Session>)> on_released
 )
@@ -4241,8 +4173,6 @@ void Client::notify_host_session_released(
                  { on_released(session); });
 }
 
-// NODEJS REFERENCE: client.ts createHostSession
-// C# REFERENCE: Host.cs MaterializeAhpSessionAsync
 // The factory runs on the request worker thread; cancellation is cooperative through
 // the request's token, and a handoff that ended meanwhile is rejected afterwards.
 json Client::materialize_host_session(const json& params)
@@ -4371,8 +4301,6 @@ json Client::materialize_host_session(const json& params)
     }
 }
 
-// NODEJS REFERENCE: client.ts attachConnectionHandlers host.validateAuthentication
-// C# REFERENCE: Host.cs ValidateAhpAuthenticationAsync
 json Client::validate_host_authentication(const json& params, const CancellationToken& cancellation)
 {
     const std::string host_id = params.value("hostId", "");
@@ -4435,8 +4363,6 @@ json Client::validate_host_authentication(const json& params, const Cancellation
     }
 }
 
-// NODEJS REFERENCE: client.ts createSession/resumeSession hostHandoffs capture
-// C# REFERENCE: Host.cs CaptureAhpSession
 void Client::capture_host_session(
     const std::shared_ptr<Session>& session, json config, const std::optional<json>& applied
 )

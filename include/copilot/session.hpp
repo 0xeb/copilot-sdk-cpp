@@ -29,8 +29,6 @@ class SessionWorkflowApi;
 
 /// UI helpers backed by `session.ui.elicitation`. Every method throws when the
 /// host has not advertised `capabilities.ui.elicitation`.
-// NODEJS REFERENCE: nodejs/src/session.ts SessionUiApi
-// C# REFERENCE: dotnet/src/Types.cs ISessionUiApi
 class SessionUiApi
 {
   public:
@@ -51,8 +49,8 @@ class SessionUiApi
     Session& session_;
 };
 
-/// Peer-session management (`session.management.*`). @experimental — upstream marks the
-/// feature experimental and off by default; shapes may change.
+/// Peer-session management (`session.management.*`). @experimental: off by default, and the
+/// shapes may change.
 ///
 /// Enable it on each session that should be discoverable, then list live peers and
 /// message them by full session id:
@@ -64,8 +62,6 @@ class SessionUiApi
 /// @endcode
 /// The receiver sees the text as a `system.notification` (see `peer_message_from_event`)
 /// and an idle receiver starts a turn. `accepted` is not a reply.
-// NODEJS REFERENCE: nodejs/src/generated/rpc.ts createSessionRpc management.*
-// RUST REFERENCE: rust/tests/session_management_test.rs
 class SessionManagementApi
 {
   public:
@@ -93,7 +89,6 @@ class SessionManagementApi
 
 /// Session naming (`session.name.*`). Peers address each other by exact name in the
 /// management model tools and `ManagedSessionInfo::name`.
-// NODEJS REFERENCE: nodejs/src/generated/rpc.ts createSessionRpc name.*
 class SessionNameApi
 {
   public:
@@ -115,7 +110,6 @@ class SessionNameApi
 std::optional<PeerMessage> peer_message_from_event(const SessionEvent& event);
 
 /// Runs an MCP auth handler and maps its result to the mcp.oauth.handlePendingRequest payload.
-// NODEJS REFERENCE: nodejs/src/session.ts _executeMcpAuthAndRespond
 json build_mcp_auth_response(
     const McpAuthHandler& handler, const McpAuthRequest& request, const std::string& session_id
 );
@@ -266,7 +260,6 @@ class Session : public std::enable_shared_from_this<Session>
     /// send() that a stop request on `token` ends early: the future fails at once with
     /// RequestCancelledError and the runtime is sent `$/cancelRequest`. A message the runtime
     /// already accepted keeps running; call abort() to stop the turn.
-    // C# REFERENCE: Session.cs SendAsync(options, CancellationToken)
     std::future<std::string> send(MessageOptions options, std::stop_token token);
 
     /// Abort the current message processing
@@ -276,15 +269,12 @@ class Session : public std::enable_shared_from_this<Session>
 
     /// Get every event in the session history (`session.getMessages`).
     /// @return Future that resolves to list of session events
-    // NODEJS REFERENCE: nodejs/src/session.ts getEvents
     std::future<std::vector<SessionEvent>> get_events();
-    // C# REFERENCE: Session.cs GetEventsAsync(CancellationToken)
     std::future<std::vector<SessionEvent>> get_events(std::stop_token token);
 
     /// Get the session history as raw JSON, exactly as the runtime sent it.
     /// Unknown fields, explicit nulls and large integers survive untouched, so the
     /// result can be forwarded to RPCs such as taskAnalytics.classifyTrajectory.
-    /// NODEJS REFERENCE: nodejs/src/session.ts getRawEvents
     std::future<std::vector<json>> get_raw_events();
 
     /// Send a message and wait until the session becomes idle.
@@ -297,7 +287,6 @@ class Session : public std::enable_shared_from_this<Session>
 
     /// send_and_wait() that a stop request on `token` ends early with RequestCancelledError
     /// (the timeout still applies). The turn is not aborted; call abort() for that.
-    // C# REFERENCE: Session.cs SendAndWaitAsync(options, timeout, CancellationToken)
     std::future<std::optional<SessionEvent>>
     send_and_wait(MessageOptions options, std::chrono::seconds timeout, std::stop_token token);
 
@@ -369,21 +358,17 @@ class Session : public std::enable_shared_from_this<Session>
     );
     void register_memory_store(MemoryStoreHandler handler);
     /// Answer a `sessionManagement.create` request with the registered creation handler.
-    // NODEJS REFERENCE: nodejs/src/session.ts _handleSessionManagementCreate
     json handle_session_management_create(const json& request, const CancellationToken& cancellation);
 
     /// Install the experimental `hostPolicy.preCheck` callback.
-    // NODEJS REFERENCE: nodejs/src/session.ts _registerHostPolicyPreCheck
     void register_host_policy_pre_check(HostPolicyPreCheckHandler handler);
     /// Answer a `hostPolicy.preCheck` request. Retiring the session cancels the callback.
-    // NODEJS REFERENCE: nodejs/src/session.ts _handleHostPolicyPreCheck
     json handle_host_policy_pre_check(const json& params, const CancellationToken& cancellation);
 
     /// Section transform callbacks keyed by section id (`systemMessage.transform`).
     void register_transform_callbacks(std::map<std::string, SectionTransformFn> callbacks);
     /// Answer a `systemMessage.transform` request. Sections without a callback, or
     /// whose callback throws, are returned unchanged.
-    // NODEJS REFERENCE: nodejs/src/session.ts _handleSystemMessageTransform
     json handle_system_message_transform(const json& sections);
 
     /// Install the `sessionFs.*` request handler (built from the session's provider).
@@ -422,7 +407,6 @@ class Session : public std::enable_shared_from_this<Session>
 
     /// Permission mode the runtime applied from the create/resume `permissionMode`
     /// option, or nullopt when none was requested or the runtime did not report it.
-    // NODEJS REFERENCE: nodejs/src/session.ts permissionModeResult
     std::optional<generated::api::PermissionsSetModeResult> permission_mode_result() const
     {
         std::lock_guard<std::mutex> lock(resume_state_mutex_);
@@ -437,7 +421,6 @@ class Session : public std::enable_shared_from_this<Session>
     /// Canvas instances currently open in this session. Seeded from the resume
     /// response and kept current by `session.canvas.opened`/`closed` events.
     /// Returns a copy.
-    // NODEJS REFERENCE: nodejs/src/session.ts openCanvases
     std::vector<generated::api::OpenCanvasInstance> open_canvases() const
     {
         std::lock_guard<std::mutex> lock(resume_state_mutex_);
@@ -522,15 +505,14 @@ class Session : public std::enable_shared_from_this<Session>
     /// A handler already running is user code on a background task and cannot be
     /// interrupted; this ensures that when it returns, its result is dropped
     /// instead of being sent as `session.tools.handlePendingToolCall` over a
-    /// connection that is closing. Called by Client during stop, mirroring
-    /// upstream github/copilot-sdk 53e74d81.
+    /// connection that is closing. Called by Client during stop.
     void cancel_pending_tool_invocations() noexcept;
 
     /// Host tool invocations dispatched but not yet answered. Exposed so the
     /// cancellation contract is observable from a test.
     int pending_tool_invocations() const noexcept;
 
-    /// Outcome of detach(). Mirrors upstream's SessionDetachResponse.
+    /// Outcome of detach().
     struct DetachResult
     {
         /// Whether the runtime released the session.
@@ -543,8 +525,7 @@ class Session : public std::enable_shared_from_this<Session>
 
     /// Detach the session from this connection.
     ///
-    /// Calls `session.detach`, which replaced `session.destroy` as the SDK
-    /// teardown RPC upstream (github/copilot-sdk fcffcdf0). A `success: false`
+    /// Calls `session.detach`. A `success: false`
     /// response is reported here rather than thrown: teardown should not fail
     /// because the runtime declined to release a session.
     std::future<DetachResult> detach();
@@ -610,20 +591,17 @@ class Session : public std::enable_shared_from_this<Session>
     /// enable the management tool group; enable it separately via
     /// `management().configure({.enabled = true})`. The previous handler is restored
     /// when the RPC fails.
-    // NODEJS REFERENCE: nodejs/src/session.ts setSessionCreationHandler
     std::future<generated::api::SessionManagementPolicy>
     set_session_creation_handler(SessionCreationHandler handler);
 
     /// Write a message to the session timeline (`session.log`).
-    // NODEJS REFERENCE: nodejs/src/session.ts log
     std::future<void> log(std::string message, LogOptions options = {});
 
     // =========================================================================
     // Model & Mode (v0.1.49 additions)
     // =========================================================================
 
-    /// Options for set_model() mirroring upstream session.model.switchTo params.
-    // C# REFERENCE: dotnet/src/Types.cs SetModelOptions
+    /// Options for set_model() (`session.model.switchTo` parameters).
     struct SetModelOptions;
 
     /// Switch the session to a different model mid-conversation.
@@ -674,7 +652,7 @@ class Session : public std::enable_shared_from_this<Session>
     /// preference rather than just succeeding.
     ///
     /// @param auto_tier Preference to activate, or nullopt to return to
-    ///                  provider-default Auto routing (upstream's ResetAutoTier).
+    ///                  provider-default Auto routing.
     std::future<AutoTierResult> set_auto_tier(std::optional<AutoTier> auto_tier);
 
     /// Copilot Fusion tier, as named by the CLI's `--fusion-tier`.
@@ -690,7 +668,6 @@ class Session : public std::enable_shared_from_this<Session>
     /// Calls session.model.switchFusionTier. Like set_auto_tier(), the change takes
     /// effect on a later user turn that uses the `fusion` or `auto` model; call
     /// set_auto_tier(std::nullopt) to return to provider-default routing.
-    /// NODEJS REFERENCE: nodejs/src/session.ts setFusionTier
     std::future<AutoTierResult> set_fusion_tier(FusionTier fusion_tier);
 
     struct SetModelOptions
@@ -710,7 +687,7 @@ class Session : public std::enable_shared_from_this<Session>
         std::optional<FusionTier> fusion_tier;
     };
 
-    /// Agent interaction mode. Matches upstream nodejs SessionMode union.
+    /// Agent interaction mode.
     enum class Mode
     {
         Interactive,

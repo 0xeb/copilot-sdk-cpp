@@ -130,7 +130,6 @@ int main()
 {
     try
     {
-        // Create client
         copilot::ClientOptions options;
         options.observability.log_level = copilot::LogLevel::Info;
 
@@ -194,7 +193,6 @@ int main()
         std::condition_variable cv;
         std::atomic<bool> idle{false};
 
-        // Subscribe to events
         auto subscription = session->on(
             [&](const copilot::SessionEvent& event)
             {
@@ -272,7 +270,6 @@ int main()
             std::cout << "\n> ";
         }
 
-        // Cleanup
         std::cout << "\nCleaning up...\n";
         session->destroy().get();
         client.stop().get();

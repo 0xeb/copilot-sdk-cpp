@@ -15,7 +15,6 @@ namespace api = generated::api;
 std::future<std::vector<api::DecisionModelInfo>>
 CopilotDecisions::list_models(std::optional<api::ModelsListRequest> request) const
 {
-    // NODEJS REFERENCE: nodejs/src/decisions.ts listModels
     json params = request ? request->raw() : json::object();
     if (!params.is_object())
         params = json::object();
@@ -39,7 +38,6 @@ CopilotDecisions::list_models(std::optional<api::ModelsListRequest> request) con
 
 std::future<DecisionsAskResultWithNames> CopilotDecisions::ask(api::DecisionsAskRequest request) const
 {
-    // NODEJS REFERENCE: nodejs/src/decisions.ts ask
     return std::async(
         std::launch::async,
         [client = client_, params = request.raw()]() mutable
@@ -68,7 +66,6 @@ std::future<YesNoResult> CopilotDecisions::yes_no(
     YesNoOptions options
 ) const
 {
-    // NODEJS REFERENCE: nodejs/src/decisions.ts yesNo
     json request = json::object();
     if (const auto* text = std::get_if<std::string>(&context))
         request["context"] = json{{"kind", "text"}, {"text", *text}};
@@ -112,7 +109,6 @@ std::future<YesNoResult> CopilotDecisions::yes_no(
 
 std::optional<api::DecisionErrorData> decision_error_data(const std::exception& error)
 {
-    // NODEJS REFERENCE: nodejs/src/decisions.ts decisionErrorData + DECISION_ERROR_KINDS
     static constexpr std::array<std::string_view, 10> kDecisionErrorKinds{
         "notEnabled",
         "noModel",

@@ -38,10 +38,8 @@ class FfiTransport : public ITransport
     const std::string& library_path() const noexcept { return library_path_; }
 
     /// Enable or disable routing native UI actions through `uiThread.run`.
-    // NODEJS REFERENCE: nodejs/src/ffiRuntimeHost.ts configureUiThread
     void configure_ui_thread(bool enabled);
     /// Execute a native UI action. Must run on the process main (UI) thread.
-    // NODEJS REFERENCE: nodejs/src/ffiRuntimeHost.ts runUiAction
     void run_ui_action(std::uint32_t action_id);
 
     /// True once the runtime confirmed the connection closed and the library was

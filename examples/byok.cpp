@@ -18,7 +18,7 @@ int main(int argc, char* argv[])
 {
     // Provider from COPILOT_SDK_BYOK_* environment variables (named "byok"), if configured
     std::optional<copilot::NamedProviderConfig> provider = copilot::ProviderConfig::from_env();
-    std::string model = copilot::ProviderConfig::model_from_env().value_or("gpt-4");
+    std::string model = copilot::ProviderConfig::model_from_env().value_or("gpt-5.1");
 
     // Command-line overrides
     std::optional<std::string> api_key;
@@ -51,7 +51,7 @@ int main(int argc, char* argv[])
             std::cout
                 << "  --base-url URL   Base URL for the API (default: https://api.openai.com/v1)\n";
             std::cout << "  --type TYPE      Provider type: openai | azure | anthropic (default: openai)\n";
-            std::cout << "  --model MODEL    Model to use (default: gpt-4)\n";
+            std::cout << "  --model MODEL    Model to use (default: gpt-5.1)\n";
             std::cout << "\nEnvironment variables (overridden by the options above):\n";
             std::cout << "  " << copilot::ProviderConfig::ENV_API_KEY << "        API key\n";
             std::cout << "  " << copilot::ProviderConfig::ENV_BASE_URL << "       Base URL\n";
@@ -94,7 +94,6 @@ int main(int argc, char* argv[])
         std::cout << "  API Key: " << std::string(key.size() - shown, '*')
                   << key.substr(key.size() - shown) << "\n\n";
 
-        // Create client
         copilot::ClientOptions options;
         options.observability.log_level = copilot::LogLevel::Info;
 
@@ -117,7 +116,6 @@ int main(int argc, char* argv[])
         std::condition_variable cv;
         std::atomic<bool> idle{false};
 
-        // Subscribe to events
         auto subscription = session->on(
             [&](const copilot::SessionEvent& event)
             {
@@ -187,7 +185,6 @@ int main(int argc, char* argv[])
             std::cout << "\n> ";
         }
 
-        // Cleanup
         std::cout << "\nCleaning up...\n";
         session->destroy().get();
         client.stop().get();

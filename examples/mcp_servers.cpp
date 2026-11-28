@@ -179,7 +179,6 @@ int main()
             std::cout << "\n> ";
         }
 
-        // Cleanup
         std::cout << "\nCleaning up...\n";
         session->destroy().get();
         client.stop().get();

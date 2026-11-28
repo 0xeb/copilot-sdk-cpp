@@ -119,7 +119,6 @@ void set_start_phase_hook(std::function<void(StartPhase)> hook);
 /// client.start().get();
 ///
 /// CreateSessionOptions session_options;
-/// session_options.model = "gpt-4";
 /// session_options.permissions.on_request = [](const PermissionRequest&) {
 ///     return PermissionRequestResult{.kind = "approve-once"};
 /// };
@@ -164,7 +163,6 @@ class Client
     /// If another caller's start is already in progress, this call joins it and `token`
     /// ends only this caller's wait (the future fails with StartCancelled; the shared start
     /// continues). The token has no effect once the start has completed.
-    // C# REFERENCE: Client.cs StartAsync(CancellationToken) / StartConnectionAsync
     std::future<void> start(std::stop_token token);
 
     /// Stop the client gracefully
@@ -212,7 +210,6 @@ class Client
     /// carries its id and the session is deleted in the background (bounded by
     /// request_timeout; stop(), force_stop() and ~Client end the cleanup).
     /// Cancelling also ends the wait for a start in progress, but not the start itself.
-    // C# REFERENCE: Client.cs CreateSessionAsync(config, CancellationToken)
     std::future<std::shared_ptr<Session>>
     create_session(CreateSessionOptions options, std::stop_token token);
 
@@ -230,7 +227,6 @@ class Client
 
     /// resume_session() that a stop request on `token` ends early, as create_session(options,
     /// token). A session the runtime already resumed is detached in the background.
-    // C# REFERENCE: Client.cs ResumeSessionAsync(sessionId, config, CancellationToken)
     std::future<std::shared_ptr<Session>> resume_session(
         const std::string& session_id, ResumeSessionOptions options, std::stop_token token
     );
@@ -239,7 +235,7 @@ class Client
     /// @return Future that resolves to list of session metadata
     std::future<std::vector<SessionMetadata>> list_sessions();
 
-    /// List sessions matching a filter (matches upstream nodejs SDK).
+    /// List sessions matching a filter.
     /// @param filter Filter criteria (cwd / git_root / repository / branch)
     /// @return Future that resolves to list of matching session metadata
     std::future<std::vector<SessionMetadata>> list_sessions(SessionListFilter filter);
@@ -283,7 +279,6 @@ class Client
     /// ping() that a stop request on `token` ends early with RequestCancelledError. A bounded
     /// health check: cancel the token after the budget, then force_stop() a runtime that did
     /// not answer.
-    // C# REFERENCE: Client.cs PingAsync(message, CancellationToken)
     std::future<PingResponse> ping(std::optional<std::string> message, std::stop_token token);
 
     /// Get CLI status including version and protocol information
@@ -294,7 +289,6 @@ class Client
     /// Get current authentication status
     /// @return Future that resolves to auth status response
     std::future<GetAuthStatusResponse> get_auth_status();
-    // C# REFERENCE: Client.cs GetAuthStatusAsync(CancellationToken)
     std::future<GetAuthStatusResponse> get_auth_status(std::stop_token token);
 
     /// List available models with their metadata
@@ -306,7 +300,6 @@ class Client
     /// Decision helpers: one-off yes/no, pick-one and rating questions answered by
     /// Copilot decision models. Requires the runtime's `DECISIONS_API` feature flag.
     /// @experimental
-    // NODEJS REFERENCE: client.ts decisions
     CopilotDecisions decisions()
     {
         return CopilotDecisions(*this);
@@ -315,7 +308,6 @@ class Client
     /// The TCP port the runtime is listening on, if using TCP transport.
     /// nullopt before start(), with stdio, parent-process or in-process transport,
     /// and once a runtime this client started has stopped or failed to start.
-    // C# REFERENCE: Client.cs RuntimePort
     std::optional<int> runtime_port() const;
 
     /// Invoke a low-level global RPC method.
@@ -357,7 +349,6 @@ class Client
     /// Start an AHP host that exposes this client's sessions to remote AHP clients.
     /// Select local_server, github_environment, or both. `on_exit` runs at most once.
     /// @throws std::invalid_argument for an invalid authentication/endpoint selection.
-    // NODEJS REFERENCE: client.ts startAhpHost
     std::future<AhpHost> start_ahp_host(AhpHostOptions options);
 
     // =========================================================================
@@ -706,7 +697,6 @@ class Client
     // An owned runtime that did not exit within stop()'s shutdown timeout, or that abort()
     // left running, with the connection whose read loop still waits on it. It is no
     // longer the client's process, but force_stop() and start() still kill it.
-    // NODEJS REFERENCE: client.ts unexitedCliProcess
     struct UnexitedRuntime
     {
         std::shared_ptr<JsonRpcClient> rpc;
@@ -732,7 +722,6 @@ class Client
     std::shared_ptr<SharedStart> shared_start_;
     /// stop() calls in progress; a start requested meanwhile is refused.
     std::atomic<int> stops_in_progress_{0};
-    // NODEJS REFERENCE: client.ts sessionInitializationLifetime
     CancellationSource session_initialization_;
     void set_live_rpc(std::shared_ptr<JsonRpcClient> rpc);
     bool session_admission_closed_ = true;
@@ -757,9 +746,8 @@ class Client
     /// Requested session ID -> in-flight resume, guarded by mutex_.
     std::map<std::string, PendingResume> pending_resumes_;
 
-    // Events for session IDs not registered yet (NODEJS REFERENCE: client.ts
-    // heldSessionEvents). Only the read thread adds events; held_mutex_ is never
-    // taken while mutex_ is held.
+    // Events for session IDs not registered yet. Only the read thread adds events;
+    // held_mutex_ is never taken while mutex_ is held.
     struct HeldSessionEvent
     {
         SessionEvent event;

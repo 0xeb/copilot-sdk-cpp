@@ -153,10 +153,8 @@ std::unique_ptr<SseServerWrapper> create_mcp_server()
         },
         FastMCP::ToolOptions{.description = "Get information about this MCP server"});
 
-    // Create the MCP handler
     auto handler = fastmcpp::mcp::make_mcp_handler(app);
 
-    // Create and return the SSE server
     return std::make_unique<SseServerWrapper>(handler, MCP_SERVER_HOST, MCP_SERVER_PORT);
 }
 

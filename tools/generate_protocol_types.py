@@ -48,9 +48,9 @@ def official_cli_version(root: Path) -> str:
     """Copilot CLI version the official SDK checkout is pinned to.
 
     Upstream moved this. It used to be an ordinary npm dependency recorded in
-    nodejs/package-lock.json; since the CLI began shipping via GitHub Releases
-    (github/copilot-sdk ec1c6f4b, 570ae11b) that lock file has no @github/copilot
-    entry at all and the version is declared in nodejs/src/cliVersion.ts.
+    nodejs/package-lock.json; since the CLI began shipping via GitHub Releases that
+    lock file has no @github/copilot entry and the version is declared in
+    nodejs/src/cliVersion.ts.
 
     Read the current location first and keep the lock file as a fallback so older
     references still validate. Reading the lock file unconditionally raised a bare
@@ -575,7 +575,7 @@ inline constexpr std::string_view kSurfaceSha256 = "{coverage["surfaceSha256"]}"
 
 
 def render_compatibility_types() -> str:
-    return """// Generated compatibility types retained from the first parity tranche. DO NOT EDIT.
+    return """// Generated compatibility types. DO NOT EDIT.
 
 #pragma once
 

@@ -79,7 +79,6 @@ inline constexpr int kMinProtocolVersion = generated::kMinProtocolVersion;
 /// Thrown by Client::start() when stop(), force_stop(), abort() or the start's stop_token
 /// ended the start before it connected. The client is left Disconnected and can be started
 /// again.
-// C# REFERENCE: Client.cs StartAsync (OperationCanceledException from _startupCancellation)
 class StartCancelled : public std::runtime_error
 {
   public:
@@ -134,7 +133,7 @@ class ProtocolVersionMismatch : public std::runtime_error
         const std::optional<std::string>& cli_path
     )
     {
-        // TS REFERENCE: nodejs/src/client.ts verifyProtocolVersion (message prefix)
+        // The message prefix matches the official SDKs.
         std::string message = "SDK protocol version mismatch: SDK supports versions " +
                               std::to_string(kMinProtocolVersion) + "-" +
                               std::to_string(kSdkProtocolVersion) + ", but server ";
@@ -270,7 +269,7 @@ enum class ToolResultType
     Failure,
     Rejected,
     Denied,
-    Timeout, ///< Added upstream in v0.1.49 series.
+    Timeout,
 };
 
 NLOHMANN_JSON_SERIALIZE_ENUM(
@@ -531,8 +530,6 @@ using PermissionHandlerWithContext =
 // =============================================================================
 // MCP OAuth (host-provided credentials)
 // =============================================================================
-// NODEJS REFERENCE: nodejs/src/types.ts McpAuthRequest / McpAuthResult / McpAuthHandler
-// C# REFERENCE: dotnet/src/Types.cs McpAuthContext / McpAuthResult
 
 /// Parsed parameters from an MCP server's WWW-Authenticate response.
 struct McpAuthWwwAuthenticateParams
@@ -677,7 +674,6 @@ using McpAuthHandler = std::function<
 
 /// Runtime-advertised image support for an ask_user request. Absent when the request cannot
 /// accept images.
-// NODEJS REFERENCE: generated/session-events.ts UserInputImageAttachmentConstraints
 struct UserInputImageAttachmentConstraints
 {
     std::vector<std::string> allowed_mime_types;
@@ -702,7 +698,6 @@ inline void to_json(json& j, const UserInputImageAttachmentConstraints& c)
 }
 
 /// An inline image in an answer to an ask_user request that advertised image support.
-// NODEJS REFERENCE: generated/session-events.ts UserInputImageAttachment
 struct UserInputImageAttachment
 {
     /// Image bytes as strict padded standard base64 (no data URL prefix).
@@ -955,7 +950,6 @@ inline void from_json(const json& j, ElicitationResult& r)
 using ElicitationHandler = std::function<ElicitationResult(const ElicitationContext&)>;
 
 /// Parameters for Session::ui().elicitation().
-// NODEJS REFERENCE: nodejs/src/types.ts ElicitationParams
 struct ElicitationParams
 {
     std::string message;
@@ -963,7 +957,6 @@ struct ElicitationParams
 };
 
 /// Options for Session::ui().input().
-// C# REFERENCE: dotnet/src/Types.cs UiInputOptions
 struct UiInputOptions
 {
     std::optional<std::string> title;
@@ -996,7 +989,6 @@ NLOHMANN_JSON_SERIALIZE_ENUM(
 )
 
 /// Options for Session::log().
-// C# REFERENCE: dotnet/src/Session.cs LogAsync
 struct LogOptions
 {
     /// Defaults to info on the runtime side.
@@ -1088,7 +1080,6 @@ using ExitPlanModeHandler =
 // =============================================================================
 
 /// Recovery metadata attached when the switch request is an auto-mode recovery consent.
-// NODEJS REFERENCE: nodejs/src/types.ts AutoModeRecoveryContext
 struct AutoModeRecoveryContext
 {
     std::string request_id;
@@ -1215,7 +1206,6 @@ inline void parse_hook_base(
 
 /// Sub-agent actor fields carried by every typed hook input. All absent for
 /// root-agent hooks and older runtimes.
-/// C# REFERENCE: dotnet/src/Types.cs PreToolUseHookInput.AgentId/AgentType/ParentAgentId
 struct HookActor
 {
     std::optional<std::string> agent_id;
@@ -1234,7 +1224,6 @@ inline void parse_hook_actor(const json& j, HookActor& a)
 }
 
 /// Fields shared by every hook input.
-// NODEJS REFERENCE: nodejs/src/types.ts BaseHookInput
 struct HookInputBase : HookActor
 {
     /// Unix epoch milliseconds (wire `timestamp` number).
@@ -1273,7 +1262,6 @@ inline std::optional<std::string> optional_hook_string(const json& j, const char
 /// The CLI sends an error object (`{name, message, stack}` or `{message}`): its
 /// string `message` becomes the text, and an object without one becomes its JSON.
 /// A string passes through; anything else is rejected.
-/// C# REFERENCE: dotnet/src/HookErrorTextConverter.cs
 inline std::string hook_error_text(const json& error)
 {
     if (error.is_string())
@@ -1547,7 +1535,6 @@ using ErrorOccurredHandler = std::function<
     std::optional<ErrorOccurredHookOutput>(const ErrorOccurredHookInput&, const HookInvocation&)>;
 
 /// Input for a pre-MCP-tool-call hook
-// NODEJS REFERENCE: nodejs/src/types.ts PreMcpToolCallHookInput
 struct PreMcpToolCallHookInput : HookInputBase
 {
     std::optional<std::string> tool_call_id;
@@ -1596,7 +1583,6 @@ using PreMcpToolCallHandler = std::function<
 
 /// Input for a post-tool-use-failure hook. The runtime forwards only the failure
 /// message (`error`), not the full tool result.
-// NODEJS REFERENCE: nodejs/src/types.ts PostToolUseFailureHookInput
 struct PostToolUseFailureHookInput : HookInputBase
 {
     std::optional<std::string> tool_call_id;
@@ -1637,7 +1623,6 @@ using PostToolUseFailureHandler = std::function<std::optional<
 
 /// Input for a user-prompt-transformed hook: runs after the runtime adds generated
 /// context to the prompt, before it is stored or sent to the model.
-// NODEJS REFERENCE: nodejs/src/types.ts UserPromptTransformedHookInput
 struct UserPromptTransformedHookInput : HookInputBase
 {
     std::string prompt;
@@ -1669,7 +1654,6 @@ using UserPromptTransformedHandler = std::function<std::optional<
     UserPromptTransformedHookOutput>(const UserPromptTransformedHookInput&, const HookInvocation&)>;
 
 /// Input for an agent-stop hook: the top-level agent reached a natural terminal stop.
-// NODEJS REFERENCE: nodejs/src/types.ts AgentStopHookInput
 struct AgentStopHookInput : HookInputBase
 {
     /// Why the agent stopped (for example, "end_turn").
@@ -1684,7 +1668,7 @@ inline void from_json(const json& j, AgentStopHookInput& h)
     parse_hook_input_base(j, h);
     h.stop_reason = optional_hook_string(j, "stopReason");
     h.transcript_path = optional_hook_string(j, "transcriptPath");
-    // NODEJS REFERENCE: session.ts deserializeHookInput (stop_hook_active -> stopHookActive)
+    // The runtime may send stop_hook_active in either spelling.
     for (const char* key : {"stop_hook_active", "stopHookActive"})
     {
         if (j.contains(key) && j[key].is_boolean())
@@ -1714,7 +1698,6 @@ using AgentStopHandler = std::function<
 
 /// Input for the hook fired before a sub-agent's first turn. Session metadata
 /// belongs to the parent session.
-// NODEJS REFERENCE: nodejs/src/types.ts SubagentStartHookInput
 struct SubagentStartHookInput : HookInputBase
 {
     std::string transcript_path;
@@ -1757,7 +1740,6 @@ using SubagentStartHandler = std::function<
 
 /// Input for the hook fired after a sub-agent completes a turn. `response` is the
 /// child's last assistant message before any hook rewrite.
-// NODEJS REFERENCE: nodejs/src/types.ts SubagentStopHookInput
 struct SubagentStopHookInput : SubagentStartHookInput
 {
     /// "end_turn".
@@ -1799,7 +1781,6 @@ using SubagentStopHandler = std::function<
     std::optional<SubagentStopHookOutput>(const SubagentStopHookInput&, const HookInvocation&)>;
 
 /// Hook handlers configuration for a session
-// NODEJS REFERENCE: nodejs/src/types.ts SessionHooks
 struct SessionHooks
 {
     std::optional<PreToolUseHandler> on_pre_tool_use;
@@ -1832,7 +1813,6 @@ struct SessionHooks
 
 /// Rewrites a rendered system prompt section. Receives the current content and
 /// returns the replacement. A throwing callback leaves the section unchanged.
-// NODEJS REFERENCE: nodejs/src/types.ts SectionTransformFn
 using SectionTransformFn = std::function<std::string(const std::string& content)>;
 
 /// Override operation for a single system prompt section
@@ -1914,7 +1894,6 @@ inline void from_json(const json& j, AzureOptions& o)
 }
 
 /// Arguments passed to a BearerTokenProvider.
-// NODEJS REFERENCE: nodejs/src/types.ts ProviderTokenArgs
 struct ProviderTokenArgs
 {
     std::string provider_name;
@@ -1927,7 +1906,6 @@ struct ProviderTokenArgs
 using BearerTokenProvider = std::function<std::string(const ProviderTokenArgs&)>;
 
 /// A named model-provider connection (BYOK).
-// NODEJS REFERENCE: nodejs/src/types.ts NamedProviderConfig
 struct NamedProviderConfig
 {
     std::string name;
@@ -1999,8 +1977,6 @@ inline void from_json(const json& j, NamedProviderConfig& c)
 }
 
 /// Per-property model capability overrides, deep-merged over runtime defaults.
-// C# REFERENCE: dotnet/src/Generated/Rpc.cs ModelCapabilitiesOverride
-// NODEJS REFERENCE: nodejs/src/types.ts ModelCapabilitiesOverride
 struct ModelCapabilitiesOverrideLimitsVision
 {
     std::optional<std::vector<std::string>> supported_media_types;
@@ -2111,7 +2087,6 @@ inline void from_json(const json& j, ModelCapabilitiesOverride& c)
 }
 
 /// A model registered against a named provider.
-// NODEJS REFERENCE: nodejs/src/types.ts ProviderModelConfig
 struct ProviderModelConfig
 {
     std::optional<json> auto_local;
@@ -2227,8 +2202,6 @@ struct ProviderConfig
 // MCP Server Configuration
 // =============================================================================
 
-// NODEJS REFERENCE: nodejs/src/types.ts MCPStdioServerConfig / MCPHTTPServerConfig
-// C# REFERENCE: dotnet/src/Types.cs McpStdioServerConfig / McpHttpServerConfig
 
 namespace detail
 {
@@ -2274,7 +2247,6 @@ struct McpLocalServerConfig
     std::optional<int> timeout;
     /// "auto" lets the runtime defer this server's tools behind tool search; "never" keeps
     /// them in the initial tool list. Unset lets the runtime decide.
-    // NODEJS REFERENCE: nodejs/src/types.ts MCPServerConfigBase.deferTools
     std::optional<std::string> defer_tools;
     std::string command;
     std::optional<std::vector<std::string>> args;
@@ -2323,7 +2295,6 @@ struct McpRemoteServerConfig
     std::optional<int> timeout;
     /// "auto" lets the runtime defer this server's tools behind tool search; "never" keeps
     /// them in the initial tool list. Unset lets the runtime decide.
-    // NODEJS REFERENCE: nodejs/src/types.ts MCPServerConfigBase.deferTools
     std::optional<std::string> defer_tools;
     std::string url;
     std::optional<std::map<std::string, std::string>> headers;
@@ -2697,13 +2668,11 @@ struct Tool
     json parameters_schema;
     ToolHandler handler;
 
-    /// When true, explicitly indicates this tool is intended to override a
-    /// built-in tool of the same name. If not set and the name clashes with
-    /// a built-in tool, the runtime returns an error. (Upstream v0.1.49+)
+    /// Overrides a built-in tool of the same name. Without it, a name that clashes with
+    /// a built-in tool is an error.
     bool overrides_built_in_tool = false;
 
-    /// When true, the tool can execute without a permission prompt.
-    /// (Upstream v0.1.49+)
+    /// The tool runs without a permission prompt.
     bool skip_permission = false;
 
     /// Lazy-loading policy for tool search.
@@ -2806,7 +2775,6 @@ inline void from_json(const json& j, InfiniteSessionConfig& c)
 // Session Configuration
 // =============================================================================
 
-// C# REFERENCE: dotnet/src/Types.cs ISkillProvider and SessionConfigBase.
 struct SkillProviderDescriptor
 {
     std::string name;
@@ -2869,7 +2837,6 @@ enum class GitHubTokenAcquireReason
 };
 
 /// Inbound GitHub credential request routed to SessionGitHubOptions::token_provider.
-// NODEJS REFERENCE: nodejs/src/client.ts handleGitHubTokenRequest
 struct GitHubTokenRequest
 {
     /// Authentication host the credential is wanted for.
@@ -2901,7 +2868,6 @@ using GitHubTokenProvider = std::function<std::optional<GitHubToken>(const GitHu
 // -----------------------------------------------------------------------------
 
 /// A memory the runtime asks the host to persist.
-// NODEJS REFERENCE: nodejs/src/types.ts StoredMemory
 struct StoredMemory
 {
     std::string session_id;
@@ -2929,10 +2895,8 @@ using MemoryStoreHandler = std::function<void(const StoredMemory&, const Cancell
 /// session, and dispose it with the host. Do not copy the parent's conversation.
 /// Receives a `SessionManagementCreateHostRequest` and returns a
 /// `SessionManagementCreateResult` (wire JSON).
-// NODEJS REFERENCE: nodejs/src/types.ts SessionCreationHandler
 using SessionCreationHandler = std::function<json(const json& request, const CancellationToken&)>;
 
-// NODEJS REFERENCE: nodejs/src/types.ts MemoryConfiguration
 struct MemoryConfiguration
 {
     bool enabled = false;
@@ -2960,7 +2924,6 @@ inline void from_json(const json& j, MemoryConfiguration& c)
 // -----------------------------------------------------------------------------
 
 /// Context passed to a CommandHandler when the user runs a registered slash command.
-// NODEJS REFERENCE: nodejs/src/types.ts CommandContext
 struct CommandContext
 {
     std::string session_id;
@@ -2975,7 +2938,6 @@ struct CommandContext
 /// Runs a slash command. Throwing reports the exception message back to the runtime.
 using CommandHandler = std::function<void(const CommandContext&)>;
 
-// NODEJS REFERENCE: nodejs/src/types.ts CommandDefinition
 struct CommandDefinition
 {
     std::string name;
@@ -3004,7 +2966,6 @@ NLOHMANN_JSON_SERIALIZE_ENUM(
 )
 
 /// A shell command is waiting on interactive authentication input.
-// NODEJS REFERENCE: nodejs/src/types.ts ShellAuthenticationRequest
 struct ShellAuthenticationRequest
 {
     std::string request_id;
@@ -3055,7 +3016,6 @@ using HostDiagnostics = generated::api::HostDiagnostics;
 using OpenCanvasInstance = generated::api::OpenCanvasInstance;
 
 /// Non-persisted opt-in to image generation (experimental).
-// NODEJS REFERENCE: nodejs/src/types.ts ImageGenerationConfig
 struct ImageGenerationConfig
 {
     std::optional<bool> enabled;
@@ -3084,7 +3044,6 @@ inline void from_json(const json& j, ImageGenerationConfig& c)
 }
 
 /// Override for the runtime's built-in tool-search behavior.
-// NODEJS REFERENCE: nodejs/src/types.ts ToolSearchConfig
 struct ToolSearchConfig
 {
     std::optional<bool> enabled;
@@ -3108,7 +3067,6 @@ inline void from_json(const json& j, ToolSearchConfig& c)
 }
 
 /// Configuration for the built-in GitHub MCP server.
-// NODEJS REFERENCE: nodejs/src/types.ts GitHubMcpToolConfig
 struct GitHubMcpToolConfig
 {
     std::optional<bool> enable_all_tools;
@@ -3150,7 +3108,6 @@ inline constexpr const char* kAllowAutoOnly = "allow-auto-only";
 } // namespace disable_bypass_permissions_modes
 
 /// Permissions-only managed policy injected by the host.
-// NODEJS REFERENCE: nodejs/src/types.ts ManagedSettingsPermissions
 struct ManagedSettingsPermissions
 {
     /// Unknown values are forwarded so newer runtime policies fail closed.
@@ -3191,7 +3148,6 @@ inline void from_json(const json& j, ManagedSettingsPermissions& p)
 }
 
 /// Host-injected enterprise managed settings.
-// NODEJS REFERENCE: nodejs/src/types.ts ManagedSettings
 struct ManagedSettings
 {
     std::optional<ManagedSettingsPermissions> permissions;
@@ -3210,7 +3166,6 @@ inline void from_json(const json& j, ManagedSettings& s)
 }
 
 /// One configuration entry of an ExP assignment response.
-// NODEJS REFERENCE: nodejs/src/types.ts ExpConfigEntry
 struct ExpConfigEntry
 {
     std::string id;
@@ -3230,7 +3185,6 @@ inline void from_json(const json& j, ExpConfigEntry& e)
 }
 
 /// ExP ("flight") assignment data in the experimentation service's PascalCase wire shape.
-// NODEJS REFERENCE: nodejs/src/types.ts CopilotExpAssignmentResponse
 struct CopilotExpAssignmentResponse
 {
     std::vector<std::string> features;
@@ -3272,7 +3226,6 @@ inline void from_json(const json& j, CopilotExpAssignmentResponse& r)
 }
 
 /// Stable extension identity for session participants that provide canvases.
-// NODEJS REFERENCE: nodejs/src/types.ts ExtensionInfo
 struct ExtensionInfo
 {
     /// Namespace/source, e.g. "github-app".
@@ -3293,7 +3246,6 @@ inline void from_json(const json& j, ExtensionInfo& e)
 
 /// Stable identity for a connection that supplies built-in canvases. The id is used
 /// verbatim as the canvas extension id; ids starting with "connection:" are reserved.
-// NODEJS REFERENCE: nodejs/src/types.ts CanvasProviderIdentity
 struct CanvasProviderIdentity
 {
     std::string id;
@@ -3316,7 +3268,6 @@ inline void from_json(const json& j, CanvasProviderIdentity& p)
 // -----------------------------------------------------------------------------
 // Session option groups
 // -----------------------------------------------------------------------------
-// NODEJS REFERENCE: nodejs/src/types.ts SessionOptionsBase and its Session*Options groups.
 // Every group is a plain aggregate; unset fields are omitted from the wire.
 
 struct SessionInferenceOptions
@@ -3539,7 +3490,6 @@ struct SessionGitOptions
 };
 
 /// Request passed to a host-policy pre-check callback.
-// NODEJS REFERENCE: generated/rpc.ts HostPolicyPreCheckRequest
 struct HostPolicyPreCheckRequest
 {
     std::string session_id;
@@ -3607,7 +3557,6 @@ using HostPolicyPreCheckHandler = std::function<
 /// Experimental: non-prompting host-policy callback invoked before the Assisted Permissions
 /// judge for eligible path, read and custom-tool requests. Re-supply it on resume.
 /// Unsupported and remote runtimes ignore it.
-// NODEJS REFERENCE: nodejs/src/types.ts HostPolicyPreCheckOptions
 struct HostPolicyPreCheckOptions
 {
     /// Host policy revision from 0 through 2^53 - 1.
@@ -3668,13 +3617,11 @@ struct SessionStateOptions
     std::optional<bool> enable_cross_session_store;
     /// Required when ClientOptions::session_fs is set: builds the filesystem provider
     /// for each created or resumed session.
-    // NODEJS REFERENCE: nodejs/src/types.ts SessionOptionsBase.state.createSessionFsProvider
     std::function<std::shared_ptr<SessionFsProvider>(Session& session)> create_session_fs_provider;
 };
 
 /// Session-owned extension source overrides. These do not enable extensions or activate
 /// plugins; unset fields keep the existing discovery.
-// NODEJS REFERENCE: generated/rpc.ts ExtensionSources
 struct ExtensionSources
 {
     std::optional<bool> user;
@@ -3740,7 +3687,6 @@ inline void from_json(const json& j, CloudSessionOptions& c)
 }
 
 /// Options for Client::create_session.
-// NODEJS REFERENCE: nodejs/src/types.ts CreateSessionOptions (extends SessionOptionsBase)
 struct CreateSessionOptions
 {
     /// Caller-chosen session id; generated when omitted (except for cloud sessions).
@@ -3792,7 +3738,6 @@ struct CreateSessionOptions
 };
 
 /// Options for Client::resume_session.
-// NODEJS REFERENCE: nodejs/src/types.ts ResumeSessionOptions (extends SessionOptionsBase)
 struct ResumeSessionOptions
 {
     SessionInferenceOptions inference;
@@ -4037,7 +3982,7 @@ inline void to_json(json& j, const SessionContext& c)
 }
 
 /// Filter for Client::list_sessions(). All fields are optional; only matching
-/// sessions are returned. Matches upstream nodejs SessionListFilter.
+/// sessions are returned.
 struct SessionListFilter
 {
     std::optional<std::string> cwd;        ///< exact cwd match
@@ -4231,10 +4176,8 @@ inline void from_json(const json& j, SessionMetadata& m)
 }
 
 // =============================================================================
-// Session management (peer sessions) — @experimental upstream, off by default
+// Session management (peer sessions): @experimental, off by default
 // =============================================================================
-// NODEJS REFERENCE: nodejs/src/generated/rpc.ts SessionManagement* / ManagedSessionInfo
-// See docs/session-management.md upstream for the semantics.
 
 /// Who can see and message this session once management is enabled.
 enum class SessionManagementScope
@@ -4638,7 +4581,6 @@ inline void from_json(const json& j, GetModelsResponse& r)
 // =============================================================================
 
 /// Ambient-default mode for the SDK.
-// NODEJS REFERENCE: nodejs/src/types.ts CopilotClientOptions.mode
 enum class ClientMode
 {
     /// Coding-agent defaults: repository config, hooks, skills, memory, git, etc.
@@ -4670,7 +4612,6 @@ enum class RuntimeConnectionKind
 };
 
 /// Runtime transport/process selection.
-// NODEJS REFERENCE: nodejs/src/types.ts RuntimeConnection / RuntimeConnection.for*()
 struct RuntimeConnection
 {
     RuntimeConnectionKind kind = RuntimeConnectionKind::SpawnedStdio;
@@ -4696,7 +4637,6 @@ struct RuntimeConnection
     std::optional<std::string> ffi_library_path;
     /// In-process only: marshals native UI actions onto the application's UI (process
     /// main) thread. Call `action` there; it may run synchronously or be posted.
-    // NODEJS REFERENCE: nodejs/src/types.ts InProcessRuntimeConnection.runOnUiThread
     std::function<void(std::function<void()> action)> run_on_ui_thread;
 
     static RuntimeConnection for_spawned_stdio(
@@ -4822,7 +4762,6 @@ using GitHubTelemetryHandler = std::function<void(const json& notification)>;
 /// Optional features declared by the session filesystem provider. Every provider
 /// returned by SessionStateOptions::create_session_fs_provider must implement each
 /// declared feature.
-// NODEJS REFERENCE: nodejs/src/types.ts SessionFsConfig.capabilities
 struct SessionFsCapabilities
 {
     /// SQLite query/exists operations (SessionFsProvider::sqlite). When false or
@@ -4848,7 +4787,6 @@ inline void to_json(json& j, const SessionFsCapabilities& c)
 
 /// Route session storage through client-provided filesystems. Each session supplies
 /// its provider via SessionStateOptions::create_session_fs_provider.
-// NODEJS REFERENCE: nodejs/src/types.ts SessionFsConfig
 struct SessionFsConfig
 {
     /// Initial working directory for sessions (the user's project directory).
@@ -4978,7 +4916,6 @@ struct NetworkBasicCredentials
 /// `previousRejected`) and a CancellationToken that fires when the runtime stops
 /// waiting. Return std::nullopt to defer to the runtime (resolve_proxy) or to report
 /// "unavailable" (the authenticate callbacks). Never log or persist credentials.
-/// NODEJS REFERENCE: nodejs/src/types.ts NetworkConfig
 /// @experimental
 struct NetworkConfig
 {
@@ -5000,7 +4937,6 @@ struct NetworkConfig
 using EntraTokenProvider = std::function<json(const json& request, const CancellationToken&)>;
 
 /// The host application's Microsoft Entra registration, shared by its sessions.
-/// NODEJS REFERENCE: nodejs/src/types.ts EntraAuthOptions
 /// @experimental
 struct EntraAuthOptions
 {
@@ -5021,7 +4957,6 @@ struct ClientModelOptions
 };
 
 /// Options for creating a Client.
-// NODEJS REFERENCE: nodejs/src/types.ts CopilotClientOptions
 struct ClientOptions
 {
     /// Defaults to RuntimeConnection::for_default() (in-process unless

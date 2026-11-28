@@ -97,7 +97,6 @@ static std::string get_last_error_message()
 
 static std::string quote_argument(const std::string& arg)
 {
-    // Check if quoting is needed
     bool needs_quotes = arg.empty();
     if (!needs_quotes)
     {
@@ -450,7 +449,6 @@ void Process::spawn(
     // current directory when the executable is not fully-qualified.
     std::string resolved_executable = resolve_executable_for_spawn(executable, options);
 
-    // Build command line
     std::string cmdline = build_command_line(resolved_executable, {});
     for (const auto& arg : args)
         cmdline += " " + (options.verbatim_arguments ? arg : quote_argument(arg));
@@ -762,7 +760,6 @@ static bool executable_path_exists(const std::filesystem::path& candidate)
 
 std::optional<std::string> find_executable(const std::string& name)
 {
-    // Check if it's an absolute path
     if (detail::path_from_utf8(name).is_absolute())
     {
         if (executable_path_exists(detail::path_from_utf8(name)))
@@ -770,7 +767,6 @@ std::optional<std::string> find_executable(const std::string& name)
         return std::nullopt;
     }
 
-    // Get PATH
     const auto path_env = detail::env_value("PATH");
     if (!path_env)
         return std::nullopt;

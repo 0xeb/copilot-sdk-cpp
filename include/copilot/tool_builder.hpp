@@ -456,15 +456,11 @@ class ToolBuilder::StructBuilder
         p.description = std::move(description);
         p.type_schema = detail::schema_type<FieldType>::schema();
 
-        // Check if optional type
         p.required = !detail::is_optional_v<FieldType>;
 
         params_.push_back(std::move(p));
         return *this;
     }
-
-    /// Convenience: describe with just description (field name inferred - requires macro)
-    /// For now, users must provide field name explicitly
 
     /// Add enum constraint to last parameter
     template<typename... Vals>

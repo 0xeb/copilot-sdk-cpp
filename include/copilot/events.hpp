@@ -1519,7 +1519,7 @@ struct SubagentDeselectedData
 inline void from_json(const json&, SubagentDeselectedData&) {}
 
 /// Data for permission.requested event.
-/// `permission_request` / `prompt_request` are kept as raw JSON because upstream
+/// `permission_request` / `prompt_request` are kept as raw JSON because the protocol
 /// models them as large discriminated unions (shell/write/read/mcp/url/memory/...).
 /// Callers needing the variant data can inspect the JSON via these fields.
 struct PermissionRequestedData
@@ -1547,7 +1547,7 @@ inline void from_json(const json& j, PermissionRequestedData& d)
 }
 
 /// Data for permission.completed event.
-/// `result` is kept as raw JSON (PermissionResult is a large union upstream).
+/// `result` is kept as raw JSON (PermissionResult is a large union).
 struct PermissionCompletedData
 {
     std::string request_id;
@@ -3179,7 +3179,6 @@ enum class SessionEventType
     SessionCanvasRemoved,
     SessionExtensionsAttachmentsPushed,
     McpAppToolCallComplete,
-    // Added with the @github/copilot 1.0.84-5 re-pin (upstream f45c46fd).
     SessionAutoTierRecommendation,
     SessionAutoTierSwitchFailed,
     SessionModeNoticeDelivered,
@@ -3191,11 +3190,9 @@ enum class SessionEventType
     PermissionMessageAuthorizationDegraded,
     SessionMcpServerRemoved,
     SessionMcpServerNeedsReconnect,
-    // Added with the @github/copilot 1.0.84-6 re-pin (upstream e5c53790).
     SkillInvokedRef,
     SkillContextDelivered,
     SkillContextDeliveredRef,
-    // Added with the @github/copilot 1.0.102-1 re-pin (upstream bb8a5c3a).
     HumanResponseRecorded,
     McpOauthRecoveryCompleted,
     ModelCallFinalResult,
@@ -3212,7 +3209,6 @@ enum class SessionEventType
     SessionRequestBodyCompressionDisabled,
     SessionUsageRecord,
     ToolShellOutput,
-    // Added with the @github/copilot 1.0.115-0 re-pin (upstream b2cbce97).
     IdeConnectionChanged,
     IdeSelectionChanged,
     IdeAddFileReference,
@@ -3229,7 +3225,6 @@ enum class SessionEventType
     AutoModeRecoveryConsentRequested,
     AutoModeRecoveryConsentCompleted,
     AutoModeRecoveryOutcome,
-    // Added with the @github/copilot 1.0.116-3 re-pin (upstream 6295d6a4).
     PromptCachePrefixChange,
     PromptCacheToolUpdate,
     SessionPermissionGrantsRecorded,
@@ -3420,7 +3415,6 @@ inline SessionEvent parse_session_event(const json& j)
 {
     SessionEvent event;
 
-    // Parse common fields
     event.id = j.at("id").get<std::string>();
     event.timestamp = j.at("timestamp").get<std::string>();
     if (j.contains("occurredAt") && j.at("occurredAt").is_string())
@@ -3576,9 +3570,9 @@ inline SessionEvent parse_session_event(const json& j)
         {"session.extensions.attachments_pushed",
          SessionEventType::SessionExtensionsAttachmentsPushed},
         {"mcp_app.tool_call_complete", SessionEventType::McpAppToolCallComplete},
-        // @github/copilot 1.0.84-5 (upstream f45c46fd). Wire spellings are taken
+        // Wire spellings are taken
         // verbatim from the generated kSessionEventWireTypes -- note the mixed
-        // conventions upstream uses under permission.*, which are not typos here.
+        // conventions the protocol uses under permission.*, which are not typos here.
         {"session.auto_tier_recommendation", SessionEventType::SessionAutoTierRecommendation},
         {"session.auto_tier_switch_failed", SessionEventType::SessionAutoTierSwitchFailed},
         {"session.mode_notice_delivered", SessionEventType::SessionModeNoticeDelivered},
@@ -3592,11 +3586,9 @@ inline SessionEvent parse_session_event(const json& j)
          SessionEventType::PermissionMessageAuthorizationDegraded},
         {"session.mcp_server_removed", SessionEventType::SessionMcpServerRemoved},
         {"session.mcp_server_needs_reconnect", SessionEventType::SessionMcpServerNeedsReconnect},
-        // @github/copilot 1.0.84-6 (upstream e5c53790).
         {"skill.invoked_ref", SessionEventType::SkillInvokedRef},
         {"skill.context_delivered", SessionEventType::SkillContextDelivered},
         {"skill.context_delivered_ref", SessionEventType::SkillContextDeliveredRef},
-        // @github/copilot 1.0.102-1 (upstream bb8a5c3a).
         {"human_response.recorded", SessionEventType::HumanResponseRecorded},
         {"mcp.oauth_recovery_completed", SessionEventType::McpOauthRecoveryCompleted},
         {"model.call_final_result", SessionEventType::ModelCallFinalResult},
@@ -3614,7 +3606,7 @@ inline SessionEvent parse_session_event(const json& j)
          SessionEventType::SessionRequestBodyCompressionDisabled},
         {"session.usage_record", SessionEventType::SessionUsageRecord},
         {"tool.shell_output", SessionEventType::ToolShellOutput},
-        // @github/copilot 1.0.115-0 (upstream b2cbce97). Payloads stay raw json.
+        // Payloads stay raw json.
         {"ide.connection_changed", SessionEventType::IdeConnectionChanged},
         {"ide.selection_changed", SessionEventType::IdeSelectionChanged},
         {"ide.add_file_reference", SessionEventType::IdeAddFileReference},
@@ -3633,7 +3625,7 @@ inline SessionEvent parse_session_event(const json& j)
         {"auto_mode_recovery_consent.completed",
          SessionEventType::AutoModeRecoveryConsentCompleted},
         {"auto_mode_recovery.outcome", SessionEventType::AutoModeRecoveryOutcome},
-        // @github/copilot 1.0.116-3 (upstream 6295d6a4). Payloads stay raw json.
+        // Payloads stay raw json.
         {"prompt_cache_prefix_change", SessionEventType::PromptCachePrefixChange},
         {"prompt_cache_tool_update", SessionEventType::PromptCacheToolUpdate},
         {"session.permission_grants_recorded", SessionEventType::SessionPermissionGrantsRecorded},

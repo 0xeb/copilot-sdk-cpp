@@ -116,7 +116,6 @@ int main(int argc, char* argv[])
         std::cout << "Streamed tokens: " << token_count << "\n";
         std::cout << "Total time: " << duration.count() << "ms\n";
 
-        // Cleanup
         session->destroy().get();
         client.stop().get();
 

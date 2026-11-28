@@ -1,4 +1,4 @@
-// Generated compatibility types retained from the first parity tranche. DO NOT EDIT.
+// Generated compatibility types. DO NOT EDIT.
 
 #pragma once
 

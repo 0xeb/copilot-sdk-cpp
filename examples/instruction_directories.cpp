@@ -11,8 +11,7 @@
 /// exercises the public `build_session_create_request` helper so the API is
 /// exercised at build time and the JSON envelope is human-inspectable.
 ///
-/// Background: instructionDirectories (upstream nodejs PR #1190) lets a host
-/// application supplement the global instruction set with additional
+/// Instruction directories let a host application supplement the global instruction set with additional
 /// directories scoped to a single session — useful for ephemeral or
 /// workspace-specific guidance without mutating the user's CLI config.
 

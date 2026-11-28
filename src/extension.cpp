@@ -7,7 +7,6 @@
 namespace copilot
 {
 
-// NODEJS REFERENCE: nodejs/src/extension.ts joinSession
 std::future<ExtensionSession> join_session(JoinSessionOptions options)
 {
     return std::async(
@@ -27,7 +26,7 @@ std::future<ExtensionSession> join_session(JoinSessionOptions options)
             session_options.tools.image_generation.reset();
             // Only the session's owning connection may set extension sources.
             session_options.extension_sources.reset();
-            // NODEJS REFERENCE: extension.ts joinSession (delete resumeOptions.extensionPaths)
+            // Only the session's owning connection may set extension paths.
             session_options.extension_paths.reset();
             // Only the session's owning connection may declare a host-policy pre-check.
             session_options.permissions.host_policy_pre_check.reset();
@@ -39,7 +38,7 @@ std::future<ExtensionSession> join_session(JoinSessionOptions options)
             if (!options.workflows.empty())
                 session_options.workflow_objects = std::move(options.workflows);
 
-            // Without a caller handler upstream installs a "no-result" default and tells the
+            // Without a caller handler, install a "no-result" default and tell the
             // runtime not to route permission requests here.
             const bool has_permission_handler =
                 static_cast<bool>(session_options.permissions.on_request) ||

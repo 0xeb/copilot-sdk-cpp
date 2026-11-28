@@ -12,7 +12,6 @@
 namespace copilot
 {
 
-// C# REFERENCE: dotnet/src/Session.cs HandleMcpOauthRequiredAsync
 json build_mcp_auth_response(
     const McpAuthHandler& handler, const McpAuthRequest& request, const std::string& session_id
 )
@@ -155,7 +154,6 @@ std::future<std::vector<SessionEvent>> Session::get_events()
 
 std::future<std::vector<SessionEvent>> Session::get_events(std::stop_token token)
 {
-    // NODEJS REFERENCE: nodejs/src/session.ts getEvents
     return client_->run_cancellable<std::vector<SessionEvent>>(
         std::move(token),
         [self = shared_from_this()](const CancellationToken& cancellation)
@@ -195,7 +193,6 @@ std::future<std::vector<json>> Session::get_raw_events()
     );
 }
 
-// C# REFERENCE: dotnet/src/Session.cs SendAndWaitAsync and Session.StructuredOutput.cs.
 std::future<std::optional<SessionEvent>>
 Session::send_and_wait(MessageOptions options, std::chrono::seconds timeout)
 {
@@ -445,7 +442,6 @@ void Session::register_persistent_event_handler(EventHandler handler)
     owned_event_subscriptions_.push_back(std::move(subscription));
 }
 
-// NODEJS REFERENCE: nodejs/src/session.ts _dispatchEvent(event, settled)
 void Session::dispatch_event(const SessionEvent& event, bool settled)
 {
     if (dispatch_stopped_)
@@ -455,7 +451,6 @@ void Session::dispatch_event(const SessionEvent& event, bool settled)
     notify_event_handlers(event);
 }
 
-// NODEJS REFERENCE: nodejs/src/session.ts _handleBroadcastEvent
 void Session::handle_broadcast_event(const SessionEvent& event)
 {
     PermissionHandler permission_handler;
@@ -561,7 +556,6 @@ void Session::handle_broadcast_event(const SessionEvent& event)
     }
     else if (event.type == SessionEventType::McpOauthRequired && mcp_handler)
     {
-        // NODEJS REFERENCE: nodejs/src/session.ts _handleBroadcastEvent mcp.oauth_required
         const auto* data = event.try_as<McpOauthRequiredData>();
         if (data && !data->request_id.empty())
         {
@@ -609,7 +603,6 @@ void Session::handle_broadcast_event(const SessionEvent& event)
     }
     else if (event.type == SessionEventType::CommandExecute)
     {
-        // NODEJS REFERENCE: nodejs/src/session.ts _executeCommandAndRespond
         if (const auto* data = event.try_as<CommandExecuteData>())
         {
             CommandHandler handler;
@@ -662,7 +655,6 @@ void Session::handle_broadcast_event(const SessionEvent& event)
     }
     else if (event.type == SessionEventType::ElicitationRequested)
     {
-        // NODEJS REFERENCE: nodejs/src/session.ts _handleElicitationRequest
         ElicitationHandler handler;
         {
             std::lock_guard<std::mutex> lock(elicitation_mutex_);
@@ -671,7 +663,6 @@ void Session::handle_broadcast_event(const SessionEvent& event)
         const auto* data = event.try_as<ElicitationRequestedData>();
         if (handler && data)
         {
-            // NODEJS REFERENCE: session.ts _handleBroadcastEvent (requestId, _meta)
             ElicitationContext context{
                 .request_id = data->request_id,
                 .meta = data->meta,
@@ -721,7 +712,6 @@ void Session::handle_broadcast_event(const SessionEvent& event)
     }
     else if (event.type == SessionEventType::SessionCanvasOpened)
     {
-        // C# REFERENCE: Session.cs UpdateOpenCanvasesFromEvent (opened -> upsert)
         const auto* data = event.try_as<CanvasOpenedData>();
         if (data && !data->instance_id.empty() && !data->extension_id.empty() &&
             !data->canvas_id.empty())
@@ -757,7 +747,6 @@ void Session::handle_broadcast_event(const SessionEvent& event)
     }
     else if (event.type == SessionEventType::SessionCanvasClosed)
     {
-        // C# REFERENCE: Session.cs UpdateOpenCanvasesFromEvent (closed -> remove)
         const auto* data = event.try_as<CanvasClosedData>();
         if (data && !data->instance_id.empty())
         {
@@ -827,7 +816,6 @@ bool Session::claim_external_tool(const std::string& request_id)
     return pending_external_tools_.erase(request_id) > 0;
 }
 
-// NODEJS REFERENCE: nodejs/src/session.ts _executeToolAndRespond
 void Session::execute_external_tool(
     ExternalToolRequestedData request, std::optional<std::string> agent_id, Tool tool
 )
@@ -889,7 +877,6 @@ void Session::execute_external_tool(
                         .request_id = request.request_id,
                         .cancellation = source.token(),
                     };
-                    // NODEJS REFERENCE: session.ts _executeToolAndRespond (reportProgress)
                     // A handler may keep a copy of its invocation, so the reporter goes
                     // inert once the handler returns and never keeps the session alive.
                     auto reporting = std::make_shared<std::atomic<bool>>(true);
@@ -1064,7 +1051,7 @@ json Session::handle_canvas_request(const std::string& method, const json& param
 
 void Session::register_workflows(const std::vector<std::shared_ptr<WorkflowHandle>>& workflows)
 {
-    // TS REFERENCE: nodejs/src/session.ts registerWorkflows (duplicate names reject)
+    // Duplicate workflow names are rejected.
     std::map<std::string, std::shared_ptr<WorkflowHandle>> registered;
     for (const auto& workflow : workflows)
     {
@@ -1149,7 +1136,6 @@ PermissionRequestResult Session::handle_permission_request(
         handler = permission_handler_;
         context_handler = permission_handler_with_context_;
     }
-    // NODEJS REFERENCE: session.ts _executePermissionAndRespond (invocation.requestId)
     PermissionInvocation invocation{
         .session_id = session_id_,
         .request_id = std::move(request_id),
@@ -1229,7 +1215,6 @@ void Session::register_bearer_token_providers(std::map<std::string, BearerTokenP
     bearer_token_providers_ = std::move(providers);
 }
 
-// NODEJS REFERENCE: nodejs/src/session.ts registerBearerTokenProviders (providerToken.getToken)
 json Session::handle_provider_token_request(const std::string& provider_name)
 {
     BearerTokenProvider provider;
@@ -1259,7 +1244,6 @@ void Session::register_shell_authentication_handler(ShellAuthenticationHandler h
     shell_authentication_handler_ = std::move(handler);
 }
 
-// NODEJS REFERENCE: nodejs/src/session.ts _handleShellAuthenticationRequest
 json Session::handle_shell_authentication_request(
     const ShellAuthenticationRequest& request, const CancellationToken& cancellation
 )
@@ -1350,7 +1334,6 @@ SessionFsHandler Session::session_fs_handler() const
     return session_fs_handler_;
 }
 
-// NODEJS REFERENCE: nodejs/src/session.ts setSessionCreationHandler
 std::future<generated::api::SessionManagementPolicy>
 Session::set_session_creation_handler(SessionCreationHandler handler)
 {
@@ -1389,7 +1372,6 @@ Session::set_session_creation_handler(SessionCreationHandler handler)
     );
 }
 
-// NODEJS REFERENCE: nodejs/src/session.ts _handleSessionManagementCreate
 json Session::handle_session_management_create(
     const json& request, const CancellationToken& cancellation
 )
@@ -1473,7 +1455,6 @@ json Session::handle_host_policy_pre_check(const json& params, const Cancellatio
     return json(handler(params.get<HostPolicyPreCheckRequest>(), source.token()));
 }
 
-// NODEJS REFERENCE: nodejs/src/session.ts _handleMemoryStore
 void Session::handle_memory_store_request(const json& params, const CancellationToken& cancellation)
 {
     MemoryStoreHandler handler;
@@ -1586,7 +1567,6 @@ json Session::handle_hooks_invoke(const std::string& hook_type, const json& inpu
     HookInvocation invocation;
     invocation.session_id = session_id_;
 
-    // NODEJS REFERENCE: nodejs/src/session.ts _handleHooksInvoke handlerMap
     try
     {
         const auto run = [&]<typename Input>(const auto& handler) -> json
@@ -1633,8 +1613,8 @@ json Session::handle_hooks_invoke(const std::string& hook_type, const json& inpu
     }
     catch (const std::exception&)
     {
-        // NODEJS REFERENCE: session.ts _handleHooksInvoke - a failing hook (including
-        // unknown or newly-null payload fields) returns undefined instead of erroring.
+        // A failing hook (including unknown or newly-null payload fields) returns no result
+        // instead of an error.
         return nullptr;
     }
 
@@ -1645,7 +1625,6 @@ json Session::handle_hooks_invoke(const std::string& hook_type, const json& inpu
 // Lifecycle
 // =============================================================================
 
-// C# REFERENCE: dotnet/src/Session.cs Retire / SetToolsAsync / skill-provider callbacks.
 void Session::retire()
 {
     if (dispatch_stopped_.exchange(true))
@@ -1966,7 +1945,6 @@ auto then_async(std::future<json> pending, Fn fn)
 }
 } // namespace
 
-// NODEJS REFERENCE: nodejs/src/generated/rpc.ts management.configure
 std::future<SessionManagementPolicy>
 SessionManagementApi::configure(SessionManagementConfigureOptions options)
 {
@@ -1977,7 +1955,6 @@ SessionManagementApi::configure(SessionManagementConfigureOptions options)
     );
 }
 
-// NODEJS REFERENCE: nodejs/src/generated/rpc.ts management.list
 std::future<std::vector<ManagedSessionInfo>>
 SessionManagementApi::list(std::optional<std::string> cwd)
 {
@@ -1997,7 +1974,6 @@ SessionManagementApi::list(std::optional<std::string> cwd)
     );
 }
 
-// NODEJS REFERENCE: nodejs/src/generated/rpc.ts management.message
 std::future<SessionManagementMessageResult>
 SessionManagementApi::message(std::string target_session_id, std::string text)
 {
@@ -2010,7 +1986,6 @@ SessionManagementApi::message(std::string target_session_id, std::string text)
     );
 }
 
-// NODEJS REFERENCE: nodejs/src/generated/rpc.ts management.create
 std::future<std::string> SessionManagementApi::create(SessionManagementCreateOptions options)
 {
     return then_async(
@@ -2019,7 +1994,6 @@ std::future<std::string> SessionManagementApi::create(SessionManagementCreateOpt
     );
 }
 
-// NODEJS REFERENCE: nodejs/src/generated/rpc.ts management.close
 std::future<bool> SessionManagementApi::close(std::string target_session_id)
 {
     return then_async(
@@ -2031,7 +2005,6 @@ std::future<bool> SessionManagementApi::close(std::string target_session_id)
     );
 }
 
-// NODEJS REFERENCE: nodejs/src/generated/rpc.ts name.get
 std::future<std::optional<std::string>> SessionNameApi::get()
 {
     return then_async(
@@ -2045,7 +2018,6 @@ std::future<std::optional<std::string>> SessionNameApi::get()
     );
 }
 
-// NODEJS REFERENCE: nodejs/src/generated/rpc.ts name.set
 std::future<void> SessionNameApi::set(std::string name)
 {
     return then_async(
@@ -2054,7 +2026,6 @@ std::future<void> SessionNameApi::set(std::string name)
     );
 }
 
-// NODEJS REFERENCE: nodejs/src/generated/rpc.ts name.setAuto
 std::future<bool> SessionNameApi::set_auto(std::string summary)
 {
     return then_async(
@@ -2095,7 +2066,6 @@ std::future<void> Session::log(std::string message, LogOptions options)
 // =============================================================================
 // SessionUiApi
 // =============================================================================
-// NODEJS REFERENCE: nodejs/src/session.ts _elicitation/_confirm/_select/_input
 
 namespace
 {
@@ -2303,8 +2273,6 @@ std::future<void> Session::set_model(const std::string& model_id)
     return set_model(model_id, SetModelOptions{});
 }
 
-// C# REFERENCE: dotnet/src/Session.cs SetModelAsync(string, SetModelOptions)
-// NODEJS REFERENCE: nodejs/src/session.ts setModel
 std::future<void> Session::set_model(const std::string& model_id, SetModelOptions options)
 {
     if (options.auto_tier && options.reset_auto_tier)

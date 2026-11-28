@@ -22,14 +22,12 @@ int main()
         client.start().get();
         std::cout << "Connected!\n";
 
-        // Create a session
         copilot::CreateSessionOptions session_config;
-        session_config.model = "gpt-4"; // Optional: specify model
+        // Unset: the runtime picks the default model; set e.g. "auto" or a model id.
 
         auto session = client.create_session(session_config).get();
         std::cout << "Session created: " << session->session_id() << "\n";
 
-        // Subscribe to events
         auto subscription = session->on(
             [](const copilot::SessionEvent& event)
             {
@@ -59,7 +57,6 @@ int main()
                 continue;
             }
 
-            // Send message
             copilot::MessageOptions msg_opts;
             msg_opts.prompt = line;
 
@@ -67,7 +64,6 @@ int main()
             std::cout << "Message sent (ID: " << message_id << ")\n";
         }
 
-        // Cleanup
         std::cout << "\nDestroying session...\n";
         session->destroy().get();
 

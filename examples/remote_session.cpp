@@ -5,10 +5,8 @@
 /// @brief Cloud session demo: run a session on GitHub-hosted compute through Mission
 /// Control via `CreateSessionOptions::cloud`.
 ///
-/// The 0.4.3 `remote_session` / `RemoteSessionMode` option was removed in 0.4.4 (as in
-/// upstream). Cloud sessions are the replacement for Mission Control integration: they are
-/// inherently remote, and the runtime reports the Mission Control URL in a `session.info`
-/// event.
+/// Cloud sessions are inherently remote; the runtime reports the Mission Control URL in a
+/// `session.info` event.
 ///
 /// By default this is a dry run that renders the `session.create` payload with the public
 /// `build_session_create_request` helper, so no CLI is needed. Pass

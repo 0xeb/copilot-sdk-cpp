@@ -9,8 +9,6 @@
 /// A provider backs one session's files and, optionally, its SQLite database.
 /// Providers throw on failure and return values directly; the adapter built by
 /// create_session_fs_adapter() converts them into the `sessionFs.*` wire results.
-// NODEJS REFERENCE: nodejs/src/sessionFsProvider.ts
-// C# REFERENCE: dotnet/src/SessionFsProvider.cs
 
 #include <cstdint>
 #include <functional>
@@ -249,7 +247,6 @@ using SessionFsHandler = std::function<json(const std::string& method, const jso
 /// Wrap a provider into the handler the SDK routes `sessionFs.*` requests to,
 /// converting thrown filesystem errors into SessionFsError results. Unknown methods
 /// raise a JSON-RPC MethodNotFound error.
-// NODEJS REFERENCE: nodejs/src/sessionFsProvider.ts createSessionFsAdapter
 SessionFsHandler create_session_fs_adapter(std::shared_ptr<SessionFsProvider> provider);
 
 namespace detail
