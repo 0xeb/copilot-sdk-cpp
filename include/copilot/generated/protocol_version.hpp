@@ -9,7 +9,7 @@ namespace copilot::generated
 
 inline constexpr int kSdkProtocolVersion = 4;
 inline constexpr int kMinProtocolVersion = 4;
-inline constexpr std::string_view kOfficialSdkCommit = "661f503e957165d29a16918efb1b629e6b5db85a";
-inline constexpr std::string_view kOfficialSchemaPackageVersion = "1.0.117-2";
+inline constexpr std::string_view kOfficialSdkCommit = "d6df9a8f5298a740075c5dc8980512dccf7bf259";
+inline constexpr std::string_view kOfficialSchemaPackageVersion = "1.0.118-2";
 
 } // namespace copilot::generated

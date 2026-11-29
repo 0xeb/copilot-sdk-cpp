@@ -545,6 +545,8 @@ class Client
         AnsweredSession* answered = nullptr
     );
     void setup_session_fs(Session& session, const SessionStateOptions& state) const;
+    /// The capability-checked sessionFs handler for `provider`.
+    SessionFsHandler session_fs_handler_for(std::shared_ptr<SessionFsProvider> provider) const;
     void setup_session_fs_or_retire(Session& session, const SessionStateOptions& state) const;
     std::shared_ptr<Session> resume_session_impl(
         std::string session_id,

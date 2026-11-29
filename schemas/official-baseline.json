@@ -2,10 +2,10 @@
   "formatVersion": 2,
   "officialSdk": {
     "repository": "github/copilot-sdk",
-    "commit": "661f503e957165d29a16918efb1b629e6b5db85a",
+    "commit": "d6df9a8f5298a740075c5dc8980512dccf7bf259",
     "protocolVersionSource": "sdk-protocol-version.json",
     "schemaPackage": "@github/copilot",
-    "schemaPackageVersion": "1.0.117-2",
+    "schemaPackageVersion": "1.0.118-2",
     "apiSchemaPath": "schemas/api.schema.json",
     "sessionEventsSchemaPath": "schemas/session-events.schema.json",
     "validationEvidence": [
@@ -20,39 +20,39 @@
     "minimumProtocolVersion": 4
   },
   "schemaSources": {
-    "apiSha256": "75d5d8f701feb7d20a9645a2d59cd9df6d4f8e30f8973ac537027fe71013b1af",
-    "sessionEventsSha256": "21792ea90f885f3939aef33e551d6e98c8d49a558ea849ac17208f85a3eab201"
+    "apiSha256": "11d2e1ab72a12a994f7fdbccffa7498fb6988378f2e9ec057dbeb05f88d84d90",
+    "sessionEventsSha256": "4f3dc13a0e3adefa06048c010ce9fdca93acc125a3be1ab1d9f8b17007e474c3"
   },
   "coverage": {
-    "apiDefinitionCount": 2683,
-    "sessionEventDefinitionCount": 768,
+    "apiDefinitionCount": 2736,
+    "sessionEventDefinitionCount": 769,
     "sharedDefinitionCount": 113,
-    "uniqueDefinitionCount": 3338,
-    "rpcMethodCount": 973,
+    "uniqueDefinitionCount": 3392,
+    "rpcMethodCount": 1007,
     "sessionEventVariantCount": 185,
-    "apiDefinitionNamesSha256": "9437aae6e1f7f89f6c5a4bb725bd65fd0a65d48765e44aa65d2a89dcea59e18b",
-    "sessionEventDefinitionNamesSha256": "3b1412e88f55792f72e90a23cb5ce1bf4603159879a9d2cea53fbb2f2b608cfe",
-    "rpcMethodNamesSha256": "8336c3c344fb7ee667d6fa9c769890f71dc6016ccf60a4cf64f22d27ba443347",
+    "apiDefinitionNamesSha256": "3fd23aeb9c0b3a8e4ed96b4986d77ce1fcdecdb1bf0389804b4674d2db05738e",
+    "sessionEventDefinitionNamesSha256": "f0d2f9df0fd718b7afb23780a715729b80f18479d5b6b85a84078d042da9bbf3",
+    "rpcMethodNamesSha256": "95515a5db9590514c734be001aef712f76c55146f009a0ac8e3bbdf47281e0b3",
     "sessionEventWireTypesSha256": "a965bbd0d6a5b55b15601757f4d7fa56cdad5ee5ee82aa50ffe1d8fc16b319d3",
     "apiKindCounts": {
-      "array": 6,
+      "array": 5,
       "boolean": 1,
-      "enum": 408,
+      "enum": 413,
       "map": 4,
-      "object": 2102,
+      "object": 2150,
       "opaque": 23,
       "string": 7,
-      "union": 132
+      "union": 133
     },
     "sessionEventKindCounts": {
       "enum": 152,
       "map": 1,
-      "object": 595,
+      "object": 596,
       "opaque": 2,
       "string": 2,
       "union": 16
     },
-    "surfaceSha256": "62cf37f781f367501f974e70ff9482d25b657d674eb9ae1a1e9bd6636a71eea6"
+    "surfaceSha256": "65b25890f73e444366bf219aec72ec93e645a8abaa0f197aace61c51ae157e8f"
   },
   "surface": {
     "api": [
@@ -108,9 +108,9 @@
       {
         "name": "Account",
         "kind": "object",
-        "schemaSha256": "3de0424a78d403d12e8a8f91abb34099b7671a8dbcb59b981d64e60f6124c97d",
+        "schemaSha256": "ae7a4444fee3b9902d86404e943add8b6030ea706499d7df39cf28d73011954e",
         "propertyCount": 12,
-        "requiredPropertyCount": 4,
+        "requiredPropertyCount": 6,
         "hasOptionalProperties": true,
         "hasMap": false,
         "unionVariantCount": 0,
@@ -306,7 +306,7 @@
       {
         "name": "AccountHealth",
         "kind": "enum",
-        "schemaSha256": "83c85995c04ffe1c6ad8ffcd4da10d1147f9a83b7c1ebdbb63ccca4c22b25434",
+        "schemaSha256": "99fa64aa4dacc4fe69158f1a5a80d12777be2b8347a98790148e4a7c20d61cfe",
         "propertyCount": 0,
         "requiredPropertyCount": 0,
         "hasOptionalProperties": false,
@@ -449,8 +449,8 @@
       {
         "name": "AccountsGetActiveResult",
         "kind": "object",
-        "schemaSha256": "a697b01503f5bd21a1c281508e7e833d187027c5e0a1cdc1d55ae790e9bfb3e2",
-        "propertyCount": 3,
+        "schemaSha256": "d9cb8880be795f0c52244e2721b38be8351f8964dbdeea499ca4556866e19660",
+        "propertyCount": 2,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -460,7 +460,7 @@
       {
         "name": "AccountsList",
         "kind": "array",
-        "schemaSha256": "0f5949efc4ce30f065e1a810e61c80cbde8f0ade494c1173e0d217addd52d9ec",
+        "schemaSha256": "603c926fe488a47b162468c496b9feaf294a26c463d7d6efca2f45505d75df8d",
         "propertyCount": 0,
         "requiredPropertyCount": 0,
         "hasOptionalProperties": false,
@@ -482,8 +482,8 @@
       {
         "name": "AccountsLogoutRequest",
         "kind": "object",
-        "schemaSha256": "e07d6e1d9a5fa547aeb88de11a04a4cd5edb6f1d3c80f6d4bf97f66cf66e2fc3",
-        "propertyCount": 2,
+        "schemaSha256": "6363947f4d9755a440c66b83b0becd693b8035088a1c444b74db42c8d458f78a",
+        "propertyCount": 1,
         "requiredPropertyCount": 0,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -504,7 +504,7 @@
       {
         "name": "AccountsSwitchActiveRequest",
         "kind": "object",
-        "schemaSha256": "c0d1eba106130ce6e4841511dff10b29092ca89c43d09c9c08a4651306ca564a",
+        "schemaSha256": "d9909184ca23209352b19fc858819fef3c072faeb80084fd14fcbf7890fa17b3",
         "propertyCount": 1,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": false,
@@ -612,6 +612,28 @@
           "user",
           "project"
         ]
+      },
+      {
+        "name": "AgentFetchRemotePromptRequest",
+        "kind": "object",
+        "schemaSha256": "aa15141c03fe390eb970c7010f0f235e2b7d4ff4ddb88eda6c13a44d8360aa22",
+        "propertyCount": 3,
+        "requiredPropertyCount": 3,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "AgentFetchRemotePromptResult",
+        "kind": "object",
+        "schemaSha256": "1b06e8e8ee9c525e6124f764f70a777581ee0b0848a56388a4544cadf7cf762c",
+        "propertyCount": 1,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
       },
       {
         "name": "AgentFileLocation",
@@ -1236,6 +1258,28 @@
         "name": "AgentsListToolCategoriesResult",
         "kind": "object",
         "schemaSha256": "b956e09cd0bcff75bc308b81ec5f3d44150f51b3e6d761a67c4987cddad18c2e",
+        "propertyCount": 1,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "AgentsLoadFilePromptRequest",
+        "kind": "object",
+        "schemaSha256": "60570b7c17e9f99bb207fba6659d79612431fd37e75b1dea4b5696d9f1ef92f5",
+        "propertyCount": 1,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "AgentsLoadFilePromptResult",
+        "kind": "object",
+        "schemaSha256": "ff87fee652cec57b3eea4c18c77970050cf245c1aec894def81b12bbeda7d072",
         "propertyCount": 1,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": false,
@@ -2037,7 +2081,7 @@
       {
         "name": "AuthLoginAccount",
         "kind": "object",
-        "schemaSha256": "a1d9fa84feb5ee22399a537f327d634aa08113c4b29c46cda7196ac2f25264d4",
+        "schemaSha256": "4b1713742771e36411e5ed3a2f3de5f78d6af259090e6afe22c323aa139fa3d9",
         "propertyCount": 4,
         "requiredPropertyCount": 4,
         "hasOptionalProperties": false,
@@ -2059,7 +2103,7 @@
       {
         "name": "AuthLoginBeginRequest",
         "kind": "object",
-        "schemaSha256": "d3105cae2b90026deca8b8c428aa2e5b246adb3dd5da048f92d0975b9209df9d",
+        "schemaSha256": "8fd95cc35474f964d99854052ff453696a9637be48c2de5b73d2a55510b1d151",
         "propertyCount": 4,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": true,
@@ -2082,39 +2126,6 @@
         "name": "AuthLoginCancelRequest",
         "kind": "object",
         "schemaSha256": "d69e83af861e6c4ab8837f11ffa29bb80fe401408078a1596d9b80700d48abc0",
-        "propertyCount": 1,
-        "requiredPropertyCount": 1,
-        "hasOptionalProperties": false,
-        "hasMap": false,
-        "unionVariantCount": 0,
-        "knownStringValues": []
-      },
-      {
-        "name": "AuthLoginIdentity",
-        "kind": "object",
-        "schemaSha256": "882267a0203c210ca8e4a978691bfec3179b4b696af5e5569801b1e11360511f",
-        "propertyCount": 3,
-        "requiredPropertyCount": 3,
-        "hasOptionalProperties": false,
-        "hasMap": false,
-        "unionVariantCount": 0,
-        "knownStringValues": []
-      },
-      {
-        "name": "AuthLoginIdentityList",
-        "kind": "array",
-        "schemaSha256": "0fa82a38ef32c7dd691a27a637bafd39ffff0bd72e4d92a4141407048be819ef",
-        "propertyCount": 0,
-        "requiredPropertyCount": 0,
-        "hasOptionalProperties": false,
-        "hasMap": false,
-        "unionVariantCount": 0,
-        "knownStringValues": []
-      },
-      {
-        "name": "AuthLoginListRequest",
-        "kind": "object",
-        "schemaSha256": "04d82c3698c1bc4b7ec3013a72486bef265de2ff84b103224a5c9978609745ec",
         "propertyCount": 1,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": false,
@@ -2164,7 +2175,7 @@
       {
         "name": "AuthLoginResultStatus",
         "kind": "enum",
-        "schemaSha256": "7edf1292b1527215bba4a090c7a59df4df06ad908dcea2e6d101777b1a7ea5c0",
+        "schemaSha256": "61fa7f3dd2a55fc0b9c2ad0593d77cae7c58bd494ae0893d43850ecda5105921",
         "propertyCount": 0,
         "requiredPropertyCount": 0,
         "hasOptionalProperties": false,
@@ -5041,6 +5052,28 @@
         "knownStringValues": []
       },
       {
+        "name": "CloudTasksListParams",
+        "kind": "object",
+        "schemaSha256": "01a1df5a5402e1508832088bff43c41c2382a5ff7715920decd5a38c159fee57",
+        "propertyCount": 11,
+        "requiredPropertyCount": 7,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "CloudTasksListResult",
+        "kind": "object",
+        "schemaSha256": "7a3950d483c13e1bd5dc2abdaba3265ab47b7f2401d5fe0b0704166c477ba201",
+        "propertyCount": 11,
+        "requiredPropertyCount": 4,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "CloudTasksResolveTaskIdParams",
         "kind": "object",
         "schemaSha256": "18f303bb8321f8f6d134dc9b541368ec069eca7f0285f793751cb1d1647ce3fd",
@@ -5301,7 +5334,7 @@
       {
         "name": "ConnectRequest",
         "kind": "object",
-        "schemaSha256": "d35ae0e18501cdd7c13908da79a036f5290044bf3b7919493526871b6ee0f31e",
+        "schemaSha256": "dde05adf75e84517d00808512f0acca6a0b7fee8d965b051b52576f354774a76",
         "propertyCount": 8,
         "requiredPropertyCount": 0,
         "hasOptionalProperties": true,
@@ -5312,8 +5345,8 @@
       {
         "name": "ConnectResult",
         "kind": "object",
-        "schemaSha256": "a7bc965bbf6d9a5bfef2a4ad72ce34c60c4da5191cab62e30be18a200e435c20",
-        "propertyCount": 5,
+        "schemaSha256": "f7c84018cea6765b88b9aabc301319533684e50f43c7c36e3a97402d8c95bb20",
+        "propertyCount": 6,
         "requiredPropertyCount": 3,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -6836,6 +6869,28 @@
         "knownStringValues": []
       },
       {
+        "name": "EventLogResolveBinaryReferencesRequest",
+        "kind": "object",
+        "schemaSha256": "1fa1d91e8130da8209fc928d414b1f9faf3538b375722ea0f0fe5fb4bd483a00",
+        "propertyCount": 2,
+        "requiredPropertyCount": 2,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "EventLogResolveBinaryReferencesResult",
+        "kind": "object",
+        "schemaSha256": "da36261673599567bd90a70bd850157bb99efe05e7b7642c2a5a07543933cfca",
+        "propertyCount": 1,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "EventLogTailResult",
         "kind": "object",
         "schemaSha256": "6e9804d3a7c3ce7abb0d79f8960b138a403ec8b6d186c28e283a6808237dd7a5",
@@ -7896,6 +7951,17 @@
         "propertyCount": 1,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "FolderTrustAddTrustedParams",
+        "kind": "object",
+        "schemaSha256": "89961724681539c50c58fbdc480c2a1740899df71ab245d51a8d351ce38456be",
+        "propertyCount": 2,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": true,
         "hasMap": false,
         "unionVariantCount": 0,
         "knownStringValues": []
@@ -9306,6 +9372,17 @@
         "knownStringValues": []
       },
       {
+        "name": "GlobalStateDiagnosticsResult",
+        "kind": "object",
+        "schemaSha256": "98eaed6c4c8c52a7a0315b020bbdb67dfffd8e7bce68daff1ac06f3a0ba540f2",
+        "propertyCount": 2,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "GlobalStateLoadForConfigDirRequest",
         "kind": "object",
         "schemaSha256": "6882ae3e08dcd8771000202b3093b4610e974218f7569c9259bf0350c23052d2",
@@ -9870,6 +9947,50 @@
         "knownStringValues": []
       },
       {
+        "name": "HostAcpTransportOptions",
+        "kind": "object",
+        "schemaSha256": "626d952906bfb96581db580f7cce5b28e13e6294b3c540bb77c14e68486ca0b7",
+        "propertyCount": 5,
+        "requiredPropertyCount": 4,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "HostAgentRegistryPrepareSpawnResult",
+        "kind": "union",
+        "schemaSha256": "e21804a649ef1bbc9db7d41c9c80a85c48e7f43f46bcccab59a28289235999fd",
+        "propertyCount": 0,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 2,
+        "knownStringValues": []
+      },
+      {
+        "name": "HostAgentRegistrySpawnPrepared",
+        "kind": "object",
+        "schemaSha256": "9f1e604f2392a37c9596e135d070a13d006b1700472bc44395774d55d0562c9f",
+        "propertyCount": 1,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "HostAgentRegistrySpawnRequest",
+        "kind": "object",
+        "schemaSha256": "fd2bb9926c85c22d9f6e0f0703a1909affea8359223df3f66174e1df251657a4",
+        "propertyCount": 4,
+        "requiredPropertyCount": 4,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "HostAuthenticateRequest",
         "kind": "object",
         "schemaSha256": "c9f0f8639d887e13ad372e5450567023d0d150c7652f7156c3ac041906ed1421",
@@ -9920,6 +10041,28 @@
         "propertyCount": 2,
         "requiredPropertyCount": 2,
         "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "HostCallbackCaller",
+        "kind": "object",
+        "schemaSha256": "879e370d56b01a805457a51422f9aa72c827007e7eb1603c7af9c6485b5569be",
+        "propertyCount": 2,
+        "requiredPropertyCount": 2,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "HostCallbacksRegisterRequest",
+        "kind": "object",
+        "schemaSha256": "9e3679b507a6d8ac80e27f8f41254a625d36409c443eddd6764e2b5c64db4eb0",
+        "propertyCount": 3,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": true,
         "hasMap": false,
         "unionVariantCount": 0,
         "knownStringValues": []
@@ -10024,6 +10167,17 @@
         "knownStringValues": []
       },
       {
+        "name": "HostEditorAttributionRequest",
+        "kind": "object",
+        "schemaSha256": "bb7aaaf1c1c2d201abd9ae5fb4b6d3cdd53a73409d6c2507506c5f1c6d82fd79",
+        "propertyCount": 2,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "HostEmptyResult",
         "kind": "object",
         "schemaSha256": "bf13dbab4ea77ce5f904a735de95f1628b5fe49ff7e593e6cf3b403c2cfa1c30",
@@ -10082,6 +10236,28 @@
         "schemaSha256": "949a580be4af27f6c23c5cb6d134bdb87bcab8c3afa86d102ca2da5acdf7224f",
         "propertyCount": 4,
         "requiredPropertyCount": 2,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "HostForegroundSessionRequest",
+        "kind": "object",
+        "schemaSha256": "96395d4c7b4399d62577515b2c1940043fb78ef84b2d2b622c216ba4a5318e3d",
+        "propertyCount": 2,
+        "requiredPropertyCount": 2,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "HostForegroundSessionResult",
+        "kind": "object",
+        "schemaSha256": "5e3fad12394311128f1ae50f03ca4117f8433546ed1c6a924c895dcae55b5a56",
+        "propertyCount": 2,
+        "requiredPropertyCount": 1,
         "hasOptionalProperties": true,
         "hasMap": false,
         "unionVariantCount": 0,
@@ -10326,6 +10502,67 @@
         "kind": "object",
         "schemaSha256": "e67b1663135976a05861fa8e5b16d70fa6b1bfb069d29cec198710dbc80fbaf0",
         "propertyCount": 5,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "HostTransportKind",
+        "kind": "enum",
+        "schemaSha256": "e3b1f0ebfdc656a54cc92c2b63385bbb668dd9faf88b27b67253e8d8b0b2562c",
+        "propertyCount": 0,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": [
+          "tcp",
+          "stdio"
+        ]
+      },
+      {
+        "name": "HostTransportProtocol",
+        "kind": "enum",
+        "schemaSha256": "3fbbc4750346f831a8116a30a3c0aa46846cc038bdb7848ff77db02c27b0d200",
+        "propertyCount": 0,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": [
+          "json-rpc",
+          "acp"
+        ]
+      },
+      {
+        "name": "HostTransportRequest",
+        "kind": "object",
+        "schemaSha256": "6deafd2ac1e6ecf5abf6feb6a16fdbaa164ecced69cee55ca62bdb888c7db40d",
+        "propertyCount": 1,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "HostTransportStartRequest",
+        "kind": "object",
+        "schemaSha256": "89bfc5c1c092dffcfbb9dab257f193715ff2d8a73952aa3483e16393d4e1f320",
+        "propertyCount": 6,
+        "requiredPropertyCount": 2,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "HostTransportStartResult",
+        "kind": "object",
+        "schemaSha256": "51be34de2ff09c9b08e7bd6e10c72e7bc2efc2cdbca401d7336cece5eb38918b",
+        "propertyCount": 2,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -11290,6 +11527,47 @@
         "hasMap": false,
         "unionVariantCount": 0,
         "knownStringValues": []
+      },
+      {
+        "name": "LocalSkillDefinition",
+        "kind": "object",
+        "schemaSha256": "69a49078e5c3254def2457cbddc1c47f8b96739d511c8b80ead40c4f98e05b95",
+        "propertyCount": 15,
+        "requiredPropertyCount": 10,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "LocalSkillDefinitionList",
+        "kind": "object",
+        "schemaSha256": "bab0effade18a885152474349fdeedbb53e84bea9e694152a1ad63d3077c9354",
+        "propertyCount": 4,
+        "requiredPropertyCount": 4,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "LocalSkillDefinitionSource",
+        "kind": "enum",
+        "schemaSha256": "42968e3d76597819a5cff39dc16789a667128516d1a8f0477cc980db91a138a1",
+        "propertyCount": 0,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": [
+          "project",
+          "inherited",
+          "personal-copilot",
+          "personal-agents",
+          "plugin",
+          "custom",
+          "builtin"
+        ]
       },
       {
         "name": "LocationPermissionsCleanupResult",
@@ -12702,7 +12980,7 @@
       {
         "name": "McpConfigAddRequest",
         "kind": "object",
-        "schemaSha256": "65fa5ad3a52b2424e1d184449a13ca1ea94df585474d53f65fdd0dfd51ade37b",
+        "schemaSha256": "0f538ea9c45535ef8fbb310db77528a93afce1b38475a6a1defece9e723d9a55",
         "propertyCount": 3,
         "requiredPropertyCount": 2,
         "hasOptionalProperties": true,
@@ -12755,6 +13033,39 @@
         "knownStringValues": []
       },
       {
+        "name": "McpConfigFile",
+        "kind": "object",
+        "schemaSha256": "ed7fbdcfe1d64652cf8c18aa741874dcb55c1e1d27f1d0e17ada94b6ca764117",
+        "propertyCount": 3,
+        "requiredPropertyCount": 3,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "McpConfigFilesRequest",
+        "kind": "object",
+        "schemaSha256": "d193b20ebfa1f711a505d16d3b613a1007e6f3454ff6ebf5bbc9653dc5ea81ce",
+        "propertyCount": 1,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "McpConfigFilesResult",
+        "kind": "object",
+        "schemaSha256": "6d5896e6d3e31a76c6f89c2be091264a06b931b418e3bde125f1371016230f59",
+        "propertyCount": 1,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "McpConfigForConfigDirRequest",
         "kind": "object",
         "schemaSha256": "996369f2abc7a80158f9b6f356461b9235370bbdedbff9f22efe5772e582f3bb",
@@ -12790,8 +13101,8 @@
       {
         "name": "McpConfigMergeSourcesRequest",
         "kind": "object",
-        "schemaSha256": "b53207c853715ac46d9c3c003a9b26dd406dcc0c12dfde4e58b64ba2ca440751",
-        "propertyCount": 7,
+        "schemaSha256": "94297dfff5612867bd168eae63fc769f1b05bb65de4d13592a1bd4fbe4cf69cd",
+        "propertyCount": 8,
         "requiredPropertyCount": 2,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -12810,9 +13121,45 @@
         "knownStringValues": []
       },
       {
+        "name": "McpConfigReadRequest",
+        "kind": "object",
+        "schemaSha256": "2f0be3cdcac2b4334621728f7a2b5a864d009d9861ed35bcc6ae617d3c78b453",
+        "propertyCount": 3,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "McpConfigReadResult",
+        "kind": "object",
+        "schemaSha256": "030dbe74ca0fdd054e6e645f52a68a4da16dea60ea3807d4a9928f182182f1ce",
+        "propertyCount": 2,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "McpConfigReadView",
+        "kind": "enum",
+        "schemaSha256": "19c0a1ed9127dcf2332487f70559dad31328007f527e0d49324a66b5d649ee97",
+        "propertyCount": 0,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": [
+          "document",
+          "membership"
+        ]
+      },
+      {
         "name": "McpConfigRemoveRequest",
         "kind": "object",
-        "schemaSha256": "4b3e603443672008225403421273c1a2be2a9877f72beb1c96096c9392a62036",
+        "schemaSha256": "4b97d72dd9e04e50d79610a3c4f048de642270eaf66ce719e8f7dc63f55f715e",
         "propertyCount": 3,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": true,
@@ -12849,6 +13196,17 @@
         "propertyCount": 1,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "McpConfigWriteRequest",
+        "kind": "object",
+        "schemaSha256": "e5cad53a3f57340a671e8c8c9d0225162ad903973c025b74dc5ced225c43fc21",
+        "propertyCount": 3,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": true,
         "hasMap": false,
         "unionVariantCount": 0,
         "knownStringValues": []
@@ -12965,6 +13323,17 @@
         "kind": "object",
         "schemaSha256": "1dbbc96772977b9134a5359aaf2f625cda75af3c949b6bada65f138a7d0f6422",
         "propertyCount": 2,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "McpDiscoverPluginServersRequest",
+        "kind": "object",
+        "schemaSha256": "b2a52df76e920ab68e19815984fcd0f2bc4d9dde15ce67669403151a873008c5",
+        "propertyCount": 4,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -14721,7 +15090,7 @@
       {
         "name": "McpReloadConfig",
         "kind": "object",
-        "schemaSha256": "a32d4ddedfb6f84ad80ae2319f79c8a0d4745b36849eaef7e5e4f33f809be945",
+        "schemaSha256": "0f292ea6be0f43e01a56045f2cd93753763d3c2693b805c5745f7ba292a4c3dc",
         "propertyCount": 15,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": true,
@@ -15350,6 +15719,17 @@
         "propertyCount": 3,
         "requiredPropertyCount": 3,
         "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "McpServersConfig",
+        "kind": "object",
+        "schemaSha256": "870a1888f5d08d0cc519362e88867021909ffd28f0222e22d0729be052c89c90",
+        "propertyCount": 3,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": true,
         "hasMap": false,
         "unionVariantCount": 0,
         "knownStringValues": []
@@ -16230,6 +16610,17 @@
         "knownStringValues": []
       },
       {
+        "name": "ModelContextTierOption",
+        "kind": "object",
+        "schemaSha256": "855cd4978fd035f86c4eef1a3c8ee73803bc522e8916b82adbccba420cddb94c",
+        "propertyCount": 2,
+        "requiredPropertyCount": 2,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "ModelDescribeClientCatalogRequest",
         "kind": "object",
         "schemaSha256": "11e25ea4d1705ca7404552ccedb571a55c3f6175251a37a0fb716e8373ce3ada",
@@ -16771,6 +17162,39 @@
         "propertyCount": 2,
         "requiredPropertyCount": 2,
         "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "ModelRefinePromptRequest",
+        "kind": "object",
+        "schemaSha256": "f05a7fba16c607968c8e3945842e37ac07feafff7d62e77790cec5a93696063e",
+        "propertyCount": 2,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "ModelSelectionPolicy",
+        "kind": "object",
+        "schemaSha256": "c89de5fef37c3a8adc740a17d87c33f74949c9539172110f81daf6eed6d4ee22",
+        "propertyCount": 2,
+        "requiredPropertyCount": 2,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "ModelSelectionPolicyEntry",
+        "kind": "object",
+        "schemaSha256": "13aef3940080a255c72d29dfe15145053c6e4f1d59bc2a3069bc0998cc978473",
+        "propertyCount": 10,
+        "requiredPropertyCount": 4,
+        "hasOptionalProperties": true,
         "hasMap": false,
         "unionVariantCount": 0,
         "knownStringValues": []
@@ -18075,6 +18499,17 @@
         "knownStringValues": []
       },
       {
+        "name": "PermissionPendingPromptShownNotification",
+        "kind": "object",
+        "schemaSha256": "de006b0060926321a31ec2b0e2826d164f0087601ef0be56bb70e6e7795f289f",
+        "propertyCount": 1,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "PermissionPromptShownNotification",
         "kind": "object",
         "schemaSha256": "7f9b5d389378d9598444bf15dd2deb0f86aad69ddeb10b09389860f88dc565e5",
@@ -19159,6 +19594,17 @@
         "knownStringValues": []
       },
       {
+        "name": "PluginDirectoryMetadata",
+        "kind": "object",
+        "schemaSha256": "e31c46c80a8446a99d7592be5313f796f0e2f7366423659bfa86b4a3e5a9d764",
+        "propertyCount": 3,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "PluginInspectInventoryRequest",
         "kind": "object",
         "schemaSha256": "89145cbab301c0e634df68b730092a85caf7b653736a29569d648ec0dfdb7190",
@@ -19540,8 +19986,8 @@
       {
         "name": "PluginSourcesResolveResult",
         "kind": "object",
-        "schemaSha256": "af9da4d70611a62a2b7b5d6b4c3aa16a9edeae28f161f483eb03726e571380f9",
-        "propertyCount": 5,
+        "schemaSha256": "2e25d657ac7da1ff5277a396f3ff63304281d7b8227c4d9cfe96437ea3706b31",
+        "propertyCount": 6,
         "requiredPropertyCount": 3,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -19769,6 +20215,28 @@
         "knownStringValues": []
       },
       {
+        "name": "PluginsScanDirectoriesRequest",
+        "kind": "object",
+        "schemaSha256": "da723b39e41c5999f7589c2b0398b9d58cd73f1b289729ea35ee0c83157ee8ad",
+        "propertyCount": 2,
+        "requiredPropertyCount": 2,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "PluginsScanDirectoriesResult",
+        "kind": "object",
+        "schemaSha256": "e455d2f1e6d191d5fb8157d80c91b3e6f5ae5604688c798f3a222461c31a41a9",
+        "propertyCount": 3,
+        "requiredPropertyCount": 3,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "PluginsUninstallRequest",
         "kind": "object",
         "schemaSha256": "7005a632f9c6871e1be7f8ef7728c68c43f503fa80e11aea101df12e24e0240a",
@@ -19921,8 +20389,8 @@
       {
         "name": "ProtocolExternalToolDefinition",
         "kind": "object",
-        "schemaSha256": "0b8ae38b42a6d58d7cda2fdbeae599fca36c5abc75455297f9d9f911278f718f",
-        "propertyCount": 13,
+        "schemaSha256": "2c4da9b3b4b08cc0ef110441358a56811322fd1e7312bd4ba645f4ad8d30423a",
+        "propertyCount": 14,
         "requiredPropertyCount": 2,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -21909,6 +22377,28 @@
         "knownStringValues": []
       },
       {
+        "name": "RuntimeHostConfiguration",
+        "kind": "object",
+        "schemaSha256": "a4d7d5af1b6100a2a7affd1b5e96c5ca26b564bea0aa00964a24b57ba623de13",
+        "propertyCount": 29,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "RuntimeHostExpAudience",
+        "kind": "object",
+        "schemaSha256": "23a343b32749b57165e37775b353ca15bb8c9323c14b1c46755160621e431a32",
+        "propertyCount": 3,
+        "requiredPropertyCount": 2,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "RuntimeOpenBrowserRequest",
         "kind": "object",
         "schemaSha256": "2b7e0e1bfcaf5abc9bc35e9170b4f8ea74ef83a5e4337627818751b8ba95e58c",
@@ -21996,8 +22486,8 @@
       {
         "name": "SandboxConfigUserPolicyNetwork",
         "kind": "object",
-        "schemaSha256": "e825134a53abf611a825ecee77924cffb6c9da410ef33362f3cdd5802d92bbb7",
-        "propertyCount": 5,
+        "schemaSha256": "8b3c2cd42796a584cdd0d0a117def4454080ec186723afeb26874d66e7e812f1",
+        "propertyCount": 6,
         "requiredPropertyCount": 0,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -23996,6 +24486,39 @@
         "knownStringValues": []
       },
       {
+        "name": "SessionHandoffConfirmationRequest",
+        "kind": "object",
+        "schemaSha256": "2b610473b0c6770eaff0b4223ae584567f699e9323a599c82ad534ac3d7d8cd7",
+        "propertyCount": 3,
+        "requiredPropertyCount": 3,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "SessionHandoffConfirmationResponse",
+        "kind": "object",
+        "schemaSha256": "5b85dc31cf0209dddb6ae997540251e1391112f7bc15bb2169bbd13ced85c222",
+        "propertyCount": 1,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "SessionHandoffProgressNotification",
+        "kind": "object",
+        "schemaSha256": "227999aad0f976df94c2f5ef7ab3386742043920c7a0d2775307090e3a4aeaed",
+        "propertyCount": 2,
+        "requiredPropertyCount": 2,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "SessionImportCounts",
         "kind": "object",
         "schemaSha256": "a412173a29b8c2712051a44ebee550b5110d16711179969c394e221e316f9a32",
@@ -24009,8 +24532,8 @@
       {
         "name": "SessionImportRequest",
         "kind": "object",
-        "schemaSha256": "3c532ad129d57a7aebb97a986752c94fb32ffa9c2235873cabe7c51e0b7d4414",
-        "propertyCount": 6,
+        "schemaSha256": "e7686fdc97696abfffd8cfb5b93acae30e114a27fbb99385f4378576f67d88c0",
+        "propertyCount": 8,
         "requiredPropertyCount": 3,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -24082,6 +24605,20 @@
         "hasMap": false,
         "unionVariantCount": 0,
         "knownStringValues": []
+      },
+      {
+        "name": "SessionLifecycleMode",
+        "kind": "enum",
+        "schemaSha256": "0a1666d255f84695a9f1aa2565f88c08b216a19027b663c0eed2ab6db11e56f5",
+        "propertyCount": 0,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": [
+          "interactive",
+          "per-turn"
+        ]
       },
       {
         "name": "SessionLimitPredictionBaselineData",
@@ -24651,8 +25188,8 @@
       {
         "name": "SessionOpenOptions",
         "kind": "object",
-        "schemaSha256": "38c5c6217abe3a327e793b2f96c5b57352518b0181e15a6fe5f7bbd740bb5e1e",
-        "propertyCount": 35,
+        "schemaSha256": "1fe5008d81482040ac26ce9ff0197a237bbebfdc21913b64b62f180ff9ff1afc",
+        "propertyCount": 36,
         "requiredPropertyCount": 0,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -24782,7 +25319,7 @@
       {
         "name": "SessionOpenResult",
         "kind": "object",
-        "schemaSha256": "21d987fef6c2ae2e99d607efe7de7ba9d477e8e0db39d7e840351fff21914d3a",
+        "schemaSha256": "d1e382ab32fe08e2f0d6d6e6abc49244990cd37cad560ef135f19ece18fe6037",
         "propertyCount": 8,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": true,
@@ -25962,8 +26499,8 @@
       {
         "name": "SessionsImportSemanticRequest",
         "kind": "object",
-        "schemaSha256": "6299990bd93a0786b5f828d8c8b30dcc6f4c5b20de0ab48f999441be43977ec9",
-        "propertyCount": 8,
+        "schemaSha256": "2af87a30df685d2dcd5d3dc0fc067576f9150b7b3ca5a6e691d3cb197b3c577f",
+        "propertyCount": 9,
         "requiredPropertyCount": 3,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -26116,8 +26653,8 @@
       {
         "name": "SessionsOpenHandoff",
         "kind": "object",
-        "schemaSha256": "059c59cd92dd395a1bfebc2b39931dd29e4472de2ca455c7b6350e892d089db9",
-        "propertyCount": 6,
+        "schemaSha256": "5f676f36e8e0c496de6dd74cf4c271e9970f53b3aabb3a363b9e03c071cf2c77",
+        "propertyCount": 7,
         "requiredPropertyCount": 2,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -27294,6 +27831,28 @@
         "knownStringValues": []
       },
       {
+        "name": "SkillScanInputs",
+        "kind": "object",
+        "schemaSha256": "91ba3dd460c57529884a9539c93cfadbf73f48eb16ea4ee4491d2bdf1dc5bf8f",
+        "propertyCount": 5,
+        "requiredPropertyCount": 3,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "SkillScanSource",
+        "kind": "object",
+        "schemaSha256": "358b9a85e503263f86cc69155b392e443916e353cdd881be6a09457bd2b0b7db",
+        "propertyCount": 6,
+        "requiredPropertyCount": 2,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "SkillSetEnabledRequest",
         "kind": "object",
         "schemaSha256": "8ed8049c39ab2f91e5f70a4ebe3307357b856cee89ab92912899a9fa6bd54ace",
@@ -27337,6 +27896,17 @@
         "knownStringValues": []
       },
       {
+        "name": "SkillsCacheGeneration",
+        "kind": "object",
+        "schemaSha256": "6c3a555f77a3bc723cceec62ade2bda78a4afdacf66fbfe6fae05255ba681c65",
+        "propertyCount": 1,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "SkillsConfigSetDisabledSkillsRequest",
         "kind": "object",
         "schemaSha256": "6fc26ff385ade265f9216fa9eaf2491ae1ce22a0b59307d3d313bf038d2c3c4c",
@@ -27372,8 +27942,8 @@
       {
         "name": "SkillsDiscoverRequest",
         "kind": "object",
-        "schemaSha256": "e60ec4133c1df1802f5f8a628908de3809e9ff3bfbad8b68e90f9d18f6a88ee8",
-        "propertyCount": 4,
+        "schemaSha256": "0be0b1aaae3ef81ace1e0a1466c0559642609e304a06771ae294b5c36a9019ed",
+        "propertyCount": 9,
         "requiredPropertyCount": 0,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -27392,10 +27962,21 @@
         "knownStringValues": []
       },
       {
+        "name": "SkillsGetAttachedDiagnosticsRequest",
+        "kind": "object",
+        "schemaSha256": "a8507b484953ae46953ba34332af06d548fa8f086577050094ec3f5b70831c75",
+        "propertyCount": 1,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "SkillsGetDiscoveryPathsRequest",
         "kind": "object",
-        "schemaSha256": "d9b1d7a07f81e80f84a4074d7797ad52250330159a025c635f92f0e2efd96e58",
-        "propertyCount": 4,
+        "schemaSha256": "6bb6d03052dac1c8ea9a5930e55eff7343778bda2505ce655f893233ea51ef4c",
+        "propertyCount": 6,
         "requiredPropertyCount": 0,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -27453,6 +28034,28 @@
         "propertyCount": 2,
         "requiredPropertyCount": 2,
         "hasOptionalProperties": false,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "SkillsLoadRequest",
+        "kind": "object",
+        "schemaSha256": "91252ee42302f5a9c3ad3baf5fbff6adda64ef13b24a1a80d932472da6528c4e",
+        "propertyCount": 16,
+        "requiredPropertyCount": 1,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
+        "name": "SkillsLoadResult",
+        "kind": "object",
+        "schemaSha256": "050ca9640b136397a5ada08ed43a958f844711f7715ac4f286f02092464523d3",
+        "propertyCount": 7,
+        "requiredPropertyCount": 6,
+        "hasOptionalProperties": true,
         "hasMap": false,
         "unionVariantCount": 0,
         "knownStringValues": []
@@ -29599,7 +30202,7 @@
       {
         "name": "UsageMetricsModelMetricUsage",
         "kind": "object",
-        "schemaSha256": "ff4e5e7f46b26f2c3a05fdbfc53ed5390a2b4ee32e3db7772d3df5f4c559c28e",
+        "schemaSha256": "ffb33a73d225d0c8265b49c04d3ef99d99975205f290c72de1b166300b1112fe",
         "propertyCount": 5,
         "requiredPropertyCount": 4,
         "hasOptionalProperties": true,
@@ -30088,8 +30691,8 @@
       {
         "name": "UserSettingsProblemsRequest",
         "kind": "object",
-        "schemaSha256": "7807fb8309fa61370d6a7c2522a9a94ee7b0383cbdce51c6e64cd957732e96ce",
-        "propertyCount": 1,
+        "schemaSha256": "41d94daeebea19076248695b4881383da85678ea8ac7e62cec7577a0b145cb08",
+        "propertyCount": 3,
         "requiredPropertyCount": 0,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -32037,7 +32640,7 @@
       {
         "name": "AssistantUsageData",
         "kind": "object",
-        "schemaSha256": "89285201f475c0a6f6be63a5eeb25f92fcee78bb9830744bb3aa468e537f73f5",
+        "schemaSha256": "74a7c78b34a0d587ec2a82ff3698a35c65ffe3337c1092ae46b2b50eea1ac098",
         "propertyCount": 77,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": true,
@@ -33907,8 +34510,8 @@
       {
         "name": "FusionAttribution",
         "kind": "object",
-        "schemaSha256": "183a08db4c642c7d17cb71c2d89e1de70f0b02fac9ca503103a9bdc9ec3bf56f",
-        "propertyCount": 13,
+        "schemaSha256": "6582cefec46c237ab545a33651b559d3784ec2e97c8e12672077ecb5ab46a627",
+        "propertyCount": 14,
         "requiredPropertyCount": 4,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -37799,6 +38402,17 @@
         "knownStringValues": []
       },
       {
+        "name": "ResponsesTextFormat",
+        "kind": "object",
+        "schemaSha256": "182306f4f41a6ab65c5216d15cdea5b7ae85047def9f8689f32ff6959136fdd7",
+        "propertyCount": 2,
+        "requiredPropertyCount": 0,
+        "hasOptionalProperties": true,
+        "hasMap": false,
+        "unionVariantCount": 0,
+        "knownStringValues": []
+      },
+      {
         "name": "ResumeData",
         "kind": "object",
         "schemaSha256": "f5b700eab43881bf7886278b2cbdac7b0a35debb54284a2015adc060cfa68d4a",
@@ -39197,8 +39811,8 @@
       {
         "name": "SystemNotificationData",
         "kind": "object",
-        "schemaSha256": "31c03986e5b2bbdf8cedb0e40ab0681dbe4676f58aa91ac1a2128df3eb6c4f50",
-        "propertyCount": 4,
+        "schemaSha256": "c05747ba66543c7053a173fbfeed57f72b9a53201be405c29ba8dad656ce1e22",
+        "propertyCount": 5,
         "requiredPropertyCount": 2,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -40330,7 +40944,7 @@
       {
         "name": "UsageMetricsModelMetricUsage",
         "kind": "object",
-        "schemaSha256": "ff4e5e7f46b26f2c3a05fdbfc53ed5390a2b4ee32e3db7772d3df5f4c559c28e",
+        "schemaSha256": "ffb33a73d225d0c8265b49c04d3ef99d99975205f290c72de1b166300b1112fe",
         "propertyCount": 5,
         "requiredPropertyCount": 4,
         "hasOptionalProperties": true,
@@ -40445,8 +41059,8 @@
       {
         "name": "UserMessageData",
         "kind": "object",
-        "schemaSha256": "dab1e2842c6145cd94953d9966d8ea0749ca7a4326711058c959ad3992d9b28c",
-        "propertyCount": 18,
+        "schemaSha256": "a2cf6aadc70b725b78f13f94f17a1736057f73aa2ea299356fae8deacfe14e56",
+        "propertyCount": 19,
         "requiredPropertyCount": 1,
         "hasOptionalProperties": true,
         "hasMap": false,
@@ -40827,7 +41441,11 @@
       "host.createSession",
       "host.releaseSession",
       "host.start",
+      "host.transports.start",
+      "host.transports.stop",
+      "host.transports.wait",
       "host.dispose",
+      "host.callbacks.register",
       "host.setSessionCreationPolicy",
       "host.getEnvironmentCredentials",
       "host.getConfiguration",
@@ -40868,6 +41486,7 @@
       "plugins.marketplaces.remove",
       "plugins.marketplaces.browse",
       "plugins.marketplaces.refresh",
+      "plugins.scanDirectories",
       "plugins.sources.resolve",
       "skills.resources.discover",
       "skills.resources.install",
@@ -40884,6 +41503,9 @@
       "skills.applyUninstall",
       "skills.config.setDisabledSkills",
       "skills.config.setSkillDisabled",
+      "skills.load",
+      "skills.invalidate",
+      "skills.getCacheGeneration",
       "skills.discover",
       "skills.getDiscoveryPaths",
       "skills.installSource",
@@ -40894,6 +41516,7 @@
       "account.getAllUsers",
       "account.login",
       "account.logout",
+      "account.logoutCurrent",
       "account.getRelayBootstrapConfig",
       "account.getGitHubApiUrlIfAuthenticated",
       "account.deviceCodeLogin.begin",
@@ -40921,6 +41544,8 @@
       "sessions.listNonEmptySessionIds",
       "sessions.findByTaskId",
       "sessions.findByPrefix",
+      "sessions.resolvePersistedPrefix",
+      "sessions.prepareProcessExit",
       "sessions.findByName",
       "sessions.getLastForContext",
       "sessions.hasEvents",
@@ -41072,6 +41697,7 @@
       "permissions.extensionApprovals.revoke",
       "permissions.locations.cleanupOrphaned",
       "permissions.folderTrust.checkTrust",
+      "permissions.folderTrust.addTrusted",
       "permissions.evaluateManagedPolicy",
       "feedback.upload.start",
       "feedback.upload.read",
@@ -41137,6 +41763,7 @@
       "environments.get",
       "environments.delete",
       "ping",
+      "telemetry.setHostEditorAttribution",
       "connect",
       "hooks.discover",
       "models.list",
@@ -41160,6 +41787,9 @@
       "tools.largeOutput.cleanup",
       "mcp.config.list",
       "mcp.config.add",
+      "mcp.config.read",
+      "mcp.config.write",
+      "mcp.config.files",
       "mcp.config.update",
       "mcp.config.remove",
       "mcp.config.enable",
@@ -41191,6 +41821,7 @@
       "mcp.installations.recover",
       "mcp.installations.status",
       "mcp.installations.cancel",
+      "mcp.discoverPluginServers",
       "mcp.github.resolveForInvocation",
       "mcp.computerUse.applyConfiguration",
       "extensions.discover",
@@ -41213,6 +41844,7 @@
       "agents.validateSpawnCwd",
       "agents.listToolCategories",
       "agents.generateFileContent",
+      "agents.loadFilePrompt",
       "agents.createFile",
       "agents.discover",
       "agents.getDiscoveryPaths",
@@ -41224,6 +41856,7 @@
       "globalState.load",
       "globalState.loadForConfigDir",
       "globalState.writeKey",
+      "globalState.getDiagnostics",
       "commands.list",
       "contextBoard.getConsolidationPrompt",
       "settings.removeRawKey",
@@ -41236,6 +41869,7 @@
       "gitHubOwners.cancel",
       "runtime.shutdown",
       "runtime.openBrowser",
+      "runtime.openPlatformBrowser",
       "sessionFs.setProvider",
       "llmInference.setProvider",
       "llmInference.httpResponseStart",
@@ -41270,6 +41904,7 @@
       "gitHubRelease.getDownloadProgress",
       "cloudTasks.create",
       "cloudTasks.delete",
+      "cloudTasks.list",
       "cloudTasks.get",
       "cloudTasks.getSession",
       "cloudTasks.getSessionLogs",
@@ -41284,6 +41919,7 @@
       "cafeMetrics.shutdown",
       "acp.serve",
       "acp.shutdown",
+      "acp.requestShutdown",
       "mcpSource.prepareGitHubAuth",
       "session.persistence.flush",
       "session.extensions.setManagementToolsEnabled",
@@ -41320,6 +41956,7 @@
       "session.name.get",
       "session.name.set",
       "session.name.setAuto",
+      "session.model.refinePrompt",
       "session.model.generateBranchSlug",
       "session.model.getCurrent",
       "session.model.startupAdmission",
@@ -41331,6 +41968,7 @@
       "session.model.clearStartupSeed",
       "session.model.setAllowedModels",
       "session.model.setReasoningEffort",
+      "session.model.getSelectionPolicy",
       "session.model.getReasoningSummaries",
       "session.model.describeClientCatalog",
       "session.model.list",
@@ -41393,6 +42031,7 @@
       "session.eventLog.publish",
       "session.eventLog.read",
       "session.eventLog.tail",
+      "session.eventLog.resolveBinaryReferences",
       "session.eventLog.registerInterest",
       "session.eventLog.releaseInterest",
       "session.remote.reattach",
@@ -41454,7 +42093,6 @@
       "session.accounts.switchActive",
       "session.accounts.logout",
       "session.accounts.setCredentials",
-      "session.accounts.login.list",
       "session.accounts.login.begin",
       "session.accounts.login.advance",
       "session.accounts.login.cancel",
@@ -41526,6 +42164,7 @@
       "session.fleet.start",
       "session.agent.list",
       "session.agent.setPrompt",
+      "session.agent.fetchRemotePrompt",
       "session.agent.getCurrent",
       "session.agent.select",
       "session.agent.deselect",
@@ -41545,14 +42184,17 @@
       "session.tasks.remove",
       "session.tasks.sendMessage",
       "session.skills.list",
+      "session.skills.getDefinitions",
       "session.skills.getInvoked",
       "session.skills.enable",
       "session.skills.disable",
       "session.skills.reload",
+      "session.skills.getDiagnostics",
       "session.skills.ensureLoaded",
       "session.skills.inspectInventory",
       "session.skills.resources.install",
       "session.skills.resources.remove",
+      "session.skillsSource.getDiagnostics",
       "session.diagnostics.configure",
       "session.diagnostics.read",
       "session.diagnostics.lifecycle.read",
@@ -41643,6 +42285,7 @@
       "session.permissions.resetSessionApprovals",
       "session.permissions.clearResumeEscalation",
       "session.permissions.notifyPromptShown",
+      "session.permissions.notifyPendingPromptShown",
       "session.permissions.additionalDirectories.list",
       "session.permissions.paths.list",
       "session.permissions.paths.add",
@@ -41791,6 +42434,11 @@
       "entraToken.getToken",
       "uiThread.run",
       "installations.confirm",
+      "runtimeHost.foregroundSessionChange",
+      "runtimeHost.agentRegistryPrepareSpawn",
+      "runtimeHost.agentRegistrySpawn",
+      "sessionHandoff.progress",
+      "sessionHandoff.confirm",
       "acp.telemetry"
     ],
     "sessionEventVariants": [

@@ -8,18 +8,18 @@
 namespace copilot::generated::coverage
 {
 
-inline constexpr std::size_t kApiDefinitionCount = 2683;
-inline constexpr std::size_t kSessionEventDefinitionCount = 768;
+inline constexpr std::size_t kApiDefinitionCount = 2736;
+inline constexpr std::size_t kSessionEventDefinitionCount = 769;
 inline constexpr std::size_t kSharedDefinitionCount = 113;
-inline constexpr std::size_t kUniqueDefinitionCount = 3338;
-inline constexpr std::size_t kRpcMethodCount = 973;
+inline constexpr std::size_t kUniqueDefinitionCount = 3392;
+inline constexpr std::size_t kRpcMethodCount = 1007;
 inline constexpr std::size_t kSessionEventVariantCount = 185;
-inline constexpr std::string_view kApiSchemaSha256 = "75d5d8f701feb7d20a9645a2d59cd9df6d4f8e30f8973ac537027fe71013b1af";
-inline constexpr std::string_view kSessionEventsSchemaSha256 = "21792ea90f885f3939aef33e551d6e98c8d49a558ea849ac17208f85a3eab201";
-inline constexpr std::string_view kApiDefinitionNamesSha256 = "9437aae6e1f7f89f6c5a4bb725bd65fd0a65d48765e44aa65d2a89dcea59e18b";
-inline constexpr std::string_view kSessionEventDefinitionNamesSha256 = "3b1412e88f55792f72e90a23cb5ce1bf4603159879a9d2cea53fbb2f2b608cfe";
-inline constexpr std::string_view kRpcMethodNamesSha256 = "8336c3c344fb7ee667d6fa9c769890f71dc6016ccf60a4cf64f22d27ba443347";
+inline constexpr std::string_view kApiSchemaSha256 = "11d2e1ab72a12a994f7fdbccffa7498fb6988378f2e9ec057dbeb05f88d84d90";
+inline constexpr std::string_view kSessionEventsSchemaSha256 = "4f3dc13a0e3adefa06048c010ce9fdca93acc125a3be1ab1d9f8b17007e474c3";
+inline constexpr std::string_view kApiDefinitionNamesSha256 = "3fd23aeb9c0b3a8e4ed96b4986d77ce1fcdecdb1bf0389804b4674d2db05738e";
+inline constexpr std::string_view kSessionEventDefinitionNamesSha256 = "f0d2f9df0fd718b7afb23780a715729b80f18479d5b6b85a84078d042da9bbf3";
+inline constexpr std::string_view kRpcMethodNamesSha256 = "95515a5db9590514c734be001aef712f76c55146f009a0ac8e3bbdf47281e0b3";
 inline constexpr std::string_view kSessionEventWireTypesSha256 = "a965bbd0d6a5b55b15601757f4d7fa56cdad5ee5ee82aa50ffe1d8fc16b319d3";
-inline constexpr std::string_view kSurfaceSha256 = "62cf37f781f367501f974e70ff9482d25b657d674eb9ae1a1e9bd6636a71eea6";
+inline constexpr std::string_view kSurfaceSha256 = "65b25890f73e444366bf219aec72ec93e645a8abaa0f197aace61c51ae157e8f";
 
 } // namespace copilot::generated::coverage

@@ -9,7 +9,7 @@ expose your own tools, and control permissions from C++. A C++ port of the offic
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-blue)]()
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**Current release: 0.4.10.** Targets Copilot CLI 1.0.117-2 (SDK protocol 4). See
+**Current release: 0.4.11.** Targets Copilot CLI 1.0.118-2 (SDK protocol 4). See
 [CHANGELOG.md](CHANGELOG.md) for release notes and the full compatibility table.
 
 ## Requirements
@@ -42,7 +42,7 @@ or without installing:
 include(FetchContent)
 FetchContent_Declare(copilot_sdk_cpp
     GIT_REPOSITORY https://github.com/0xeb/copilot-sdk-cpp.git
-    GIT_TAG v0.4.10)
+    GIT_TAG v0.4.11)
 set(COPILOT_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(copilot_sdk_cpp)
 target_link_libraries(my_app PRIVATE copilot::copilot_sdk_cpp)

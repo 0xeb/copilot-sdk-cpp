@@ -195,6 +195,7 @@ template <typename Options> void read_common(const json& config, Options& option
     read(config, "workingDirectory", options.working_directory);
     read(config, "configDirectory", options.config_directory);
     read(config, "enableConfigDiscovery", options.enable_config_discovery);
+    read(config, "sessionLifecycleMode", options.session_lifecycle_mode);
     read(config, "diagnostics", options.diagnostics);
     read(config, "lifecycleDiagnostics", options.lifecycle_diagnostics);
 

@@ -8,11 +8,32 @@ protocol 4.
 
 | copilot-sdk-cpp | Protocol accepted | Schemas generated from | Tested with Copilot CLI |
 |-----------------|-------------------|------------------------|-------------------------|
+| 0.4.11          | 4                 | 1.0.118-2              | 1.0.118-2               |
 | 0.4.9 – 0.4.10  | 4                 | 1.0.117-2              | 1.0.117-2               |
 | 0.4.6 – 0.4.8   | 4                 | 1.0.116-3              | 1.0.116-3               |
 | 0.4.4 – 0.4.5   | 4                 | 1.0.115-1              | 1.0.115-1               |
 | 0.4.2 – 0.4.3   | 2–3               | 1.0.102-1              | 1.0.102-1               |
 | 0.4.1           | 2–3               | 1.0.84-6               | 1.0.84-6                |
+
+## 0.4.11
+
+Targets Copilot CLI 1.0.118-2 (SDK protocol 4, unchanged).
+
+- Regenerate the protocol catalog from CLI 1.0.118-2 (1007 RPC methods, 185 event
+  variants). The runtime removed `session.accounts.login.list`.
+- Fix: a spawned TCP runtime is dialled at `127.0.0.1` instead of `localhost`, which can
+  resolve to `::1` first. A `--host` in the runtime args is honoured; a wildcard address
+  (`0.0.0.0`, `::`) is dialled at the matching loopback address.
+- GitHub OAuth: `client_secret` is now optional (device sign-in and Entra/EMU exchange
+  need only `client_id`). A secret that is supplied must not be blank.
+- `Tool::only_overrides_built_in_tool`: replace a same-named built-in tool when it exists
+  for the session and model, otherwise ignore the tool.
+- `session_lifecycle_mode` on create/resume (`SessionLifecycleMode::Interactive` /
+  `PerTurn`): when session end hooks run.
+- `ClientOptions::resolve_session_fs_provider`: serve session filesystem requests for a
+  session this client has no `Session` for (requires `session_fs`).
+- `ClientOptions::session_handoff` (experimental): progress and repository confirmation
+  callbacks for remote handoff (`sessionHandoff.progress` / `sessionHandoff.confirm`).
 
 ## 0.4.10
 

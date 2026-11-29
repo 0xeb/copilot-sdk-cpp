@@ -9,7 +9,7 @@
 namespace copilot::generated::events
 {
 
-inline constexpr std::size_t kGeneratedDefinitionCount = 768;
+inline constexpr std::size_t kGeneratedDefinitionCount = 769;
 inline constexpr std::array<std::string_view, 185> kSessionEventWireTypes{{
     "session.sandbox_state_changed",
     "ide.connection_changed",
@@ -2922,7 +2922,7 @@ struct FusionAttributionSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 13;
+    inline static constexpr std::size_t property_count = 14;
     inline static constexpr std::size_t required_property_count = 4;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -7076,6 +7076,19 @@ struct ResponsesReasoningSchemaTag
 };
 using ResponsesReasoning = detail::SchemaValue<ResponsesReasoningSchemaTag>;
 
+struct ResponsesTextFormatSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "ResponsesTextFormat";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using ResponsesTextFormat = detail::SchemaValue<ResponsesTextFormatSchemaTag>;
+
 struct ResumeDataSchemaTag
 {
     inline static constexpr std::string_view schema_name = "ResumeData";
@@ -8356,7 +8369,7 @@ struct SystemNotificationDataSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 4;
+    inline static constexpr std::size_t property_count = 5;
     inline static constexpr std::size_t required_property_count = 2;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -9773,7 +9786,7 @@ struct UserMessageDataSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 18;
+    inline static constexpr std::size_t property_count = 19;
     inline static constexpr std::size_t required_property_count = 1;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};

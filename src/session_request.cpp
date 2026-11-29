@@ -173,6 +173,7 @@ json build_session_request_common(
     put(request, "workingDirectory", options.working_directory);
     put(request, "configDirectory", options.config_directory);
     put(request, "enableConfigDiscovery", options.enable_config_discovery);
+    put(request, "sessionLifecycleMode", options.session_lifecycle_mode);
     put(request, "extensionSources", options.extension_sources);
     put(request, "extensionPaths", options.extension_paths);
     put(request, "diagnostics", options.diagnostics);
@@ -441,6 +442,8 @@ json build_tool_definition(const Tool& tool)
     if (!tool.parameters_schema.is_null())
         result["parameters"] = tool.parameters_schema;
     result["overridesBuiltInTool"] = tool.overrides_built_in_tool;
+    if (tool.only_overrides_built_in_tool)
+        result["onlyOverridesBuiltInTool"] = true;
     result["skipPermission"] = tool.skip_permission;
     result["hasHandler"] = static_cast<bool>(tool.handler);
     if (tool.defer)

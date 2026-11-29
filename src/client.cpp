@@ -26,6 +26,32 @@ namespace copilot
 
 namespace
 {
+
+// The address to dial for a spawned TCP runtime: 127.0.0.1 unless the runtime args pick a
+// --host. "localhost" can resolve to ::1 first, which a runtime bound to IPv4 refuses.
+// Wildcards are bind addresses only, so dial the same family's loopback instead.
+std::string spawned_tcp_dial_host(const std::optional<std::vector<std::string>>& args)
+{
+    std::string host = "127.0.0.1";
+    if (args)
+    {
+        for (std::size_t index = 0; index < args->size(); ++index)
+        {
+            const auto& arg = (*args)[index];
+            if (arg == "--host" && index + 1 < args->size())
+                host = (*args)[++index];
+            else if (arg.rfind("--host=", 0) == 0)
+                host = arg.substr(std::string_view("--host=").size());
+        }
+    }
+    if (host == "0.0.0.0")
+        return "127.0.0.1";
+    if (host.find(':') != std::string::npos &&
+        host.find_first_not_of(":0") == std::string::npos)
+        return "::1";
+    return host;
+}
+
 std::string generate_uuid_v4()
 {
     std::random_device rd;
@@ -333,9 +359,18 @@ Client::Client(ClientOptions options) : options_(std::move(options))
                              [](unsigned char c) { return std::isspace(c) != 0; }
                          );
     };
-    if ((options_.github.client_id || options_.github.client_secret) &&
-        (blank(options_.github.client_id) || blank(options_.github.client_secret)))
-        throw std::invalid_argument("github.clientId and github.clientSecret must both be non-empty");
+    // The secret is optional (device sign-in, Entra/EMU exchange), but never blank.
+    if (((options_.github.client_id || options_.github.client_secret) &&
+         blank(options_.github.client_id)) ||
+        (options_.github.client_secret && blank(options_.github.client_secret)))
+        throw std::invalid_argument(
+            "GitHub OAuth requires a non-blank client ID and, if supplied, a non-blank client "
+            "secret"
+        );
+    if (options_.resolve_session_fs_provider && !options_.session_fs)
+        throw std::invalid_argument(
+            "resolveSessionFsProvider requires sessionFs in client options."
+        );
 
     runtime_ = options_.runtime ? *options_.runtime : RuntimeConnection::for_default();
     const auto kind = runtime_.kind;
@@ -1926,7 +1961,7 @@ void Client::start_cli_server(StartAttempt& attempt)
             std::smatch match;
             if (std::regex_search(line, match, port_regex))
             {
-                tcp_host_ = "localhost";
+                tcp_host_ = spawned_tcp_dial_host(runtime_.args);
                 tcp_port_ = std::stoi(match[1].str());
                 break;
             }
@@ -2019,6 +2054,20 @@ void Client::connect_to_server(StartAttempt* attempt)
             else if (method == "gitHubTelemetry.event" && options_.github.on_telemetry)
             {
                 (*options_.github.on_telemetry)(params);
+            }
+            else if (method == copilot::rpc::methods::kSessionHandoffProgress &&
+                     options_.session_handoff && options_.session_handoff->on_progress)
+            {
+                try
+                {
+                    options_.session_handoff->on_progress(SessionHandoffProgress{
+                        .callback_id = params.value("callbackId", std::string{}),
+                        .update = params.value("update", json()),
+                    });
+                }
+                catch (...)
+                {
+                }
             }
             else if (method == "host.authenticationCancelled" || method == "host.sessionReleased" ||
                      method == "host.exited")
@@ -2249,6 +2298,36 @@ void Client::connect_to_server(StartAttempt* attempt)
                     throw std::runtime_error("No session found for sessionId: " + session_id);
                 throw std::runtime_error("No tasks handler registered for session: " + session_id);
             }
+            else if (method == copilot::rpc::methods::kSessionHandoffConfirm)
+            {
+                if (!options_.session_handoff || !options_.session_handoff->on_confirm)
+                    throw std::runtime_error("No sessionHandoff client-global handler registered");
+                const SessionHandoffConfirmationRequest request{
+                    .callback_id = params.value("callbackId", std::string{}),
+                    .local_repo = params.value("localRepo", std::string{}),
+                    .remote_repo = params.value("remoteRepo", std::string{}),
+                };
+                const bool confirmed = options_.session_handoff->on_confirm(request, cancellation);
+                return json{{"confirmed", confirmed}};
+            }
+            else if (method == copilot::rpc::methods::kSessionHandoffProgress)
+            {
+                if (options_.session_handoff && options_.session_handoff->on_progress)
+                    options_.session_handoff->on_progress(SessionHandoffProgress{
+                        .callback_id = params.value("callbackId", std::string{}),
+                        .update = params.value("update", json()),
+                    });
+                return nullptr;
+            }
+            // The official SDKs register these but never install a runtimeHost handler.
+            else if (const bool runtime_host =
+                         method == copilot::rpc::methods::kRuntimeHostForegroundSessionChange ||
+                         method == copilot::rpc::methods::kRuntimeHostAgentRegistryPrepareSpawn ||
+                         method == copilot::rpc::methods::kRuntimeHostAgentRegistrySpawn;
+                     runtime_host)
+            {
+                throw std::runtime_error("No runtimeHost client-global handler registered");
+            }
             else if (method == "host.materializeSession")
             {
                 return materialize_host_session(params);
@@ -2268,7 +2347,16 @@ void Client::connect_to_server(StartAttempt* attempt)
                 const auto session_id = params.value("sessionId", std::string{});
                 auto session = resolve_session_callback(session_id);
                 if (!session)
-                    throw std::runtime_error("No session found for sessionId: " + session_id);
+                {
+                    // A session this client holds no handle for (created elsewhere, or
+                    // already released) can still be served by the resolver.
+                    if (!options_.resolve_session_fs_provider)
+                        throw std::runtime_error("No session found for sessionId: " + session_id);
+                    auto provider = options_.resolve_session_fs_provider(session_id);
+                    if (!provider)
+                        throw std::runtime_error("resolveSessionFsProvider returned null.");
+                    return session_fs_handler_for(std::move(provider))(method, params);
+                }
                 auto handler = session->session_fs_handler();
                 if (!handler)
                     throw std::runtime_error(
@@ -2497,6 +2585,11 @@ void Client::setup_session_fs(Session& session, const SessionStateOptions& state
     auto provider = state.create_session_fs_provider(session);
     if (!provider)
         throw std::runtime_error("CreateSessionFsProvider returned null.");
+    session.register_session_fs_handler(session_fs_handler_for(std::move(provider)));
+}
+
+SessionFsHandler Client::session_fs_handler_for(std::shared_ptr<SessionFsProvider> provider) const
+{
     const auto declares = [this](std::optional<bool> SessionFsCapabilities::* field)
     {
         const auto& capabilities = options_.session_fs->capabilities;
@@ -2516,7 +2609,7 @@ void Client::setup_session_fs(Session& session, const SessionStateOptions& state
             "SessionFsConfig declares capabilities.readFileRange but the provider does not "
             "implement readFileRange."
         );
-    session.register_session_fs_handler(create_session_fs_adapter(std::move(provider)));
+    return create_session_fs_adapter(std::move(provider));
 }
 
 void Client::setup_session_fs_or_retire(Session& session, const SessionStateOptions& state) const

@@ -9,8 +9,8 @@
 namespace copilot::generated::api
 {
 
-inline constexpr std::size_t kGeneratedDefinitionCount = 2683;
-inline constexpr std::array<std::string_view, 973> kRpcMethods{{
+inline constexpr std::size_t kGeneratedDefinitionCount = 2736;
+inline constexpr std::array<std::string_view, 1007> kRpcMethods{{
     "host.getOrCreateComputeId",
     "host.publishSession",
     "host.credentials",
@@ -19,7 +19,11 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "host.createSession",
     "host.releaseSession",
     "host.start",
+    "host.transports.start",
+    "host.transports.stop",
+    "host.transports.wait",
     "host.dispose",
+    "host.callbacks.register",
     "host.setSessionCreationPolicy",
     "host.getEnvironmentCredentials",
     "host.getConfiguration",
@@ -60,6 +64,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "plugins.marketplaces.remove",
     "plugins.marketplaces.browse",
     "plugins.marketplaces.refresh",
+    "plugins.scanDirectories",
     "plugins.sources.resolve",
     "skills.resources.discover",
     "skills.resources.install",
@@ -76,6 +81,9 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "skills.applyUninstall",
     "skills.config.setDisabledSkills",
     "skills.config.setSkillDisabled",
+    "skills.load",
+    "skills.invalidate",
+    "skills.getCacheGeneration",
     "skills.discover",
     "skills.getDiscoveryPaths",
     "skills.installSource",
@@ -86,6 +94,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "account.getAllUsers",
     "account.login",
     "account.logout",
+    "account.logoutCurrent",
     "account.getRelayBootstrapConfig",
     "account.getGitHubApiUrlIfAuthenticated",
     "account.deviceCodeLogin.begin",
@@ -113,6 +122,8 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "sessions.listNonEmptySessionIds",
     "sessions.findByTaskId",
     "sessions.findByPrefix",
+    "sessions.resolvePersistedPrefix",
+    "sessions.prepareProcessExit",
     "sessions.findByName",
     "sessions.getLastForContext",
     "sessions.hasEvents",
@@ -264,6 +275,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "permissions.extensionApprovals.revoke",
     "permissions.locations.cleanupOrphaned",
     "permissions.folderTrust.checkTrust",
+    "permissions.folderTrust.addTrusted",
     "permissions.evaluateManagedPolicy",
     "feedback.upload.start",
     "feedback.upload.read",
@@ -329,6 +341,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "environments.get",
     "environments.delete",
     "ping",
+    "telemetry.setHostEditorAttribution",
     "connect",
     "hooks.discover",
     "models.list",
@@ -352,6 +365,9 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "tools.largeOutput.cleanup",
     "mcp.config.list",
     "mcp.config.add",
+    "mcp.config.read",
+    "mcp.config.write",
+    "mcp.config.files",
     "mcp.config.update",
     "mcp.config.remove",
     "mcp.config.enable",
@@ -383,6 +399,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "mcp.installations.recover",
     "mcp.installations.status",
     "mcp.installations.cancel",
+    "mcp.discoverPluginServers",
     "mcp.github.resolveForInvocation",
     "mcp.computerUse.applyConfiguration",
     "extensions.discover",
@@ -405,6 +422,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "agents.validateSpawnCwd",
     "agents.listToolCategories",
     "agents.generateFileContent",
+    "agents.loadFilePrompt",
     "agents.createFile",
     "agents.discover",
     "agents.getDiscoveryPaths",
@@ -416,6 +434,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "globalState.load",
     "globalState.loadForConfigDir",
     "globalState.writeKey",
+    "globalState.getDiagnostics",
     "commands.list",
     "contextBoard.getConsolidationPrompt",
     "settings.removeRawKey",
@@ -428,6 +447,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "gitHubOwners.cancel",
     "runtime.shutdown",
     "runtime.openBrowser",
+    "runtime.openPlatformBrowser",
     "sessionFs.setProvider",
     "llmInference.setProvider",
     "llmInference.httpResponseStart",
@@ -462,6 +482,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "gitHubRelease.getDownloadProgress",
     "cloudTasks.create",
     "cloudTasks.delete",
+    "cloudTasks.list",
     "cloudTasks.get",
     "cloudTasks.getSession",
     "cloudTasks.getSessionLogs",
@@ -476,6 +497,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "cafeMetrics.shutdown",
     "acp.serve",
     "acp.shutdown",
+    "acp.requestShutdown",
     "mcpSource.prepareGitHubAuth",
     "session.persistence.flush",
     "session.extensions.setManagementToolsEnabled",
@@ -512,6 +534,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "session.name.get",
     "session.name.set",
     "session.name.setAuto",
+    "session.model.refinePrompt",
     "session.model.generateBranchSlug",
     "session.model.getCurrent",
     "session.model.startupAdmission",
@@ -523,6 +546,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "session.model.clearStartupSeed",
     "session.model.setAllowedModels",
     "session.model.setReasoningEffort",
+    "session.model.getSelectionPolicy",
     "session.model.getReasoningSummaries",
     "session.model.describeClientCatalog",
     "session.model.list",
@@ -585,6 +609,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "session.eventLog.publish",
     "session.eventLog.read",
     "session.eventLog.tail",
+    "session.eventLog.resolveBinaryReferences",
     "session.eventLog.registerInterest",
     "session.eventLog.releaseInterest",
     "session.remote.reattach",
@@ -646,7 +671,6 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "session.accounts.switchActive",
     "session.accounts.logout",
     "session.accounts.setCredentials",
-    "session.accounts.login.list",
     "session.accounts.login.begin",
     "session.accounts.login.advance",
     "session.accounts.login.cancel",
@@ -718,6 +742,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "session.fleet.start",
     "session.agent.list",
     "session.agent.setPrompt",
+    "session.agent.fetchRemotePrompt",
     "session.agent.getCurrent",
     "session.agent.select",
     "session.agent.deselect",
@@ -737,14 +762,17 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "session.tasks.remove",
     "session.tasks.sendMessage",
     "session.skills.list",
+    "session.skills.getDefinitions",
     "session.skills.getInvoked",
     "session.skills.enable",
     "session.skills.disable",
     "session.skills.reload",
+    "session.skills.getDiagnostics",
     "session.skills.ensureLoaded",
     "session.skills.inspectInventory",
     "session.skills.resources.install",
     "session.skills.resources.remove",
+    "session.skillsSource.getDiagnostics",
     "session.diagnostics.configure",
     "session.diagnostics.read",
     "session.diagnostics.lifecycle.read",
@@ -835,6 +863,7 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "session.permissions.resetSessionApprovals",
     "session.permissions.clearResumeEscalation",
     "session.permissions.notifyPromptShown",
+    "session.permissions.notifyPendingPromptShown",
     "session.permissions.additionalDirectories.list",
     "session.permissions.paths.list",
     "session.permissions.paths.add",
@@ -983,6 +1012,11 @@ inline constexpr std::array<std::string_view, 973> kRpcMethods{{
     "entraToken.getToken",
     "uiThread.run",
     "installations.confirm",
+    "runtimeHost.foregroundSessionChange",
+    "runtimeHost.agentRegistryPrepareSpawn",
+    "runtimeHost.agentRegistrySpawn",
+    "sessionHandoff.progress",
+    "sessionHandoff.confirm",
     "acp.telemetry"
 }};
 
@@ -1046,7 +1080,7 @@ struct AccountSchemaTag
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
     inline static constexpr std::size_t property_count = 12;
-    inline static constexpr std::size_t required_property_count = 4;
+    inline static constexpr std::size_t required_property_count = 6;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
@@ -1435,7 +1469,7 @@ struct AccountsGetActiveResultSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 3;
+    inline static constexpr std::size_t property_count = 2;
     inline static constexpr std::size_t required_property_count = 1;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -1474,7 +1508,7 @@ struct AccountsLogoutRequestSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t property_count = 1;
     inline static constexpr std::size_t required_property_count = 0;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -1610,6 +1644,32 @@ struct AgentDiscoveryPathScopeSchemaTag
     inline static constexpr std::array<std::string_view, 2> known_string_values{"user", "project"};
 };
 using AgentDiscoveryPathScope = detail::SchemaValue<AgentDiscoveryPathScopeSchemaTag>;
+
+struct AgentFetchRemotePromptRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "AgentFetchRemotePromptRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 3;
+    inline static constexpr std::size_t required_property_count = 3;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using AgentFetchRemotePromptRequest = detail::SchemaValue<AgentFetchRemotePromptRequestSchemaTag>;
+
+struct AgentFetchRemotePromptResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "AgentFetchRemotePromptResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using AgentFetchRemotePromptResult = detail::SchemaValue<AgentFetchRemotePromptResultSchemaTag>;
 
 struct AgentFileLocationSchemaTag
 {
@@ -2286,6 +2346,32 @@ struct AgentsListToolCategoriesResultSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using AgentsListToolCategoriesResult = detail::SchemaValue<AgentsListToolCategoriesResultSchemaTag>;
+
+struct AgentsLoadFilePromptRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "AgentsLoadFilePromptRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using AgentsLoadFilePromptRequest = detail::SchemaValue<AgentsLoadFilePromptRequestSchemaTag>;
+
+struct AgentsLoadFilePromptResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "AgentsLoadFilePromptResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using AgentsLoadFilePromptResult = detail::SchemaValue<AgentsLoadFilePromptResultSchemaTag>;
 
 struct AgentsValidateNameRequestSchemaTag
 {
@@ -3261,45 +3347,6 @@ struct AuthLoginCancelRequestSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using AuthLoginCancelRequest = detail::SchemaValue<AuthLoginCancelRequestSchemaTag>;
-
-struct AuthLoginIdentitySchemaTag
-{
-    inline static constexpr std::string_view schema_name = "AuthLoginIdentity";
-    inline static constexpr SchemaKind kind = SchemaKind::Object;
-    inline static constexpr bool has_optional_properties = false;
-    inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 3;
-    inline static constexpr std::size_t required_property_count = 3;
-    inline static constexpr std::size_t union_variant_count = 0;
-    inline static constexpr std::array<std::string_view, 0> known_string_values{};
-};
-using AuthLoginIdentity = detail::SchemaValue<AuthLoginIdentitySchemaTag>;
-
-struct AuthLoginIdentityListSchemaTag
-{
-    inline static constexpr std::string_view schema_name = "AuthLoginIdentityList";
-    inline static constexpr SchemaKind kind = SchemaKind::Array;
-    inline static constexpr bool has_optional_properties = false;
-    inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 0;
-    inline static constexpr std::size_t required_property_count = 0;
-    inline static constexpr std::size_t union_variant_count = 0;
-    inline static constexpr std::array<std::string_view, 0> known_string_values{};
-};
-using AuthLoginIdentityList = detail::SchemaValue<AuthLoginIdentityListSchemaTag>;
-
-struct AuthLoginListRequestSchemaTag
-{
-    inline static constexpr std::string_view schema_name = "AuthLoginListRequest";
-    inline static constexpr SchemaKind kind = SchemaKind::Object;
-    inline static constexpr bool has_optional_properties = false;
-    inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 1;
-    inline static constexpr std::size_t required_property_count = 1;
-    inline static constexpr std::size_t union_variant_count = 0;
-    inline static constexpr std::array<std::string_view, 0> known_string_values{};
-};
-using AuthLoginListRequest = detail::SchemaValue<AuthLoginListRequestSchemaTag>;
 
 struct AuthLoginMethodSchemaTag
 {
@@ -6395,6 +6442,32 @@ struct CloudTasksGetSharingStatusParamsSchemaTag
 };
 using CloudTasksGetSharingStatusParams = detail::SchemaValue<CloudTasksGetSharingStatusParamsSchemaTag>;
 
+struct CloudTasksListParamsSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "CloudTasksListParams";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 11;
+    inline static constexpr std::size_t required_property_count = 7;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using CloudTasksListParams = detail::SchemaValue<CloudTasksListParamsSchemaTag>;
+
+struct CloudTasksListResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "CloudTasksListResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 11;
+    inline static constexpr std::size_t required_property_count = 4;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using CloudTasksListResult = detail::SchemaValue<CloudTasksListResultSchemaTag>;
+
 struct CloudTasksResolveTaskIdParamsSchemaTag
 {
     inline static constexpr std::string_view schema_name = "CloudTasksResolveTaskIdParams";
@@ -6713,7 +6786,7 @@ struct ConnectResultSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 5;
+    inline static constexpr std::size_t property_count = 6;
     inline static constexpr std::size_t required_property_count = 3;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -8371,6 +8444,32 @@ struct EventLogReleaseInterestResultSchemaTag
 };
 using EventLogReleaseInterestResult = detail::SchemaValue<EventLogReleaseInterestResultSchemaTag>;
 
+struct EventLogResolveBinaryReferencesRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "EventLogResolveBinaryReferencesRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 2;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using EventLogResolveBinaryReferencesRequest = detail::SchemaValue<EventLogResolveBinaryReferencesRequestSchemaTag>;
+
+struct EventLogResolveBinaryReferencesResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "EventLogResolveBinaryReferencesResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using EventLogResolveBinaryReferencesResult = detail::SchemaValue<EventLogResolveBinaryReferencesResultSchemaTag>;
+
 struct EventLogTailResultSchemaTag
 {
     inline static constexpr std::string_view schema_name = "EventLogTailResult";
@@ -9514,6 +9613,19 @@ struct FolderTrustAddParamsSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using FolderTrustAddParams = detail::SchemaValue<FolderTrustAddParamsSchemaTag>;
+
+struct FolderTrustAddTrustedParamsSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "FolderTrustAddTrustedParams";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using FolderTrustAddTrustedParams = detail::SchemaValue<FolderTrustAddTrustedParamsSchemaTag>;
 
 struct FolderTrustCheckParamsSchemaTag
 {
@@ -11088,6 +11200,19 @@ struct GitWorktreeSummaryRequestSchemaTag
 };
 using GitWorktreeSummaryRequest = detail::SchemaValue<GitWorktreeSummaryRequestSchemaTag>;
 
+struct GlobalStateDiagnosticsResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "GlobalStateDiagnosticsResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using GlobalStateDiagnosticsResult = detail::SchemaValue<GlobalStateDiagnosticsResultSchemaTag>;
+
 struct GlobalStateLoadForConfigDirRequestSchemaTag
 {
     inline static constexpr std::string_view schema_name = "GlobalStateLoadForConfigDirRequest";
@@ -11699,6 +11824,58 @@ struct HooksDiscoverResultSchemaTag
 };
 using HooksDiscoverResult = detail::SchemaValue<HooksDiscoverResultSchemaTag>;
 
+struct HostAcpTransportOptionsSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostAcpTransportOptions";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 5;
+    inline static constexpr std::size_t required_property_count = 4;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostAcpTransportOptions = detail::SchemaValue<HostAcpTransportOptionsSchemaTag>;
+
+struct HostAgentRegistryPrepareSpawnResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostAgentRegistryPrepareSpawnResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Union;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 0;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 2;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostAgentRegistryPrepareSpawnResult = detail::SchemaValue<HostAgentRegistryPrepareSpawnResultSchemaTag>;
+
+struct HostAgentRegistrySpawnPreparedSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostAgentRegistrySpawnPrepared";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostAgentRegistrySpawnPrepared = detail::SchemaValue<HostAgentRegistrySpawnPreparedSchemaTag>;
+
+struct HostAgentRegistrySpawnRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostAgentRegistrySpawnRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 4;
+    inline static constexpr std::size_t required_property_count = 4;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostAgentRegistrySpawnRequest = detail::SchemaValue<HostAgentRegistrySpawnRequestSchemaTag>;
+
 struct HostAuthenticateRequestSchemaTag
 {
     inline static constexpr std::string_view schema_name = "HostAuthenticateRequest";
@@ -11763,6 +11940,32 @@ struct HostAuthenticationResultSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using HostAuthenticationResult = detail::SchemaValue<HostAuthenticationResultSchemaTag>;
+
+struct HostCallbackCallerSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostCallbackCaller";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 2;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostCallbackCaller = detail::SchemaValue<HostCallbackCallerSchemaTag>;
+
+struct HostCallbacksRegisterRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostCallbacksRegisterRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 3;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostCallbacksRegisterRequest = detail::SchemaValue<HostCallbacksRegisterRequestSchemaTag>;
 
 struct HostCancelAuthenticationRequestSchemaTag
 {
@@ -11868,6 +12071,19 @@ struct HostDisposeRequestSchemaTag
 };
 using HostDisposeRequest = detail::SchemaValue<HostDisposeRequestSchemaTag>;
 
+struct HostEditorAttributionRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostEditorAttributionRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostEditorAttributionRequest = detail::SchemaValue<HostEditorAttributionRequestSchemaTag>;
+
 struct HostEmptyResultSchemaTag
 {
     inline static constexpr std::string_view schema_name = "HostEmptyResult";
@@ -11932,6 +12148,32 @@ struct HostExitedNotificationSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using HostExitedNotification = detail::SchemaValue<HostExitedNotificationSchemaTag>;
+
+struct HostForegroundSessionRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostForegroundSessionRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 2;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostForegroundSessionRequest = detail::SchemaValue<HostForegroundSessionRequestSchemaTag>;
+
+struct HostForegroundSessionResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostForegroundSessionResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostForegroundSessionResult = detail::SchemaValue<HostForegroundSessionResultSchemaTag>;
 
 struct HostGithubEnvironmentOptionsSchemaTag
 {
@@ -12218,6 +12460,71 @@ struct HostStartResultSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using HostStartResult = detail::SchemaValue<HostStartResultSchemaTag>;
+
+struct HostTransportKindSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostTransportKind";
+    inline static constexpr SchemaKind kind = SchemaKind::Enum;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 0;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 2> known_string_values{"tcp", "stdio"};
+};
+using HostTransportKind = detail::SchemaValue<HostTransportKindSchemaTag>;
+
+struct HostTransportProtocolSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostTransportProtocol";
+    inline static constexpr SchemaKind kind = SchemaKind::Enum;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 0;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 2> known_string_values{"json-rpc", "acp"};
+};
+using HostTransportProtocol = detail::SchemaValue<HostTransportProtocolSchemaTag>;
+
+struct HostTransportRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostTransportRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostTransportRequest = detail::SchemaValue<HostTransportRequestSchemaTag>;
+
+struct HostTransportStartRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostTransportStartRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 6;
+    inline static constexpr std::size_t required_property_count = 2;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostTransportStartRequest = detail::SchemaValue<HostTransportStartRequestSchemaTag>;
+
+struct HostTransportStartResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "HostTransportStartResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using HostTransportStartResult = detail::SchemaValue<HostTransportStartResultSchemaTag>;
 
 struct HostUnpublishSessionRequestSchemaTag
 {
@@ -13297,6 +13604,45 @@ struct LocalSessionMetadataValueSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using LocalSessionMetadataValue = detail::SchemaValue<LocalSessionMetadataValueSchemaTag>;
+
+struct LocalSkillDefinitionSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "LocalSkillDefinition";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 15;
+    inline static constexpr std::size_t required_property_count = 10;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using LocalSkillDefinition = detail::SchemaValue<LocalSkillDefinitionSchemaTag>;
+
+struct LocalSkillDefinitionListSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "LocalSkillDefinitionList";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 4;
+    inline static constexpr std::size_t required_property_count = 4;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using LocalSkillDefinitionList = detail::SchemaValue<LocalSkillDefinitionListSchemaTag>;
+
+struct LocalSkillDefinitionSourceSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "LocalSkillDefinitionSource";
+    inline static constexpr SchemaKind kind = SchemaKind::Enum;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 0;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 7> known_string_values{"project", "inherited", "personal-copilot", "personal-agents", "plugin", "custom", "builtin"};
+};
+using LocalSkillDefinitionSource = detail::SchemaValue<LocalSkillDefinitionSourceSchemaTag>;
 
 struct LocationPermissionsCleanupResultSchemaTag
 {
@@ -14897,6 +15243,45 @@ struct McpConfigEnableRequestSchemaTag
 };
 using McpConfigEnableRequest = detail::SchemaValue<McpConfigEnableRequestSchemaTag>;
 
+struct McpConfigFileSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "McpConfigFile";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 3;
+    inline static constexpr std::size_t required_property_count = 3;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using McpConfigFile = detail::SchemaValue<McpConfigFileSchemaTag>;
+
+struct McpConfigFilesRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "McpConfigFilesRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using McpConfigFilesRequest = detail::SchemaValue<McpConfigFilesRequestSchemaTag>;
+
+struct McpConfigFilesResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "McpConfigFilesResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using McpConfigFilesResult = detail::SchemaValue<McpConfigFilesResultSchemaTag>;
+
 struct McpConfigForConfigDirRequestSchemaTag
 {
     inline static constexpr std::string_view schema_name = "McpConfigForConfigDirRequest";
@@ -14942,7 +15327,7 @@ struct McpConfigMergeSourcesRequestSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 7;
+    inline static constexpr std::size_t property_count = 8;
     inline static constexpr std::size_t required_property_count = 2;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -14961,6 +15346,45 @@ struct McpConfigMergeSourcesResultSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using McpConfigMergeSourcesResult = detail::SchemaValue<McpConfigMergeSourcesResultSchemaTag>;
+
+struct McpConfigReadRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "McpConfigReadRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 3;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using McpConfigReadRequest = detail::SchemaValue<McpConfigReadRequestSchemaTag>;
+
+struct McpConfigReadResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "McpConfigReadResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using McpConfigReadResult = detail::SchemaValue<McpConfigReadResultSchemaTag>;
+
+struct McpConfigReadViewSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "McpConfigReadView";
+    inline static constexpr SchemaKind kind = SchemaKind::Enum;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 0;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 2> known_string_values{"document", "membership"};
+};
+using McpConfigReadView = detail::SchemaValue<McpConfigReadViewSchemaTag>;
 
 struct McpConfigRemoveRequestSchemaTag
 {
@@ -15013,6 +15437,19 @@ struct McpConfigUserServerNamesResultSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using McpConfigUserServerNamesResult = detail::SchemaValue<McpConfigUserServerNamesResultSchemaTag>;
+
+struct McpConfigWriteRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "McpConfigWriteRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 3;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using McpConfigWriteRequest = detail::SchemaValue<McpConfigWriteRequestSchemaTag>;
 
 struct McpConfigureGitHubRequestSchemaTag
 {
@@ -15143,6 +15580,19 @@ struct McpDisableRequestSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using McpDisableRequest = detail::SchemaValue<McpDisableRequestSchemaTag>;
+
+struct McpDiscoverPluginServersRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "McpDiscoverPluginServersRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 4;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using McpDiscoverPluginServersRequest = detail::SchemaValue<McpDiscoverPluginServersRequestSchemaTag>;
 
 struct McpDiscoverRequestSchemaTag
 {
@@ -17796,6 +18246,19 @@ struct McpServerToolTokenBreakdownSchemaTag
 };
 using McpServerToolTokenBreakdown = detail::SchemaValue<McpServerToolTokenBreakdownSchemaTag>;
 
+struct McpServersConfigSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "McpServersConfig";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 3;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using McpServersConfig = detail::SchemaValue<McpServersConfigSchemaTag>;
+
 struct McpSetEnvValueModeDetailsSchemaTag
 {
     inline static constexpr std::string_view schema_name = "McpSetEnvValueModeDetails";
@@ -18784,6 +19247,19 @@ struct ModelClearStartupSeedResultSchemaTag
 };
 using ModelClearStartupSeedResult = detail::SchemaValue<ModelClearStartupSeedResultSchemaTag>;
 
+struct ModelContextTierOptionSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "ModelContextTierOption";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 2;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using ModelContextTierOption = detail::SchemaValue<ModelContextTierOptionSchemaTag>;
+
 struct ModelDescribeClientCatalogRequestSchemaTag
 {
     inline static constexpr std::string_view schema_name = "ModelDescribeClientCatalogRequest";
@@ -19381,6 +19857,45 @@ struct ModelProviderWarningSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using ModelProviderWarning = detail::SchemaValue<ModelProviderWarningSchemaTag>;
+
+struct ModelRefinePromptRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "ModelRefinePromptRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using ModelRefinePromptRequest = detail::SchemaValue<ModelRefinePromptRequestSchemaTag>;
+
+struct ModelSelectionPolicySchemaTag
+{
+    inline static constexpr std::string_view schema_name = "ModelSelectionPolicy";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 2;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using ModelSelectionPolicy = detail::SchemaValue<ModelSelectionPolicySchemaTag>;
+
+struct ModelSelectionPolicyEntrySchemaTag
+{
+    inline static constexpr std::string_view schema_name = "ModelSelectionPolicyEntry";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 10;
+    inline static constexpr std::size_t required_property_count = 4;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using ModelSelectionPolicyEntry = detail::SchemaValue<ModelSelectionPolicyEntrySchemaTag>;
 
 struct ModelSetAllowedModelsRequestSchemaTag
 {
@@ -20851,6 +21366,19 @@ struct PermissionPathsWorkspaceCheckResultSchemaTag
 };
 using PermissionPathsWorkspaceCheckResult = detail::SchemaValue<PermissionPathsWorkspaceCheckResultSchemaTag>;
 
+struct PermissionPendingPromptShownNotificationSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "PermissionPendingPromptShownNotification";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using PermissionPendingPromptShownNotification = detail::SchemaValue<PermissionPendingPromptShownNotificationSchemaTag>;
+
 struct PermissionPromptShownNotificationSchemaTag
 {
     inline static constexpr std::string_view schema_name = "PermissionPromptShownNotification";
@@ -22060,6 +22588,19 @@ struct PluginCheckUpdateRequestSchemaTag
 };
 using PluginCheckUpdateRequest = detail::SchemaValue<PluginCheckUpdateRequestSchemaTag>;
 
+struct PluginDirectoryMetadataSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "PluginDirectoryMetadata";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 3;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using PluginDirectoryMetadata = detail::SchemaValue<PluginDirectoryMetadataSchemaTag>;
+
 struct PluginInspectInventoryRequestSchemaTag
 {
     inline static constexpr std::string_view schema_name = "PluginInspectInventoryRequest";
@@ -22469,7 +23010,7 @@ struct PluginSourcesResolveResultSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 5;
+    inline static constexpr std::size_t property_count = 6;
     inline static constexpr std::size_t required_property_count = 3;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -22736,6 +23277,32 @@ struct PluginsResolveActivationResultSchemaTag
 };
 using PluginsResolveActivationResult = detail::SchemaValue<PluginsResolveActivationResultSchemaTag>;
 
+struct PluginsScanDirectoriesRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "PluginsScanDirectoriesRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 2;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using PluginsScanDirectoriesRequest = detail::SchemaValue<PluginsScanDirectoriesRequestSchemaTag>;
+
+struct PluginsScanDirectoriesResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "PluginsScanDirectoriesResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 3;
+    inline static constexpr std::size_t required_property_count = 3;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using PluginsScanDirectoriesResult = detail::SchemaValue<PluginsScanDirectoriesResultSchemaTag>;
+
 struct PluginsUninstallRequestSchemaTag
 {
     inline static constexpr std::string_view schema_name = "PluginsUninstallRequest";
@@ -22911,7 +23478,7 @@ struct ProtocolExternalToolDefinitionSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 13;
+    inline static constexpr std::size_t property_count = 14;
     inline static constexpr std::size_t required_property_count = 2;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -25115,6 +25682,32 @@ struct RuntimeCommandCatalogRequestSchemaTag
 };
 using RuntimeCommandCatalogRequest = detail::SchemaValue<RuntimeCommandCatalogRequestSchemaTag>;
 
+struct RuntimeHostConfigurationSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "RuntimeHostConfiguration";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 29;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using RuntimeHostConfiguration = detail::SchemaValue<RuntimeHostConfigurationSchemaTag>;
+
+struct RuntimeHostExpAudienceSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "RuntimeHostExpAudience";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 3;
+    inline static constexpr std::size_t required_property_count = 2;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using RuntimeHostExpAudience = detail::SchemaValue<RuntimeHostExpAudienceSchemaTag>;
+
 struct RuntimeOpenBrowserRequestSchemaTag
 {
     inline static constexpr std::string_view schema_name = "RuntimeOpenBrowserRequest";
@@ -25212,7 +25805,7 @@ struct SandboxConfigUserPolicyNetworkSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 5;
+    inline static constexpr std::size_t property_count = 6;
     inline static constexpr std::size_t required_property_count = 0;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -27481,6 +28074,45 @@ struct SessionFsWriteFileRequestSchemaTag
 };
 using SessionFsWriteFileRequest = detail::SchemaValue<SessionFsWriteFileRequestSchemaTag>;
 
+struct SessionHandoffConfirmationRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "SessionHandoffConfirmationRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 3;
+    inline static constexpr std::size_t required_property_count = 3;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using SessionHandoffConfirmationRequest = detail::SchemaValue<SessionHandoffConfirmationRequestSchemaTag>;
+
+struct SessionHandoffConfirmationResponseSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "SessionHandoffConfirmationResponse";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using SessionHandoffConfirmationResponse = detail::SchemaValue<SessionHandoffConfirmationResponseSchemaTag>;
+
+struct SessionHandoffProgressNotificationSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "SessionHandoffProgressNotification";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 2;
+    inline static constexpr std::size_t required_property_count = 2;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using SessionHandoffProgressNotification = detail::SchemaValue<SessionHandoffProgressNotificationSchemaTag>;
+
 struct SessionImportCountsSchemaTag
 {
     inline static constexpr std::string_view schema_name = "SessionImportCounts";
@@ -27500,7 +28132,7 @@ struct SessionImportRequestSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 6;
+    inline static constexpr std::size_t property_count = 8;
     inline static constexpr std::size_t required_property_count = 3;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -27584,6 +28216,19 @@ struct SessionInstalledPluginSourceUrlSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using SessionInstalledPluginSourceUrl = detail::SchemaValue<SessionInstalledPluginSourceUrlSchemaTag>;
+
+struct SessionLifecycleModeSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "SessionLifecycleMode";
+    inline static constexpr SchemaKind kind = SchemaKind::Enum;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 0;
+    inline static constexpr std::size_t required_property_count = 0;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 2> known_string_values{"interactive", "per-turn"};
+};
+using SessionLifecycleMode = detail::SchemaValue<SessionLifecycleModeSchemaTag>;
 
 struct SessionLimitPredictionBaselineDataSchemaTag
 {
@@ -28228,7 +28873,7 @@ struct SessionOpenOptionsSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 35;
+    inline static constexpr std::size_t property_count = 36;
     inline static constexpr std::size_t required_property_count = 0;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -29710,7 +30355,7 @@ struct SessionsImportSemanticRequestSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 8;
+    inline static constexpr std::size_t property_count = 9;
     inline static constexpr std::size_t required_property_count = 3;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -29892,7 +30537,7 @@ struct SessionsOpenHandoffSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 6;
+    inline static constexpr std::size_t property_count = 7;
     inline static constexpr std::size_t required_property_count = 2;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -31147,6 +31792,32 @@ struct SkillResourceSetEnabledRequestSchemaTag
 };
 using SkillResourceSetEnabledRequest = detail::SchemaValue<SkillResourceSetEnabledRequestSchemaTag>;
 
+struct SkillScanInputsSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "SkillScanInputs";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 5;
+    inline static constexpr std::size_t required_property_count = 3;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using SkillScanInputs = detail::SchemaValue<SkillScanInputsSchemaTag>;
+
+struct SkillScanSourceSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "SkillScanSource";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 6;
+    inline static constexpr std::size_t required_property_count = 2;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using SkillScanSource = detail::SchemaValue<SkillScanSourceSchemaTag>;
+
 struct SkillSetEnabledRequestSchemaTag
 {
     inline static constexpr std::string_view schema_name = "SkillSetEnabledRequest";
@@ -31185,6 +31856,19 @@ struct SkillUninstallPlanSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using SkillUninstallPlan = detail::SchemaValue<SkillUninstallPlanSchemaTag>;
+
+struct SkillsCacheGenerationSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "SkillsCacheGeneration";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using SkillsCacheGeneration = detail::SchemaValue<SkillsCacheGenerationSchemaTag>;
 
 struct SkillsConfigSetDisabledSkillsRequestSchemaTag
 {
@@ -31231,7 +31915,7 @@ struct SkillsDiscoverRequestSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 4;
+    inline static constexpr std::size_t property_count = 9;
     inline static constexpr std::size_t required_property_count = 0;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -31251,13 +31935,26 @@ struct SkillsEnableRequestSchemaTag
 };
 using SkillsEnableRequest = detail::SchemaValue<SkillsEnableRequestSchemaTag>;
 
+struct SkillsGetAttachedDiagnosticsRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "SkillsGetAttachedDiagnosticsRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = false;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using SkillsGetAttachedDiagnosticsRequest = detail::SchemaValue<SkillsGetAttachedDiagnosticsRequestSchemaTag>;
+
 struct SkillsGetDiscoveryPathsRequestSchemaTag
 {
     inline static constexpr std::string_view schema_name = "SkillsGetDiscoveryPathsRequest";
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 4;
+    inline static constexpr std::size_t property_count = 6;
     inline static constexpr std::size_t required_property_count = 0;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
@@ -31328,6 +32025,32 @@ struct SkillsLoadDiagnosticsSchemaTag
     inline static constexpr std::array<std::string_view, 0> known_string_values{};
 };
 using SkillsLoadDiagnostics = detail::SchemaValue<SkillsLoadDiagnosticsSchemaTag>;
+
+struct SkillsLoadRequestSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "SkillsLoadRequest";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 16;
+    inline static constexpr std::size_t required_property_count = 1;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using SkillsLoadRequest = detail::SchemaValue<SkillsLoadRequestSchemaTag>;
+
+struct SkillsLoadResultSchemaTag
+{
+    inline static constexpr std::string_view schema_name = "SkillsLoadResult";
+    inline static constexpr SchemaKind kind = SchemaKind::Object;
+    inline static constexpr bool has_optional_properties = true;
+    inline static constexpr bool has_map = false;
+    inline static constexpr std::size_t property_count = 7;
+    inline static constexpr std::size_t required_property_count = 6;
+    inline static constexpr std::size_t union_variant_count = 0;
+    inline static constexpr std::array<std::string_view, 0> known_string_values{};
+};
+using SkillsLoadResult = detail::SchemaValue<SkillsLoadResultSchemaTag>;
 
 struct SkillsRemoveSourceInventorySchemaTag
 {
@@ -34299,7 +35022,7 @@ struct UserSettingsProblemsRequestSchemaTag
     inline static constexpr SchemaKind kind = SchemaKind::Object;
     inline static constexpr bool has_optional_properties = true;
     inline static constexpr bool has_map = false;
-    inline static constexpr std::size_t property_count = 1;
+    inline static constexpr std::size_t property_count = 3;
     inline static constexpr std::size_t required_property_count = 0;
     inline static constexpr std::size_t union_variant_count = 0;
     inline static constexpr std::array<std::string_view, 0> known_string_values{};

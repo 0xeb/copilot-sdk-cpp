@@ -2565,6 +2565,23 @@ NLOHMANN_JSON_SERIALIZE_ENUM(
     }
 )
 
+/// When a local session runs its session end hooks.
+enum class SessionLifecycleMode
+{
+    /// At session shutdown (the default for SDK-owned runtimes).
+    Interactive,
+    /// After each completed turn.
+    PerTurn
+};
+
+NLOHMANN_JSON_SERIALIZE_ENUM(
+    SessionLifecycleMode,
+    {
+        {SessionLifecycleMode::Interactive, "interactive"},
+        {SessionLifecycleMode::PerTurn, "per-turn"},
+    }
+)
+
 /// Controls which agents receive a tool. A visibility policy, not an execution permission.
 enum class ToolExposure
 {
@@ -2668,9 +2685,15 @@ struct Tool
     json parameters_schema;
     ToolHandler handler;
 
-    /// Overrides a built-in tool of the same name. Without it, a name that clashes with
-    /// a built-in tool is an error.
+    /// Overrides a built-in tool of the same name, or acts as an ordinary tool when there
+    /// is none. Without this or only_overrides_built_in_tool, a name that clashes with a
+    /// built-in tool is an error.
     bool overrides_built_in_tool = false;
+
+    /// Replaces a same-named built-in tool enabled for this session and the executing
+    /// model; when there is none, the tool is ignored. Takes precedence over
+    /// overrides_built_in_tool and does not require it.
+    bool only_overrides_built_in_tool = false;
 
     /// The tool runs without a permission prompt.
     bool skip_permission = false;
@@ -3716,6 +3739,10 @@ struct CreateSessionOptions
     /// resume; omission or an empty list removes previous explicit entries. Requires a
     /// supporting runtime.
     std::optional<std::vector<std::string>> extension_paths;
+    /// When session end hooks run. Unset inherits the runtime default (interactive for
+    /// SDK-owned runtimes). Applied at creation and cold resume; ignored for resident and
+    /// cloud sessions, and not persisted, so supply it again on cold resume.
+    std::optional<SessionLifecycleMode> session_lifecycle_mode;
     SessionInteractionOptions interaction;
     std::optional<SystemMessageConfig> system_message;
     SessionAgentOptions agents;
@@ -3763,6 +3790,10 @@ struct ResumeSessionOptions
     /// resume; omission or an empty list removes previous explicit entries. Requires a
     /// supporting runtime.
     std::optional<std::vector<std::string>> extension_paths;
+    /// When session end hooks run. Unset inherits the runtime default (interactive for
+    /// SDK-owned runtimes). Applied at creation and cold resume; ignored for resident and
+    /// cloud sessions, and not persisted, so supply it again on cold resume.
+    std::optional<SessionLifecycleMode> session_lifecycle_mode;
     SessionInteractionOptions interaction;
     std::optional<SystemMessageConfig> system_message;
     SessionAgentOptions agents;
@@ -4865,6 +4896,36 @@ struct ClientInstallationOptions
     std::optional<InstallationConfirmationHandler> confirmation_handler;
 };
 
+/// Progress for a remote handoff requested through `sessions.open`. `callback_id` is the
+/// id the requester supplied; `update` is the runtime's progress payload.
+struct SessionHandoffProgress
+{
+    std::string callback_id;
+    json update;
+};
+
+/// Asks whether a handoff may use a local repository other than the one the remote
+/// session recorded.
+struct SessionHandoffConfirmationRequest
+{
+    std::string callback_id;
+    /// owner/name of the local repository.
+    std::string local_repo;
+    /// owner/name recorded by the remote session.
+    std::string remote_repo;
+};
+
+/// Callbacks for remote handoff. Supply a callbackId in `sessions.open` to correlate them.
+/// @experimental
+struct SessionHandoffOptions
+{
+    std::function<void(const SessionHandoffProgress&)> on_progress;
+    /// Return true to let the handoff use the local repository. Without this callback the
+    /// runtime is told no handler is registered.
+    std::function<bool(const SessionHandoffConfirmationRequest&, const CancellationToken&)>
+        on_confirm;
+};
+
 struct ClientObservabilityOptions
 {
     /// Forwarded as --log-level when set.
@@ -4876,10 +4937,10 @@ struct ClientObservabilityOptions
 struct ClientGitHubOptions
 {
     /// GitHub.com OAuth app client ID for runtime-managed sign-in and Entra-to-GitHub token
-    /// exchange. Supply with client_secret, or omit both to use the built-in app.
+    /// exchange. Omit both OAuth options to use the built-in app.
     std::optional<std::string> client_id;
-    /// Secret matching client_id. Not used for enterprise-host sign-in or for an
-    /// already-issued GitHub token.
+    /// Secret matching client_id, for browser sign-in. Not required for Entra/EMU exchange
+    /// or device sign-in; must be non-blank when supplied.
     std::optional<std::string> client_secret;
     /// Forwarded via COPILOT_SDK_AUTH_TOKEN + --auth-token-env.
     std::optional<std::string> token;
@@ -4976,6 +5037,14 @@ struct ClientOptions
     std::optional<NetworkConfig> network;
     /// Microsoft Entra registration, sent on the `connect` handshake. @experimental
     std::optional<EntraAuthOptions> entra;
+    /// Resolves storage for session filesystem requests that arrive for a session without
+    /// an active Session handle in this client (for example one created elsewhere).
+    /// Requires session_fs. A provider on an existing Session handle takes precedence.
+    /// Called per request: return the same backing storage for a given session id.
+    std::function<std::shared_ptr<SessionFsProvider>(const std::string& session_id)>
+        resolve_session_fs_provider;
+    /// Remote handoff progress and repository confirmation. @experimental
+    std::optional<SessionHandoffOptions> session_handoff;
     /// Deadline for each JSON-RPC request the client sends (default 30 s; 0 = none).
     /// A request the runtime does not answer in time fails with JsonRpcError
     /// (JsonRpcErrorCode::Timeout) and is removed from the pending table, so start(),

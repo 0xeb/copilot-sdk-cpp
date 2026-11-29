@@ -86,6 +86,11 @@ inline constexpr const char* kSessionFsSqliteExists = "sessionFs.sqliteExists";
 inline constexpr const char* kTasksCancel = "tasks.cancel";
 inline constexpr const char* kUiThreadRun = "uiThread.run";
 inline constexpr const char* kHostPolicyPreCheck = "hostPolicy.preCheck";
+inline constexpr const char* kSessionHandoffConfirm = "sessionHandoff.confirm";
+inline constexpr const char* kSessionHandoffProgress = "sessionHandoff.progress";
+inline constexpr const char* kRuntimeHostForegroundSessionChange = "runtimeHost.foregroundSessionChange";
+inline constexpr const char* kRuntimeHostAgentRegistryPrepareSpawn = "runtimeHost.agentRegistryPrepareSpawn";
+inline constexpr const char* kRuntimeHostAgentRegistrySpawn = "runtimeHost.agentRegistrySpawn";
 
 // =============================================================================
 // Session-scoped methods (per-session API; each carries a `sessionId`)
